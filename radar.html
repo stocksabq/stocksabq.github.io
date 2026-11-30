@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رادار ستوك سبق</title>
+<style>
+body{background:#080f1c;color:#eef2f7;font:17px Arial;margin:20px;line-height:1.8}
+a{color:#6dd5a3}
+article{background:#131e30;padding:16px;margin:12px 0;border-radius:14px;border:1px solid #34445b}
+button{padding:12px;background:#6dd5a3;border:0;border-radius:8px}
+small{color:#b8c5d6}
+</style>
+<a href="./">الرئيسية</a>
+<h1>رادار الاندماجات | ستوك سبق</h1>
+<p>إفصاحات SEC المرشحة آليًا للمراجعة. لا تعني تأكيد صفقة أو توصية شراء.</p>
+<button onclick="load()">تحديث العرض</button>
+<p id="status" role="status"></p>
+<section id="results"></section>
+<script>
+async function load(){
+const s=document.getElementById('status'),r=document.getElementById('results');
+s.textContent='جارٍ التحميل';
+r.replaceChildren();
+try{
+const res=await fetch('./radar.json',{cache:'no-store'});
+if(!res.ok)throw Error();
+const d=await res.json();
+s.textContent='آخر فحص: '+new Date(d.updated).toLocaleString('ar-SA')+' — '+d.items.length+' إفصاح';
+for(const x of d.items){
+const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),l=document.createElement('a');
+h.textContent=x.title;
+p.textContent=x.date+' | '+x.type;
+l.textContent='الإفصاح الرسمي';
+const u=new URL(x.url);
+if(u.protocol==='https:'&&u.hostname==='www.sec.gov'){
+l.href=u.href;
+l.target='_blank';
+l.rel='noopener noreferrer';
+}
+a.append(h,p,l);
+r.append(a);
+}
+if(!d.items.length)r.textContent='لا توجد نتائج في الدفعة المفحوصة.';
+}catch(e){
+s.textContent='البيانات غير متاحة بعد. يلزم تشغيل مهمة التحديث.';
+}
+}
+load()
+</script>
+</html>
