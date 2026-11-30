@@ -1,3 +1,4 @@
+
 name: Update SEC radar
 
 on:
@@ -8,13 +9,20 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: stocksabq-radar
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch SEC filings
+      - name: Install tools
+        run: pip install beautifulsoup4
+
+      - name: Fetch and analyze SEC filings
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: |
@@ -27,6 +35,7 @@ jobs:
           import os
           import time
           import re
+          from bs4 import BeautifulSoup
 
           contact = os.environ.get("SEC_CONTACT")
           if not contact:
@@ -37,32 +46,76 @@ jobs:
           }
 
           def fetch(url):
+              time.sleep(0.4)
               req = urllib.request.Request(url, headers=headers)
               with urllib.request.urlopen(req, timeout=30) as response:
                   return response.read()
+
+          def read_document(url, form):
+              soup = BeautifulSoup(fetch(url), "html.parser")
+              for row in soup.select("table.tableFile tr"):
+                  cells = row.find_all("td")
+                  if len(cells) < 4:
+                      continue
+                  if cells[3].get_text(strip=True) != form:
+                      continue
+                  link = cells[2].find("a", href=True)
+                  if not link:
+                      continue
+                  doc_url = urllib.parse.urljoin(url, link["href"])
+                  parsed = urllib.parse.urlparse(doc_url)
+                  query = urllib.parse.parse_qs(parsed.query)
+                  if "doc" in query:
+                      doc_url = urllib.parse.urljoin(
+                          "https://www.sec.gov", query["doc"][0]
+                      )
+                  if urllib.parse.urlparse(doc_url).hostname != "www.sec.gov":
+                      continue
+                  document = BeautifulSoup(
+                      fetch(doc_url), "html.parser"
+                  )
+                  return document.get_text(" ", strip=True)
+              return ""
 
           companies = {}
           data = json.loads(fetch(
               "https://www.sec.gov/files/company_tickers_exchange.json"
           ))
 
+          allowed = {
+              "NASDAQ", "NYSE", "NYSE AMERICAN"
+          }
+
           for row in data["data"]:
               cik, name, ticker, exchange = row
-              companies[str(cik).lstrip("0")] = {
+              if (exchange or "").upper() not in allowed:
+                  continue
+              companies.setdefault(str(cik), {
                   "ticker": ticker,
-                  "exchange": exchange or "",
+                  "exchange": exchange,
                   "name": name
-              }
+              })
 
           forms = {
               "SC TO-T": "عرض استحواذ",
               "SC 14D9": "رد الشركة على عرض الاستحواذ",
               "S-4": "تسجيل أوراق مالية لصفقة محتملة",
-              "S-4/A": "تعديل مستند تسجيل الصفقة",
-              "DEFM14A": "وثيقة تصويت نهائية للاندماج",
-              "PREM14A": "وثيقة تصويت أولية للاندماج",
-              "8-K": "إفصاح عن حدث جوهري"
+              "S-4/A": "تعديل مستند الصفقة",
+              "DEFM14A": "وثيقة تصويت نهائية",
+              "PREM14A": "وثيقة تصويت أولية",
+              "8-K": "حدث جوهري"
           }
+
+          patterns = [
+              r"agreement and plan of merger",
+              r"definitive merger agreement",
+              r"definitive acquisition agreement",
+              r"business combination agreement",
+              r"tender offer",
+              r"entered into.{0,150}merger agreement",
+              r"completed.{0,100}acquisition",
+              r"completed.{0,100}merger"
+          ]
 
           items = []
           seen = set()
@@ -77,6 +130,7 @@ jobs:
               })
 
               url = "https://www.sec.gov/cgi-bin/browse-edgar?" + params
+
               root = ET.fromstring(fetch(url))
 
               for entry in root.findall("a:entry", ns):
@@ -91,58 +145,152 @@ jobs:
                   title = entry.findtext("a:title", "", ns)
                   match = re.search(r"\((\d{10})\)", title)
                   cik = match.group(1).lstrip("0") if match else ""
-                  company = companies.get(cik, {})
-                  ticker = company.get("ticker", "")
-                  exchange = company.get("exchange", "")
+                  company = companies.get(cik)
 
-                  if "OTC" in exchange.upper():
+                  if not company:
                       continue
 
                   actual_form = title.split(" - ", 1)[0].strip()
-                  category = forms.get(actual_form, forms[form])
 
-                  if form == "8-K":
+                  if actual_form not in forms:
+                      continue
+
+                  ticker = company["ticker"]
+                  exchange = company["exchange"]
+                  category = forms[actual_form]
+
+                  if actual_form == "8-K":
                       summary = entry.findtext("a:summary", "", ns)
-                      clean = re.sub(r"<[^>]+>", " ", summary)
+                      clean = BeautifulSoup(
+                          summary, "html.parser"
+                      ).get_text(" ", strip=True)
+
                       if not re.search(
                           r"Item\s+(1\.01|2\.01)\b",
                           clean, re.I
                       ):
                           continue
-                      category = "اتفاقية جوهرية أو إتمام استحواذ محتمل"
 
-                  seen.add(href)
+                  try:
+                      text = read_document(href, actual_form)
+                  except Exception as error:
+                      print(ticker, str(error))
+                      continue
+
+                  if not text:
+                      continue
+
+                  text = re.sub(r"\s+", " ", text)
+
+                  evidence = []
+
+                  for pattern in patterns:
+                      result = re.search(pattern, text, re.I)
+                      if result:
+                          evidence.append(result.group(0))
+
+                  if not evidence:
+                      continue
+
+                  deal_price = None
+                  price_evidence = None
+
+                  price_patterns = [
+                      r"(?:merger consideration|offer price|purchase price)\s+(?:of|is|equal to|will be)\s+\$\s*(\d+(?:\.\d+)?)\s*(?:in cash\s*)?per share",
+                      r"\$\s*(\d+(?:\.\d+)?)\s+per share in cash"
+                  ]
+
+                  candidates = set()
+
+                  for pattern in price_patterns:
+                      for result in re.finditer(pattern, text, re.I):
+                          candidates.add(float(result.group(1)))
+                          price_evidence = result.group(0)
+
+                  if len(candidates) == 1:
+                      deal_price = candidates.pop()
+                  else:
+                      price_evidence = None
+
+                  status = "صفقة محتملة تحتاج مراجعة"
+
+                  if actual_form == "SC TO-T":
+                      status = "إفصاح عرض استحواذ"
+                  elif actual_form == "SC 14D9":
+                      status = "رد على عرض استحواذ"
+                  elif actual_form == "DEFM14A":
+                      status = "وثيقة تصويت نهائية"
+                  elif actual_form == "PREM14A":
+                      status = "وثيقة تصويت أولية"
+                  elif actual_form == "8-K":
+                      status = "إشارة إلى اتفاقية أو استحواذ"
+
+                  arabic_summary = (
+                      "رصد المحرك عبارات مرتبطة "
+                      "بالاندماج أو الاستحواذ. "
+                      + status
+                  )
+
+                  if deal_price is not None:
+                      arabic_summary += (
+                          f" | سعر محتمل: ${deal_price:.2f}"
+                          " للسهم - يحتاج تحقق"
+                      )
 
                   display = (
-                      ticker + " | " + category + " | " + title
-                      if ticker else category + " | " + title
+                      ticker + " | " + status
+                      + " | " + company["name"]
                   )
+
+                  if deal_price is not None:
+                      display += (
+                          f" | سعر محتمل ${deal_price:.2f}"
+                      )
+
+                  seen.add(href)
 
                   items.append({
                       "title": display,
                       "original_title": title,
                       "ticker": ticker,
+                      "company": company["name"],
                       "exchange": exchange,
                       "category": category,
+                      "status": status,
+                      "summary_ar": arabic_summary,
                       "date": entry.findtext("a:updated", "", ns),
                       "type": actual_form,
                       "url": href,
-                      "deal_price": None,
+                      "deal_price": deal_price,
+                      "price_evidence": price_evidence,
+                      "market_price": None,
+                      "premium": None,
                       "vote_date": None,
-                      "closing_date": None
+                      "closing_date": None,
+                      "evidence": evidence,
+                      "verified": False
                   })
 
-              time.sleep(1)
+          items.sort(
+              key=lambda x: x["date"],
+              reverse=True
+          )
 
-          items.sort(key=lambda x: x["date"], reverse=True)
+          if not items and os.path.exists("radar.json"):
+              raise RuntimeError(
+                  "No matching filings; keeping previous radar"
+              )
 
           with open("radar.json", "w", encoding="utf-8") as f:
               json.dump({
                   "updated": datetime.datetime.now(
                       datetime.timezone.utc
                   ).isoformat(),
+                  "version": 3,
                   "items": items
               }, f, ensure_ascii=False, indent=2)
+
+          print("Matched filings:", len(items))
           PY
 
       - name: Save radar
@@ -150,5 +298,5 @@ jobs:
           git config user.name "StockSabq Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add radar.json
-          git diff --cached --quiet || git commit -m "Update radar"
+          git diff --cached --quiet || git commit -m "Update smart radar"
           git push
