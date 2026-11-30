@@ -26,50 +26,121 @@ jobs:
           import datetime
           import os
           import time
+          import re
 
           contact = os.environ.get("SEC_CONTACT")
           if not contact:
               raise RuntimeError("Missing SEC_CONTACT")
 
+          headers = {
+              "User-Agent": "StockSabq " + contact
+          }
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return response.read()
+
+          companies = {}
+          data = json.loads(fetch(
+              "https://www.sec.gov/files/company_tickers_exchange.json"
+          ))
+
+          for row in data["data"]:
+              cik, name, ticker, exchange = row
+              companies[str(cik).lstrip("0")] = {
+                  "ticker": ticker,
+                  "exchange": exchange or "",
+                  "name": name
+              }
+
+          forms = {
+              "SC TO-T": "عرض استحواذ",
+              "SC 14D9": "رد الشركة على عرض الاستحواذ",
+              "S-4": "تسجيل أوراق مالية لصفقة محتملة",
+              "S-4/A": "تعديل مستند تسجيل الصفقة",
+              "DEFM14A": "وثيقة تصويت نهائية للاندماج",
+              "PREM14A": "وثيقة تصويت أولية للاندماج",
+              "8-K": "إفصاح عن حدث جوهري"
+          }
+
           items = []
           seen = set()
           ns = {"a": "http://www.w3.org/2005/Atom"}
 
-          for form in ["SC TO-T", "SC 14D9", "S-4", "DEFM14A"]:
+          for form in forms:
               params = urllib.parse.urlencode({
                   "action": "getcurrent",
                   "type": form,
                   "count": 40,
                   "output": "atom"
               })
+
               url = "https://www.sec.gov/cgi-bin/browse-edgar?" + params
-              req = urllib.request.Request(url, headers={
-                  "User-Agent": "StockSabq " + contact
-              })
-              with urllib.request.urlopen(req, timeout=30) as response:
-                  root = ET.fromstring(response.read())
+              root = ET.fromstring(fetch(url))
 
               for entry in root.findall("a:entry", ns):
                   link = entry.find("a:link", ns)
                   if link is None:
                       continue
+
                   href = link.get("href", "")
                   if not href or href in seen:
                       continue
+
+                  title = entry.findtext("a:title", "", ns)
+                  match = re.search(r"\((\d{10})\)", title)
+                  cik = match.group(1).lstrip("0") if match else ""
+                  company = companies.get(cik, {})
+                  ticker = company.get("ticker", "")
+                  exchange = company.get("exchange", "")
+
+                  if "OTC" in exchange.upper():
+                      continue
+
+                  actual_form = title.split(" - ", 1)[0].strip()
+                  category = forms.get(actual_form, forms[form])
+
+                  if form == "8-K":
+                      summary = entry.findtext("a:summary", "", ns)
+                      clean = re.sub(r"<[^>]+>", " ", summary)
+                      if not re.search(
+                          r"Item\s+(1\.01|2\.01)\b",
+                          clean, re.I
+                      ):
+                          continue
+                      category = "اتفاقية جوهرية أو إتمام استحواذ محتمل"
+
                   seen.add(href)
+
+                  display = (
+                      ticker + " | " + category + " | " + title
+                      if ticker else category + " | " + title
+                  )
+
                   items.append({
-                      "title": entry.findtext("a:title", "", ns),
+                      "title": display,
+                      "original_title": title,
+                      "ticker": ticker,
+                      "exchange": exchange,
+                      "category": category,
                       "date": entry.findtext("a:updated", "", ns),
-                      "type": form,
-                      "url": href
+                      "type": actual_form,
+                      "url": href,
+                      "deal_price": None,
+                      "vote_date": None,
+                      "closing_date": None
                   })
+
               time.sleep(1)
 
           items.sort(key=lambda x: x["date"], reverse=True)
 
           with open("radar.json", "w", encoding="utf-8") as f:
               json.dump({
-                  "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  "updated": datetime.datetime.now(
+                      datetime.timezone.utc
+                  ).isoformat(),
                   "items": items
               }, f, ensure_ascii=False, indent=2)
           PY
