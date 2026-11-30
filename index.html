@@ -1,0 +1,117 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ستوك سبق | STOCKSABQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080f1c;color:#eef2f7;font-family:Arial,sans-serif}
+header{padding:25px;background:#101c30;border-bottom:1px solid #26354a}
+.logo{font-size:30px;font-weight:bold;color:#34d399}
+small{color:#94a3b8;letter-spacing:3px}
+main{max-width:1000px;margin:auto;padding:18px}
+.hero{padding:22px;background:linear-gradient(135deg,#123b39,#142238);border-radius:18px}
+h1{font-size:25px}
+h2{font-size:19px}
+p{line-height:1.8;color:#b8c5d6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:#111e30;border:1px solid #26354a;border-radius:14px;padding:17px;margin-bottom:12px}
+a{color:#34d399;text-decoration:none}
+input,button{width:100%;padding:13px;border-radius:9px;margin:7px 0;font-size:16px}
+input{background:#080f1c;color:white;border:1px solid #34445b}
+button{background:#34d399;color:#08251b;border:0;font-weight:bold;cursor:pointer}
+.result{font-size:25px;color:#34d399;padding:12px}
+footer{text-align:center;padding:25px;color:#94a3b8;font-size:12px}
+.tag{color:#34d399;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ستوك سبق ↗</div>
+<small>STOCKSABQ</small>
+</header>
+<main>
+<section class="hero">
+<span class="tag">النسخة التجريبية</span>
+<h1>فرص السوق تبدأ بالمعلومة</h1>
+<p>منصتك العربية لمتابعة محفزات الأسهم الأمريكية والأخبار المؤثرة.</p>
+</section>
+
+<h2>رادار السوق</h2>
+<div class="grid">
+<div class="card">
+<h2>🤝 الاندماجات</h2>
+<p>متابعة صفقات الاستحواذ والاندماج.</p>
+<a href="https://www.sec.gov/search-filings">الإفصاحات الرسمية</a>
+</div>
+<div class="card">
+<h2>📊 الامتثال</h2>
+<p>متابعة الشركات المهددة بفقدان الإدراج.</p>
+<a href="https://listingcenter.nasdaq.com/">ناسداك</a>
+</div>
+<div class="card">
+<h2>🎯 حقوق SPAC</h2>
+<p>متابعة الحقوق وصفقات الاندماج.</p>
+<a href="https://www.sec.gov/edgar/search/">البحث في SEC</a>
+</div>
+<div class="card">
+<h2>💊 محفزات FDA</h2>
+<p>متابعة أخبار الأدوية والموافقات.</p>
+<a href="https://www.fda.gov/drugs">المصدر الرسمي</a>
+</div>
+</div>
+
+<section class="card">
+<h2>🔍 البحث عن سهم</h2>
+<input id="symbol" placeholder="رمز السهم مثل AAPL">
+<button onclick="searchStock()">عرض السهم والأخبار</button>
+</section>
+
+<section class="card">
+<h2>💰 حاسبة فجوة الاستحواذ</h2>
+<label>سعر السهم الحالي بالدولار</label>
+<input id="price" type="number" min="0" step="any" placeholder="2.50">
+<label>سعر الاستحواذ المقترح</label>
+<input id="target" type="number" min="0" step="any" placeholder="4.00">
+<label>رأس المال بالدولار</label>
+<input id="capital" type="number" min="0" step="any" placeholder="1000">
+<button onclick="calculate()">احسب العائد المحتمل</button>
+<div id="result" class="result"></div>
+<p>العائد افتراضي ويعتمد على إتمام الصفقة بالسعر المحدد، قبل الرسوم والضرائب.</p>
+</section>
+
+<section class="card">
+<h2>📰 مصادر الأخبار</h2>
+<p><a href="https://www.businesswire.com/">Business Wire</a></p>
+<p><a href="https://www.prnewswire.com/">PR Newswire</a></p>
+<p><a href="https://finance.yahoo.com/">Yahoo Finance</a></p>
+<p><a href="https://finviz.com/">Finviz</a></p>
+</section>
+</main>
+
+<footer>
+STOCKSABQ © 2026<br>
+ستوك سبق — المعلومات ليست توصيات استثمارية.
+</footer>
+
+<script>
+function searchStock(){
+const s=document.getElementById('symbol').value.trim().toUpperCase();
+if(s) window.location.href='https://finance.yahoo.com/quote/'+encodeURIComponent(s)+'/';
+}
+function calculate(){
+const p=Number(document.getElementById('price').value);
+const t=Number(document.getElementById('target').value);
+const c=Number(document.getElementById('capital').value);
+const r=document.getElementById('result');
+if(p<=0||t<=0||c<=0){
+r.textContent='أدخل القيم الصحيحة أولاً';
+return;
+}
+const gap=(t-p)/p;
+r.textContent='العائد المحتمل: '+(gap*100).toFixed(2)+'% | الربح أو الخسارة: $'+(c*gap).toFixed(2);
+}
+</script>
+</body>
+</html>
