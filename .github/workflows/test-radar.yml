@@ -15,8 +15,9 @@ jobs:
       - name: Test SEC and optional market data
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
-          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
-          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
+          
         run: |
           python3 - <<'PY'
           import os, json, time, math, datetime as dt
