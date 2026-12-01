@@ -1,0 +1,178 @@
+name: Test StockSabq V6
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: pip install beautifulsoup4
+
+      - name: Test V6 extraction
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          python3 - <<'PY'
+          import re
+          import json
+          import os
+          import urllib.request
+          import time
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin, urlparse, parse_qs
+
+          def extract(text):
+              text = re.sub(r'\s+', ' ', text)
+
+              patterns = [
+                  r'\$\s*(\d+(?:\.\d+)?)\s+(?:in cash\s+)?per\s+(?:outstanding\s+)?(?:share|ADS)\b',
+                  r'\$\s*(\d+(?:\.\d+)?)\s+in cash for each\s+(?:outstanding\s+)?share\b',
+                  r'per share\s+(?:cash\s+)?(?:merger consideration|purchase price|offer price)\s+of\s+\$\s*(\d+(?:\.\d+)?)'
+              ]
+
+              results = {}
+
+              for pattern in patterns:
+                  for m in re.finditer(pattern, text, re.I):
+                      context = text[
+                          max(0, m.start()-220):m.end()+180
+                      ]
+
+                      if not re.search(
+                          r'merger consideration|tender offer|acquire|acquisition|merger agreement|offer price',
+                          context, re.I
+                      ):
+                          continue
+
+                      if re.search(
+                          r'\b(warrant|exercise price|option exercise|historical|terminated)\b',
+                          context, re.I
+                      ):
+                          continue
+
+                      if not re.search(
+                          r'\bcash\b', context, re.I
+                      ):
+                          continue
+
+                      results[float(m.group(1))] = context
+
+              return results
+
+          assert list(extract(
+              'Under the merger agreement, each share will receive $12.50 in cash per share.'
+          )) == [12.5]
+
+          assert not extract(
+              'The warrant exercise price is $5 per share in cash.'
+          )
+
+          assert not extract(
+              'The acquisition offer price is $7 per share in stock.'
+          )
+
+          assert len(extract(
+              'The tender offer pays $5 per share in cash or $6 per share in cash.'
+          )) == 2
+
+          print('Synthetic tests passed')
+
+          contact = os.environ['SEC_CONTACT']
+
+          if not contact:
+              raise RuntimeError('Missing SEC_CONTACT')
+
+          def fetch(url):
+              time.sleep(0.5)
+
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      'User-Agent': 'StockSabq ' + contact
+                  }
+              )
+
+              with urllib.request.urlopen(
+                  req, timeout=30
+              ) as response:
+                  return response.read()
+
+          with open(
+              'radar.json', encoding='utf-8'
+          ) as f:
+              items = json.load(f)['items']
+
+          for item in items[:25]:
+              try:
+                  url = item['url']
+
+                  if urlparse(url).hostname != 'www.sec.gov':
+                      continue
+
+                  soup = BeautifulSoup(
+                      fetch(url), 'html.parser'
+                  )
+
+                  results = {}
+
+                  for row in soup.select('table.tableFile tr'):
+                      cells = row.find_all('td')
+
+                      if len(cells) < 4:
+                          continue
+
+                      kind = cells[3].get_text(strip=True)
+
+                      if kind != item['type'] and not kind.startswith(
+                          ('EX-2.', 'EX-99.')
+                      ):
+                          continue
+
+                      link = cells[2].find('a', href=True)
+
+                      if not link:
+                          continue
+
+                      doc = urljoin(url, link['href'])
+                      query = parse_qs(urlparse(doc).query)
+
+                      if 'doc' in query:
+                          doc = urljoin(
+                              'https://www.sec.gov',
+                              query['doc'][0]
+                          )
+
+                      if urlparse(doc).hostname != 'www.sec.gov':
+                          continue
+
+                      document = BeautifulSoup(
+                          fetch(doc), 'html.parser'
+                      )
+
+                      results.update(
+                          extract(document.get_text(' ', strip=True))
+                      )
+
+                  print(
+                      item['ticker'],
+                      'UNVERIFIED candidates:',
+                      json.dumps(results, ensure_ascii=False)
+                  )
+
+              except Exception as e:
+                  print(
+                      item.get('ticker'),
+                      'ERROR',
+                      str(e)
+                  )
+
+          PY
