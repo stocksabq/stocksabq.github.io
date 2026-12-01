@@ -1,4 +1,4 @@
-name: Update SEC radar V8
+name: Update SEC radar V9
 
 on:
   workflow_dispatch:
@@ -23,7 +23,7 @@ jobs:
       - name: Install tools
         run: pip install beautifulsoup4 pyyaml
 
-      - name: StockSabq V8 production radar
+      - name: StockSabq V9 production radar
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
@@ -32,32 +32,23 @@ jobs:
           python3 - <<'PY'
           import yaml
           import json
+          import math
           import os
-          import datetime
           from pathlib import Path
 
-          UTC = datetime.timezone.utc
+          engine = Path(
+              '.github/workflows/test-radar-v9.yml'
+          )
 
-          engine = None
-
-          for path in Path('.github/workflows').glob('*.yml'):
-              workflow = yaml.safe_load(
-                  path.read_text(encoding='utf-8')
-              )
-
-              if workflow.get('name') == 'Test StockSabq V7':
-                  engine = workflow
-                  print('V7 ENGINE FOUND:', path)
-                  break
-
-          if engine is None:
-              raise RuntimeError('V7 engine not found')
-
-          steps = engine['jobs']['test']['steps']
+          workflow = yaml.safe_load(
+              engine.read_text(encoding='utf-8')
+          )
 
           source = next(
-              step['run'] for step in steps
-              if step.get('name') == 'StockSabq V7 unified radar'
+              s['run']
+              for s in workflow['jobs']['test']['steps']
+              if s.get('name') ==
+              'Test V9 discovery and price retention'
           )
 
           script = source.split('\n', 1)[1]
@@ -66,284 +57,168 @@ jobs:
           namespace = {}
 
           exec(
-              compile(script, 'stocksabq_v7', 'exec'),
+              compile(script, 'stocksabq_v9', 'exec'),
               namespace
           )
 
-          results = namespace['results']
-          filings = namespace['filings']
-          scanned = namespace['scanned']
-          feed_success = namespace['feed_success']
+          output = json.loads(
+              Path('radar-v9-test.json').read_text(
+                  encoding='utf-8'
+              )
+          )
 
-          if scanned == 0 or feed_success == 0:
-              raise RuntimeError('Unsafe update stopped')
+          pending = json.loads(
+              Path('radar-v9-pending.json').read_text(
+                  encoding='utf-8'
+              )
+          )
 
-          if not namespace['market']:
-              raise RuntimeError('Market data unavailable')
+          stats = output['statistics']
+          items = output['items']
 
-          now = datetime.datetime.now(UTC)
-          cutoff = now - datetime.timedelta(days=90)
+          if stats.get('feeds', 0) <= 0:
+              raise RuntimeError('SEC unavailable')
+
+          if stats.get('scanned', 0) <= 0:
+              raise RuntimeError('No filings scanned')
+
+          if not items:
+              raise RuntimeError('Empty radar output')
 
           allowed = {
               'NASDAQ', 'NYSE', 'NYSE AMERICAN'
           }
 
           labels = {
-              'POTENTIAL_GAP': 'فرصة محتملة تحتاج تحقق',
-              'OFFER_REVIEW': 'سعر الاستحواذ يحتاج مراجعة',
-              'STALE_OR_UNKNOWN_PRICE': 'سعر السوق غير محدث',
-              'NO_POSITIVE_GAP': 'لا توجد فجوة سعرية موجبة',
-              'STATUS_REVIEW': 'حالة الصفقة تحتاج مراجعة'
+              'POTENTIAL_GAP':
+                  'Potential opportunity',
+              'OFFER_REVIEW':
+                  'Offer requires review',
+              'STATUS_REVIEW':
+                  'Deal status requires review',
+              'ARCHIVED_REVIEW':
+                  'Archived filing',
+              'STALE_OR_UNKNOWN_PRICE':
+                  'Market price requires update',
+              'NO_POSITIVE_GAP':
+                  'No positive gap'
           }
 
-          forms = {
-              'SC TO-T': 'عرض استحواذ',
-              'SC TO-T/A': 'تعديل عرض استحواذ',
-              'SC 14D9': 'رد على عرض الاستحواذ',
-              'SC 14D9/A': 'تعديل رد على عرض',
-              'S-4': 'مستند صفقة اندماج',
-              'S-4/A': 'تعديل مستند اندماج',
-              'DEFM14A': 'وثيقة تصويت نهائية',
-              'PREM14A': 'وثيقة تصويت أولية',
-              '8-K': 'حدث جوهري',
-              '6-K': 'إفصاح شركة أجنبية'
-          }
+          clean = []
 
-          archive = {}
-
-          if os.path.exists('radar.json'):
-              with open('radar.json', encoding='utf-8') as f:
-                  previous = json.load(f)
-
-              for old in previous.get('items', []):
-                  try:
-                      stamp = datetime.datetime.fromisoformat(
-                          old['date'].replace('Z', '+00:00')
-                      )
-
-                      if stamp.tzinfo is None:
-                          stamp = stamp.replace(tzinfo=UTC)
-
-                      if stamp < cutoff:
-                          continue
-
-                      if (old.get('exchange') or '').upper() not in allowed:
-                          continue
-
-                      url = old.get('url')
-                      ticker = old.get('ticker')
-
-                      if not url or not ticker:
-                          continue
-
-                      if not namespace['sec_url'](url):
-                          continue
-
-                      price, stale, market_time = (
-                          namespace['market_info'](ticker)
-                      )
-
-                      if price is None or not 1 <= price <= 50:
-                          continue
-
-                      old['market_price'] = price
-                      old['market_time'] = market_time
-                      old['market_stale'] = stale
-                      old['premium'] = None
-                      old['indicative_premium'] = None
-                      old['gap'] = None
-                      old['verified'] = False
-                      old['target_verified'] = False
-                      old['classification'] = 'ARCHIVED_REVIEW'
-                      old['status'] = 'إفصاح سابق يحتاج إعادة تحقق'
-                      old['summary_ar'] = (
-                          'إفصاح محفوظ من الأرشيف. '
-                          'لم يتم تأكيد استمرار الصفقة.'
-                      )
-                      old['title'] = ticker + ' | إفصاح سابق'
-                      old['deal_price'] = None
-                      old['candidate_offer'] = None
-                      old['vote_date'] = None
-                      old['closing_date'] = None
-
-                      archive[url] = old
-
-                  except (ValueError, KeyError, TypeError):
-                      continue
-
-          published = 0
-          excluded = 0
-          blocked_tickers = set()
-
-          for row in results:
-              if row.get('classification') == 'STATUS_REVIEW':
-                  blocked_tickers.add(row.get('ticker'))
-
-          for url in list(archive):
-              if archive[url].get('ticker') in blocked_tickers:
-                  archive.pop(url, None)
-
-          for row in results:
-              ticker = row.get('ticker')
-              url = row.get('url')
-              price = row.get('market_price')
-              offer = row.get('candidate_offer')
-              classification = row.get('classification')
-
-              archive.pop(url, None)
-
-              if ticker in blocked_tickers:
-                  excluded += 1
+          for row in items:
+              if (
+                  row.get('exchange') or ''
+              ).upper() not in allowed:
                   continue
+
+              price = row.get('market_price')
+
+              if not isinstance(price, (int, float)):
+                  continue
+
+              if not math.isfinite(price):
+                  continue
+
+              if not 1 <= price <= 50:
+                  continue
+
+              row['verified'] = False
+              row['target_verified'] = False
+              row['premium'] = None
+
+              classification = row.get(
+                  'classification', ''
+              )
+
+              row['status'] = labels.get(
+                  classification,
+                  'Requires review'
+              )
+
+              row['summary_ar'] = row['status']
 
               if classification in (
                   'STATUS_REVIEW',
-                  'NO_POSITIVE_GAP'
+                  'ARCHIVED_REVIEW'
               ):
-                  excluded += 1
-                  continue
+                  row['gap'] = None
+                  row['indicative_premium'] = None
 
-              if price is None or not 1 <= price <= 50:
-                  excluded += 1
-                  continue
+              clean.append(row)
 
-              if (row.get('exchange') or '').upper() not in allowed:
-                  excluded += 1
-                  continue
+          if not clean:
+              raise RuntimeError('No valid radar items')
 
-              original = filings.get(url, {})
-              form = original.get('type', '')
-
-              status = labels.get(
-                  classification,
-                  'يحتاج مراجعة'
-              )
-
-              gap = row.get('gap')
-
-              if row.get('market_stale') is not False:
-                  gap = None
-
-              summary = status
-
-              if offer is not None:
-                  summary += (
-                      f' | سعر استحواذ محتمل: ${offer:.2f}'
-                  )
-
-              if gap is not None:
-                  summary += (
-                      f' | فجوة أولية: {gap:.2f}%'
-                  )
-
-              if row.get('vote_date'):
-                  summary += (
-                      ' | تصويت محتمل: '
-                      + row['vote_date']
-                  )
-
-              if row.get('closing_date'):
-                  summary += (
-                      ' | إغلاق محتمل: '
-                      + row['closing_date']
-                  )
-
-              evidence = row.get('evidence')
-
-              archive[url] = {
-                  **row,
-                  'title': ticker + ' | ' + status,
-                  'original_title': original.get(
-                      'original_title', ticker
-                  ),
-                  'type': form,
-                  'date': original.get('date', ''),
-                  'category': forms.get(form, 'اندماج واستحواذ'),
-                  'deal_status': row.get('status'),
-                  'status': status,
-                  'summary_ar': summary,
-                  'deal_price': offer,
-                  'price_evidence': evidence,
-                  'evidence': [evidence] if evidence else [],
-                  'market_source': 'Alpaca IEX',
-                  'premium': None,
-                  'indicative_premium': gap,
-                  'gap': gap,
-                  'verified': False,
-                  'target_verified': False
-              }
-
-              published += 1
-
-          items = list(archive.values())
-
-          items.sort(
-              key=lambda x: x.get('date', ''),
-              reverse=True
-          )
-
-          items.sort(
-              key=lambda x: (
-                  x.get('indicative_premium') is not None,
-                  x.get('indicative_premium') or 0
+          clean.sort(
+              key=lambda r: (
+                  r.get('classification') ==
+                  'POTENTIAL_GAP',
+                  r.get('gap') or 0
               ),
               reverse=True
           )
 
-          potential = sum(
-              x.get('classification') == 'POTENTIAL_GAP'
-              and x.get('indicative_premium') is not None
-              for x in items
+          stats['total'] = len(clean)
+
+          stats['potential_opportunities'] = sum(
+              r.get('classification') ==
+              'POTENTIAL_GAP'
+              for r in clean
           )
 
-          output = {
-              'version': 8,
-              'updated': now.isoformat(),
-              'statistics': {
-                  'feeds': feed_success,
-                  'scanned': scanned,
-                  'published': published,
-                  'potential_opportunities': potential,
-                  'confirmed_opportunities': 0,
-                  'excluded': excluded,
-                  'total': len(items)
-              },
-              'items': items
-          }
+          stats['fresh_potential_opportunities'] = sum(
+              r.get('classification') ==
+              'POTENTIAL_GAP'
+              and r.get('market_stale') is False
+              for r in clean
+          )
 
-          with open(
-              'radar.json.tmp',
-              'w',
-              encoding='utf-8'
-          ) as f:
-              json.dump(
+          stats['confirmed_opportunities'] = 0
+          stats['pending_filings'] = len(pending)
+
+          output['version'] = 9
+          output['items'] = clean
+
+          Path('radar.json.tmp').write_text(
+              json.dumps(
                   output,
-                  f,
                   ensure_ascii=False,
                   indent=2,
                   allow_nan=False
-              )
+              ),
+              encoding='utf-8'
+          )
 
-          os.replace('radar.json.tmp', 'radar.json')
+          os.replace(
+              'radar.json.tmp',
+              'radar.json'
+          )
 
-          print('\n========== STOCKSABQ V8 ==========')
-          print('Published filings:', published)
-          print('Potential opportunities:', potential)
-          print('Confirmed opportunities: 0')
-          print('Excluded:', excluded)
-          print('Total website items:', len(items))
+          Path('radar-pending.json').write_text(
+              json.dumps(
+                  pending,
+                  ensure_ascii=False,
+                  indent=2,
+                  allow_nan=False
+              ),
+              encoding='utf-8'
+          )
+
+          print('========== STOCKSABQ V9 ==========')
+          print(json.dumps(stats, indent=2))
           print('RADAR JSON READY')
-          print('========== END V8 ==========')
+          print('========== END V9 ==========')
           PY
 
-      - name: Publish StockSabq V8
+      - name: Publish StockSabq V9
         run: |
           git config user.name "StockSabq Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add radar.json
+          git add radar.json radar-pending.json
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update StockSabq radar V8"
+            git commit -m "Update StockSabq radar V9"
             git push
           fi
