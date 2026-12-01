@@ -1,0 +1,97 @@
+
+name: Test StockSabq radar
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install parser
+        run: pip install beautifulsoup4
+      - name: Test SEC and optional market data
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import os, json, time, math, datetime as dt
+          import urllib.request as u
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlencode, urljoin, urlparse, parse_qs
+          from bs4 import BeautifulSoup
+          contact=os.environ.get('SEC_CONTACT')
+          if not contact: raise RuntimeError('Missing SEC_CONTACT')
+          def get(url, headers):
+              for i in range(3):
+                  try:
+                      time.sleep(.5)
+                      with u.urlopen(u.Request(url,headers=headers),timeout=25) as r:
+                          return r.read()
+                  except Exception:
+                      if i==2: raise
+                      time.sleep(2**i)
+          def sec(url):
+              if urlparse(url).hostname!='www.sec.gov': raise ValueError('Unexpected SEC host')
+              return get(url,{'User-Agent':'StockSabq '+contact})
+          data=json.loads(sec('https://www.sec.gov/files/company_tickers_exchange.json'))
+          assert 'ticker' in data['fields'] and len(data['data'])>100
+          print('PASS SEC company directory:',len(data['data']))
+          ns={'a':'http://www.w3.org/2005/Atom'}
+          docs=0
+          for form in ['SC TO-T','SC 14D9','S-4','DEFM14A','8-K']:
+              url='https://www.sec.gov/cgi-bin/browse-edgar?'+urlencode({'action':'getcurrent','type':form,'count':10,'output':'atom'})
+              root=ET.fromstring(sec(url))
+              entries=root.findall('a:entry',ns)
+              print('PASS feed',form,'entries:',len(entries))
+              for entry in entries[:3]:
+                  link=entry.find('a:link',ns)
+                  if link is None: continue
+                  href=link.get('href','')
+                  actual=entry.findtext('a:title','',ns).split(' - ',1)[0].strip()
+                  soup=BeautifulSoup(sec(href),'html.parser')
+                  for row in soup.select('table.tableFile tr'):
+                      cells=row.find_all('td')
+                      if len(cells)<4 or cells[3].get_text(strip=True)!=actual: continue
+                      a=cells[2].find('a',href=True)
+                      if not a: continue
+                      doc=urljoin(href,a['href'])
+                      q=parse_qs(urlparse(doc).query)
+                      if 'doc' in q:
+                          doc=urljoin('https://www.sec.gov',q['doc'][0])
+                      content=BeautifulSoup(sec(doc),'html.parser').get_text(' ',strip=True)
+                      assert len(content)>100
+                      docs+=1
+                      print('PASS document',actual,'characters:',len(content))
+                      break
+                  else: continue
+                  break
+          assert docs>0, 'No primary documents parsed'
+          def gap(market,offer):
+              if not all(isinstance(v,(int,float)) and math.isfinite(v) and v>0 for v in (market,offer)): return None
+              return (offer/market-1)*100
+          assert abs(gap(2.10,2.70)-28.57142857)<1e-6
+          assert gap(0,2.70) is None and gap(None,2.70) is None
+          assert gap(4,3)==-25
+          print('PASS gap arithmetic (synthetic data only)')
+          key=os.environ.get('ALPACA_KEY')
+          secret=os.environ.get('ALPACA_SECRET')
+          if key and secret:
+              url='https://data.alpaca.markets/v2/stocks/AAPL/bars/latest?feed=iex'
+              quote=json.loads(get(url,{'APCA-API-KEY-ID':key,'APCA-API-SECRET-KEY':secret}))
+              bar=quote['bar']
+              assert bar['c']>0
+              stamp=dt.datetime.fromisoformat(bar['t'].replace('Z','+00:00'))
+              age=(dt.datetime.now(dt.timezone.utc)-stamp).total_seconds()
+              assert age>=-60
+              print('PASS market API: AAPL IEX bar; age seconds:',round(age))
+              if age>86400:
+                  print('NOTICE: bar older than 24 hours; check trading session')
+          else:
+              print('SKIP market API: optional credentials not configured')
+          print('SEC connectivity and arithmetic tests completed; no production files modified.')
+          PY
