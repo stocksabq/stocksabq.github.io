@@ -1,0 +1,127 @@
+name: Test StockSabq V6.2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install tools
+        run: pip install beautifulsoup4 pyyaml
+
+      - name: Test V6.2 extraction
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          python3 - <<'PY'
+          import yaml
+          from pathlib import Path
+          from decimal import Decimal
+
+          workflow = yaml.safe_load(
+              Path('.github/workflows/test-radar-v6.yml').read_text()
+          )
+
+          steps = workflow['jobs']['test']['steps']
+
+          source = next(
+              s['run'] for s in steps
+              if 'extraction' in s.get('name', '').lower()
+          )
+
+          script = source.split('\n', 1)[1]
+          script = script.rsplit('\nPY', 1)[0]
+
+          namespace = {}
+          exec(compile(script, 'radar_v61', 'exec'), namespace)
+
+          results = namespace['results']
+
+          print('\n========== V6.2 SUMMARY ==========')
+
+          opportunities = []
+          excluded = 0
+          pending = 0
+
+          for row in results:
+              ticker = row.get('ticker')
+              offer = row.get('candidate_price')
+              market = row.get('market_reference')
+              status = row.get('status')
+
+              if status in (
+                  'COMPLETION_MENTION',
+                  'TERMINATION_MENTION',
+                  'CONFLICT_REVIEW'
+              ):
+                  print(ticker, '| EXCLUDED:', status)
+                  excluded += 1
+                  continue
+
+              if market is None or not 1 <= market <= 50:
+                  print(ticker, '| OUTSIDE PRICE RANGE')
+                  excluded += 1
+                  continue
+
+              if row.get('market_stale') is not False:
+                  print(ticker, '| STALE OR UNKNOWN PRICE')
+                  pending += 1
+                  continue
+
+              if offer is None or offer <= 0:
+                  print(ticker, '| NO CASH OFFER FOUND')
+                  pending += 1
+                  continue
+
+              offer_d = Decimal(str(offer))
+              market_d = Decimal(str(market))
+
+              gap = (offer_d - market_d) / market_d * 100
+
+              if gap <= 0:
+                  print(ticker, '| NO POSITIVE GAP')
+                  excluded += 1
+                  continue
+
+              opportunities.append({
+                  'ticker': ticker,
+                  'market': market,
+                  'candidate_offer': offer,
+                  'gap': float(gap),
+                  'status': status,
+                  'verified': False,
+                  'url': row.get('url')
+              })
+
+          opportunities.sort(
+              key=lambda x: x['gap'],
+              reverse=True
+          )
+
+          print('\n===== POTENTIAL GAPS - UNVERIFIED =====')
+
+          for row in opportunities:
+              print(
+                  row['ticker'],
+                  '| Market:', row['market'],
+                  '| Candidate offer:', row['candidate_offer'],
+                  '| Gap:', round(row['gap'], 2), '%',
+                  '| MANUAL REVIEW REQUIRED'
+              )
+              print('SEC:', row['url'])
+
+          print('\nPotential opportunities:', len(opportunities))
+          print('Excluded:', excluded)
+          print('Pending review:', pending)
+          print('Confirmed opportunities: 0')
+          print('Website unchanged')
+          print('========== END V6.2 ==========')
+          PY
