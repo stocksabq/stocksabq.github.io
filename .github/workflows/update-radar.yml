@@ -1,4 +1,4 @@
-name: Update SEC radar
+name: Update SEC radar V8
 
 on:
   workflow_dispatch:
@@ -15,605 +15,335 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install tools
-        run: pip install beautifulsoup4
+        run: pip install beautifulsoup4 pyyaml
 
-      - name: Fetch and analyze SEC filings
+      - name: StockSabq V8 production radar
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
         run: |
           python3 - <<'PY'
-          import urllib.request
-          import urllib.parse
-          import xml.etree.ElementTree as ET
+          import yaml
           import json
-          import datetime
           import os
-          import time
-          import re
-          import math
-          from bs4 import BeautifulSoup
+          import datetime
+          from pathlib import Path
 
-          contact = os.environ.get("SEC_CONTACT")
-          key = os.environ.get("ALPACA_KEY")
-          secret = os.environ.get("ALPACA_SECRET")
+          UTC = datetime.timezone.utc
 
-          if not contact:
-              raise RuntimeError("Missing SEC_CONTACT")
+          engine = None
 
-          headers = {
-              "User-Agent": "StockSabq " + contact
-          }
-
-          def get(url, request_headers):
-              for attempt in range(3):
-                  try:
-                      time.sleep(0.4)
-                      req = urllib.request.Request(
-                          url, headers=request_headers
-                      )
-                      with urllib.request.urlopen(
-                          req, timeout=30
-                      ) as response:
-                          return response.read()
-                  except Exception:
-                      if attempt == 2:
-                          raise
-                      time.sleep(2 ** attempt)
-
-          def fetch(url):
-              return get(url, headers)
-
-          def read_document(url, form):
-              soup = BeautifulSoup(
-                  fetch(url), "html.parser"
+          for path in Path('.github/workflows').glob('*.yml'):
+              workflow = yaml.safe_load(
+                  path.read_text(encoding='utf-8')
               )
-              documents = []
 
-              for row in soup.select("table.tableFile tr"):
-                  cells = row.find_all("td")
-                  if len(cells) < 4:
-                      continue
+              if workflow.get('name') == 'Test StockSabq V7':
+                  engine = workflow
+                  print('V7 ENGINE FOUND:', path)
+                  break
 
-                  kind = cells[3].get_text(strip=True)
+          if engine is None:
+              raise RuntimeError('V7 engine not found')
 
-                  if kind != form and not kind.startswith(
-                      ("EX-2.", "EX-99.")
-                  ):
-                      continue
+          steps = engine['jobs']['test']['steps']
 
-                  link = cells[2].find("a", href=True)
-                  if not link:
-                      continue
+          source = next(
+              step['run'] for step in steps
+              if step.get('name') == 'StockSabq V7 unified radar'
+          )
 
-                  doc_url = urllib.parse.urljoin(
-                      url, link["href"]
-                  )
+          script = source.split('\n', 1)[1]
+          script = script.rsplit('\nPY', 1)[0]
 
-                  parsed = urllib.parse.urlparse(doc_url)
-                  query = urllib.parse.parse_qs(parsed.query)
+          namespace = {}
 
-                  if "doc" in query:
-                      doc_url = urllib.parse.urljoin(
-                          "https://www.sec.gov",
-                          query["doc"][0]
-                      )
+          exec(
+              compile(script, 'stocksabq_v7', 'exec'),
+              namespace
+          )
 
-                  if urllib.parse.urlparse(
-                      doc_url
-                  ).hostname != "www.sec.gov":
-                      continue
+          results = namespace['results']
+          filings = namespace['filings']
+          scanned = namespace['scanned']
+          feed_success = namespace['feed_success']
 
-                  documents.append((kind != form, doc_url))
+          if scanned == 0 or feed_success == 0:
+              raise RuntimeError('Unsafe update stopped')
 
-              texts = []
+          if not namespace['market']:
+              raise RuntimeError('Market data unavailable')
 
-              for _, doc_url in sorted(documents)[:4]:
-                  try:
-                      document = BeautifulSoup(
-                          fetch(doc_url), "html.parser"
-                      )
-                      texts.append(
-                          document.get_text(" ", strip=True)
-                      )
-                  except Exception as error:
-                      print("Document:", type(error).__name__)
-
-              return " ".join(texts)
-
-          companies = {}
-
-          data = json.loads(fetch(
-              "https://www.sec.gov/files/company_tickers_exchange.json"
-          ))
+          now = datetime.datetime.now(UTC)
+          cutoff = now - datetime.timedelta(days=90)
 
           allowed = {
-              "NASDAQ", "NYSE", "NYSE AMERICAN"
+              'NASDAQ', 'NYSE', 'NYSE AMERICAN'
           }
 
-          for row in data["data"]:
-              cik, name, ticker, exchange = row
-
-              if (exchange or "").upper() not in allowed:
-                  continue
-
-              companies.setdefault(str(cik), {
-                  "ticker": ticker,
-                  "exchange": exchange,
-                  "name": name
-              })
+          labels = {
+              'POTENTIAL_GAP': 'فرصة محتملة تحتاج تحقق',
+              'OFFER_REVIEW': 'سعر الاستحواذ يحتاج مراجعة',
+              'STALE_OR_UNKNOWN_PRICE': 'سعر السوق غير محدث',
+              'NO_POSITIVE_GAP': 'لا توجد فجوة سعرية موجبة',
+              'STATUS_REVIEW': 'حالة الصفقة تحتاج مراجعة'
+          }
 
           forms = {
-              "SC TO-T": "عرض استحواذ",
-              "SC TO-T/A": "تعديل عرض استحواذ",
-              "SC 14D9": "رد على عرض الاستحواذ",
-              "SC 14D9/A": "تعديل رد على عرض",
-              "S-4": "تسجيل أوراق مالية لصفقة",
-              "S-4/A": "تعديل مستند الصفقة",
-              "DEFM14A": "وثيقة تصويت نهائية",
-              "PREM14A": "وثيقة تصويت أولية",
-              "8-K": "حدث جوهري",
-              "6-K": "إفصاح شركة أجنبية"
+              'SC TO-T': 'عرض استحواذ',
+              'SC TO-T/A': 'تعديل عرض استحواذ',
+              'SC 14D9': 'رد على عرض الاستحواذ',
+              'SC 14D9/A': 'تعديل رد على عرض',
+              'S-4': 'مستند صفقة اندماج',
+              'S-4/A': 'تعديل مستند اندماج',
+              'DEFM14A': 'وثيقة تصويت نهائية',
+              'PREM14A': 'وثيقة تصويت أولية',
+              '8-K': 'حدث جوهري',
+              '6-K': 'إفصاح شركة أجنبية'
           }
-
-          patterns = [
-              r"agreement and plan of merger",
-              r"definitive merger agreement",
-              r"definitive acquisition agreement",
-              r"business combination agreement",
-              r"tender offer",
-              r"entered into.{0,150}merger agreement",
-              r"completed.{0,100}acquisition",
-              r"completed.{0,100}merger"
-          ]
-
-          price_patterns = [
-              r"(?:merger consideration|offer price|purchase price)\s+(?:of|is|equal to|will be)\s+\$\s*(\d+(?:\.\d+)?)\s*(?:in cash\s*)?per share",
-              r"\$\s*(\d+(?:\.\d+)?)\s+per share in cash",
-              r"\$\s*(\d+(?:\.\d+)?)\s+in cash per share",
-              r"cash consideration of\s+\$\s*(\d+(?:\.\d+)?)\s+per share"
-          ]
-
-          date_pattern = (
-              r"(January|February|March|April|May|June|"
-              r"July|August|September|October|November|December)"
-              r"\s+\d{1,2},?\s+\d{4}"
-          )
-
-          def extract_date(text, prefixes):
-              dates = set()
-
-              for prefix in prefixes:
-                  pattern = (
-                      prefix + r".{0,100}?(" + date_pattern + r")"
-                  )
-
-                  for match in re.finditer(
-                      pattern, text, re.I
-                  ):
-                      value = match.group(1).replace(",", "")
-
-                      try:
-                          parsed = datetime.datetime.strptime(
-                              value.title(), "%B %d %Y"
-                          ).date()
-
-                          dates.add(parsed.isoformat())
-
-                      except ValueError:
-                          continue
-
-              if len(dates) == 1:
-                  return next(iter(dates))
-
-              return None
-
-          now = datetime.datetime.now(
-              datetime.timezone.utc
-          )
-
-          cutoff = now - datetime.timedelta(days=90)
 
           archive = {}
 
-          if os.path.exists("radar.json"):
-              with open(
-                  "radar.json", encoding="utf-8"
-              ) as f:
+          if os.path.exists('radar.json'):
+              with open('radar.json', encoding='utf-8') as f:
                   previous = json.load(f)
 
-              for old in previous.get("items", []):
+              for old in previous.get('items', []):
                   try:
                       stamp = datetime.datetime.fromisoformat(
-                          old["date"].replace("Z", "+00:00")
+                          old['date'].replace('Z', '+00:00')
                       )
 
                       if stamp.tzinfo is None:
-                          stamp = stamp.replace(
-                              tzinfo=datetime.timezone.utc
-                          )
+                          stamp = stamp.replace(tzinfo=UTC)
 
-                      if (
-                          stamp >= cutoff
-                          and old.get("url")
-                          and old.get("ticker")
-                          and (old.get("exchange") or "").upper()
-                          in allowed
-                      ):
-                          archive[old["url"]] = old
+                      if stamp < cutoff:
+                          continue
+
+                      if (old.get('exchange') or '').upper() not in allowed:
+                          continue
+
+                      url = old.get('url')
+                      ticker = old.get('ticker')
+
+                      if not url or not ticker:
+                          continue
+
+                      if not namespace['sec_url'](url):
+                          continue
+
+                      price, stale, market_time = (
+                          namespace['market_info'](ticker)
+                      )
+
+                      if price is None or not 1 <= price <= 50:
+                          continue
+
+                      old['market_price'] = price
+                      old['market_time'] = market_time
+                      old['market_stale'] = stale
+                      old['premium'] = None
+                      old['indicative_premium'] = None
+                      old['gap'] = None
+                      old['verified'] = False
+                      old['target_verified'] = False
+                      old['classification'] = 'ARCHIVED_REVIEW'
+                      old['status'] = 'إفصاح سابق يحتاج إعادة تحقق'
+                      old['summary_ar'] = (
+                          'إفصاح محفوظ من الأرشيف. '
+                          'لم يتم تأكيد استمرار الصفقة.'
+                      )
+                      old['title'] = ticker + ' | إفصاح سابق'
+                      old['deal_price'] = None
+                      old['candidate_offer'] = None
+                      old['vote_date'] = None
+                      old['closing_date'] = None
+
+                      archive[url] = old
 
                   except (ValueError, KeyError, TypeError):
                       continue
 
-          items = []
-          seen = set()
-          successful_feeds = 0
-          ns = {"a": "http://www.w3.org/2005/Atom"}
+          published = 0
+          excluded = 0
+          blocked_tickers = set()
 
-          for form in forms:
-              params = urllib.parse.urlencode({
-                  "action": "getcurrent",
-                  "type": form,
-                  "count": 100,
-                  "output": "atom"
-              })
+          for row in results:
+              if row.get('classification') == 'STATUS_REVIEW':
+                  blocked_tickers.add(row.get('ticker'))
 
-              url = (
-                  "https://www.sec.gov/cgi-bin/browse-edgar?"
-                  + params
-              )
+          for url in list(archive):
+              if archive[url].get('ticker') in blocked_tickers:
+                  archive.pop(url, None)
 
-              try:
-                  root = ET.fromstring(fetch(url))
-                  successful_feeds += 1
+          for row in results:
+              ticker = row.get('ticker')
+              url = row.get('url')
+              price = row.get('market_price')
+              offer = row.get('candidate_offer')
+              classification = row.get('classification')
 
-              except Exception as error:
-                  print("Feed:", form, type(error).__name__)
+              archive.pop(url, None)
+
+              if ticker in blocked_tickers:
+                  excluded += 1
                   continue
 
-              for entry in root.findall("a:entry", ns):
-                  link = entry.find("a:link", ns)
+              if classification in (
+                  'STATUS_REVIEW',
+                  'NO_POSITIVE_GAP'
+              ):
+                  excluded += 1
+                  continue
 
-                  if link is None:
-                      continue
+              if price is None or not 1 <= price <= 50:
+                  excluded += 1
+                  continue
 
-                  href = link.get("href", "")
+              if (row.get('exchange') or '').upper() not in allowed:
+                  excluded += 1
+                  continue
 
-                  if not href or href in seen:
-                      continue
+              original = filings.get(url, {})
+              form = original.get('type', '')
 
-                  title = entry.findtext("a:title", "", ns)
-                  match = re.search(r"\((\d{10})\)", title)
+              status = labels.get(
+                  classification,
+                  'يحتاج مراجعة'
+              )
 
-                  cik = (
-                      match.group(1).lstrip("0")
-                      if match else ""
+              gap = row.get('gap')
+
+              if row.get('market_stale') is not False:
+                  gap = None
+
+              summary = status
+
+              if offer is not None:
+                  summary += (
+                      f' | سعر استحواذ محتمل: ${offer:.2f}'
                   )
 
-                  company = companies.get(cik)
-
-                  if not company:
-                      continue
-
-                  actual_form = title.split(
-                      " - ", 1
-                  )[0].strip()
-
-                  if actual_form not in forms:
-                      continue
-
-                  ticker = company["ticker"]
-
-                  if actual_form == "8-K":
-                      summary = entry.findtext(
-                          "a:summary", "", ns
-                      )
-
-                      clean = BeautifulSoup(
-                          summary, "html.parser"
-                      ).get_text(" ", strip=True)
-
-                      if not re.search(
-                          r"Items?\s+(1\.01|2\.01|1\.02|5\.07|8\.01)\b",
-                          clean, re.I
-                      ):
-                          continue
-
-                  try:
-                      text = read_document(
-                          href, actual_form
-                      )
-
-                  except Exception as error:
-                      print(ticker, type(error).__name__)
-                      continue
-
-                  if not text:
-                      continue
-
-                  text = re.sub(r"\s+", " ", text)
-
-                  evidence = []
-
-                  for pattern in patterns:
-                      result = re.search(
-                          pattern, text, re.I
-                      )
-
-                      if result:
-                          evidence.append(result.group(0))
-
-                  if not evidence:
-                      continue
-
-                  candidates = {}
-                  deal_price = None
-                  price_evidence = None
-
-                  for pattern in price_patterns:
-                      for result in re.finditer(
-                          pattern, text, re.I
-                      ):
-                          value = float(result.group(1))
-
-                          if math.isfinite(value) and value > 0:
-                              candidates[value] = result.group(0)
-
-                  if len(candidates) == 1:
-                      deal_price, price_evidence = next(
-                          iter(candidates.items())
-                      )
-
-                  vote_date = extract_date(text, [
-                      r"special meeting will be held on",
-                      r"special meeting to be held on",
-                      r"special meeting is scheduled for",
-                      r"shareholder meeting will be held on"
-                  ])
-
-                  closing_date = extract_date(text, [
-                      r"expected to close on",
-                      r"scheduled to close on",
-                      r"closing is expected to occur on",
-                      r"anticipated closing date is"
-                  ])
-
-                  status = {
-                      "SC TO-T": "إفصاح عرض استحواذ",
-                      "SC TO-T/A": "تعديل عرض استحواذ",
-                      "SC 14D9": "رد على عرض استحواذ",
-                      "DEFM14A": "وثيقة تصويت نهائية",
-                      "PREM14A": "وثيقة تصويت أولية",
-                      "8-K": "إشارة إلى اتفاقية أو استحواذ"
-                  }.get(
-                      actual_form,
-                      "صفقة محتملة تحتاج مراجعة"
+              if gap is not None:
+                  summary += (
+                      f' | فجوة أولية: {gap:.2f}%'
                   )
 
-                  arabic_summary = (
-                      "رصد المحرك عبارات مرتبطة "
-                      "بالاندماج أو الاستحواذ. "
-                      + status
+              if row.get('vote_date'):
+                  summary += (
+                      ' | تصويت محتمل: '
+                      + row['vote_date']
                   )
 
-                  display = (
-                      ticker + " | " + status
-                      + " | " + company["name"]
+              if row.get('closing_date'):
+                  summary += (
+                      ' | إغلاق محتمل: '
+                      + row['closing_date']
                   )
 
-                  if deal_price is not None:
-                      arabic_summary += (
-                          f" | سعر محتمل: ${deal_price:.2f}"
-                          " للسهم - يحتاج تحقق"
-                      )
+              evidence = row.get('evidence')
 
-                      display += (
-                          f" | سعر محتمل ${deal_price:.2f}"
-                      )
+              archive[url] = {
+                  **row,
+                  'title': ticker + ' | ' + status,
+                  'original_title': original.get(
+                      'original_title', ticker
+                  ),
+                  'type': form,
+                  'date': original.get('date', ''),
+                  'category': forms.get(form, 'اندماج واستحواذ'),
+                  'deal_status': row.get('status'),
+                  'status': status,
+                  'summary_ar': summary,
+                  'deal_price': offer,
+                  'price_evidence': evidence,
+                  'evidence': [evidence] if evidence else [],
+                  'market_source': 'Alpaca IEX',
+                  'premium': None,
+                  'indicative_premium': gap,
+                  'gap': gap,
+                  'verified': False,
+                  'target_verified': False
+              }
 
-                  if vote_date:
-                      arabic_summary += (
-                          f" | تصويت محتمل: {vote_date}"
-                      )
-
-                  if closing_date:
-                      arabic_summary += (
-                          f" | إغلاق متوقع: {closing_date}"
-                      )
-
-                  seen.add(href)
-
-                  items.append({
-                      "title": display,
-                      "original_title": title,
-                      "ticker": ticker,
-                      "company": company["name"],
-                      "exchange": company["exchange"],
-                      "category": forms[actual_form],
-                      "status": status,
-                      "summary_ar": arabic_summary,
-                      "date": entry.findtext(
-                          "a:updated", "", ns
-                      ),
-                      "type": actual_form,
-                      "url": href,
-                      "deal_price": deal_price,
-                      "price_evidence": price_evidence,
-                      "market_price": None,
-                      "market_time": None,
-                      "market_source": None,
-                      "market_stale": None,
-                      "premium": None,
-                      "indicative_premium": None,
-                      "vote_date": vote_date,
-                      "closing_date": closing_date,
-                      "evidence": evidence,
-                      "verified": False
-                  })
-
-          if successful_feeds == 0:
-              raise RuntimeError("All SEC feeds failed")
-
-          new_count = len(items)
-
-          for item in items:
-              archive[item["url"]] = item
+              published += 1
 
           items = list(archive.values())
 
-          for item in items:
-              item["title"] = re.sub(
-                  r" \| السوق \$.*$", "",
-                  item.get("title", "")
-              )
-
-              item["summary_ar"] = re.sub(
-                  r" \| فجوة أولية.*$", "",
-                  item.get("summary_ar", "")
-              )
-
-              item["premium"] = None
-              item["indicative_premium"] = None
-              item["market_stale"] = True
-
-          print("New matched filings:", new_count)
-          print("Archived filings:", len(items))
-
-          market = {}
-
-          if key and secret:
-              alpaca_headers = {
-                  "APCA-API-KEY-ID": key,
-                  "APCA-API-SECRET-KEY": secret
-              }
-
-              symbols = sorted({
-                  item["ticker"] for item in items
-              })
-
-              for start in range(0, len(symbols), 50):
-                  batch = symbols[start:start + 50]
-
-                  params = urllib.parse.urlencode({
-                      "symbols": ",".join(batch),
-                      "feed": "iex"
-                  })
-
-                  url = (
-                      "https://data.alpaca.markets"
-                      "/v2/stocks/bars/latest?"
-                      + params
-                  )
-
-                  try:
-                      result = json.loads(
-                          get(url, alpaca_headers)
-                      )
-
-                      market.update(result.get("bars", {}))
-
-                  except Exception as error:
-                      print("Market API:", type(error).__name__)
-
-          else:
-              print("Alpaca credentials unavailable")
-
-          now = datetime.datetime.now(
-              datetime.timezone.utc
-          )
-
-          for item in items:
-              bar = market.get(item["ticker"])
-
-              if bar:
-                  try:
-                      price = float(bar["c"])
-
-                      stamp = datetime.datetime.fromisoformat(
-                          bar["t"].replace("Z", "+00:00")
-                      )
-
-                      age = (now - stamp).total_seconds()
-
-                      if (
-                          math.isfinite(price)
-                          and price > 0
-                          and age >= -60
-                      ):
-                          item["market_price"] = price
-                          item["market_time"] = bar["t"]
-                          item["market_source"] = "Alpaca IEX"
-                          item["market_stale"] = age > 900
-
-                  except (ValueError, TypeError, KeyError):
-                      pass
-
-              price = item.get("market_price")
-
-              if not price:
-                  continue
-
-              item["title"] += (
-                  f" | السوق ${price:.4f}"
-              )
-
-              if item["market_stale"]:
-                  item["title"] += " (سعر سابق)"
-
-              offer = item.get("deal_price")
-
-              if offer is not None and not item["market_stale"]:
-                  gap = round(
-                      (offer / price - 1) * 100, 2
-                  )
-
-                  item["indicative_premium"] = gap
-
-                  item["summary_ar"] += (
-                      f" | فجوة أولية {gap:.2f}%"
-                      " - غير مؤكدة"
-                  )
-
           items.sort(
-              key=lambda x: x.get("date", ""),
+              key=lambda x: x.get('date', ''),
               reverse=True
           )
 
+          items.sort(
+              key=lambda x: (
+                  x.get('indicative_premium') is not None,
+                  x.get('indicative_premium') or 0
+              ),
+              reverse=True
+          )
+
+          potential = sum(
+              x.get('classification') == 'POTENTIAL_GAP'
+              and x.get('indicative_premium') is not None
+              for x in items
+          )
+
+          output = {
+              'version': 8,
+              'updated': now.isoformat(),
+              'statistics': {
+                  'feeds': feed_success,
+                  'scanned': scanned,
+                  'published': published,
+                  'potential_opportunities': potential,
+                  'confirmed_opportunities': 0,
+                  'excluded': excluded,
+                  'total': len(items)
+              },
+              'items': items
+          }
+
           with open(
-              "radar.json.tmp", "w", encoding="utf-8"
+              'radar.json.tmp',
+              'w',
+              encoding='utf-8'
           ) as f:
-              json.dump({
-                  "updated": now.isoformat(),
-                  "version": 5,
-                  "items": items
-              }, f, ensure_ascii=False, indent=2)
+              json.dump(
+                  output,
+                  f,
+                  ensure_ascii=False,
+                  indent=2,
+                  allow_nan=False
+              )
 
-          os.replace("radar.json.tmp", "radar.json")
+          os.replace('radar.json.tmp', 'radar.json')
 
-          print("Matched filings:", len(items))
-          print("Market prices:", len(market))
-          print("Offer prices:", sum(
-              x.get("deal_price") is not None for x in items
-          ))
-          print("Vote dates:", sum(
-              x.get("vote_date") is not None for x in items
-          ))
-          print("Closing dates:", sum(
-              x.get("closing_date") is not None for x in items
-          ))
+          print('\n========== STOCKSABQ V8 ==========')
+          print('Published filings:', published)
+          print('Potential opportunities:', potential)
+          print('Confirmed opportunities: 0')
+          print('Excluded:', excluded)
+          print('Total website items:', len(items))
+          print('RADAR JSON READY')
+          print('========== END V8 ==========')
           PY
 
-      - name: Save radar
+      - name: Publish StockSabq V8
         run: |
           git config user.name "StockSabq Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add radar.json
-          git diff --cached --quiet || git commit -m "Update StockSabq radar v5"
-          git push
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update StockSabq radar V8"
+            git push
+          fi
