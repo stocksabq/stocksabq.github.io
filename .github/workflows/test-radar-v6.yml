@@ -1,4 +1,4 @@
-name: Test StockSabq V6
+name: Test StockSabq V6.1
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ jobs:
       - name: Install tools
         run: pip install beautifulsoup4
 
-      - name: Test V6 extraction
+      - name: Test V6.1 extraction
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: |
@@ -25,93 +25,175 @@ jobs:
           import re
           import json
           import os
-          import urllib.request
           import time
+          import urllib.request
           from bs4 import BeautifulSoup
           from urllib.parse import urljoin, urlparse, parse_qs
 
           def extract(text):
               text = re.sub(r'\s+', ' ', text)
+              found = {}
 
-              patterns = [
-                  r'\$\s*(\d+(?:\.\d+)?)\s+(?:in cash\s+)?per\s+(?:outstanding\s+)?(?:share|ADS)\b',
-                  r'\$\s*(\d+(?:\.\d+)?)\s+in cash for each\s+(?:outstanding\s+)?share\b',
-                  r'per share\s+(?:cash\s+)?(?:merger consideration|purchase price|offer price)\s+of\s+\$\s*(\d+(?:\.\d+)?)'
-              ]
+              pattern = (
+                  r'\$\s*(\d+(?:\.\d+)?)\s*'
+                  r'(?:per share\s+in cash|'
+                  r'in cash\s+per share|'
+                  r'in cash for each share)'
+              )
 
-              results = {}
+              for m in re.finditer(pattern, text, re.I):
+                  before = text[
+                      max(0, m.start()-220):m.start()
+                  ]
 
-              for pattern in patterns:
-                  for m in re.finditer(pattern, text, re.I):
-                      context = text[
-                          max(0, m.start()-220):m.end()+180
-                      ]
+                  after = text[m.end():m.end()+150]
 
-                      if not re.search(
-                          r'merger consideration|tender offer|acquire|acquisition|merger agreement|offer price',
-                          context, re.I
-                      ):
-                          continue
+                  if re.search(
+                      r'(?:par value|exercise price|dividend)\s*(?:of\s*)?$',
+                      before, re.I
+                  ):
+                      continue
 
-                      if re.search(
-                          r'\b(warrant|exercise price|option exercise|historical|terminated)\b',
-                          context, re.I
-                      ):
-                          continue
+                  if re.search(
+                      r'\b(?:proposal|proposed|non.binding|dividend|warrant|exercise price)\b',
+                      before[-130:], re.I
+                  ):
+                      continue
 
-                      if not re.search(
-                          r'\bcash\b', context, re.I
-                      ):
-                          continue
+                  strong = re.search(
+                      r'right to receive|converted into|merger consideration|offer price|acquired all outstanding shares',
+                      before, re.I
+                  )
 
-                      results[float(m.group(1))] = context
+                  if not strong and not re.search(
+                      r'merger consideration',
+                      after, re.I
+                  ):
+                      continue
 
-              return results
+                  value = float(m.group(1))
+
+                  if value <= 0:
+                      continue
+
+                  found[value] = (
+                      before[-180:] + m.group() + after
+                  )
+
+              return found
+
+          def classify(text):
+              text = re.sub(r'\s+', ' ', text)
+
+              completed = re.search(
+                  r'the merger became effective|'
+                  r'announced the completion of the merger|'
+                  r'completed the acquisition of|'
+                  r'the merger was completed|'
+                  r'consummated the merger',
+                  text, re.I
+              )
+
+              terminated = re.search(
+                  r'terminated the merger agreement|'
+                  r'merger agreement was terminated|'
+                  r'announced the termination of the merger',
+                  text, re.I
+              )
+
+              if completed and terminated:
+                  return 'CONFLICT_REVIEW'
+
+              if terminated:
+                  return 'TERMINATION_MENTION'
+
+              if completed:
+                  return 'COMPLETION_MENTION'
+
+              return 'STATUS_UNCONFIRMED'
 
           assert list(extract(
-              'Under the merger agreement, each share will receive $12.50 in cash per share.'
-          )) == [12.5]
+              'Each share will be converted into the right to receive $47.50 per share in cash.'
+          )) == [47.5]
 
           assert not extract(
-              'The warrant exercise price is $5 per share in cash.'
+              'A non-binding proposal to acquire shares for $35 per share in cash.'
           )
 
           assert not extract(
-              'The acquisition offer price is $7 per share in stock.'
+              'The pre-closing dividend of $2.25 per share in cash.'
           )
 
-          assert len(extract(
-              'The tender offer pays $5 per share in cash or $6 per share in cash.'
-          )) == 2
+          assert not extract(
+              'The par value $0.01 per share, or $14.35 in cash.'
+          )
 
-          print('Synthetic tests passed')
+          assert list(extract(
+              'Acquired all outstanding shares for $35 per share in cash.'
+          )) == [35.0]
 
-          contact = os.environ['SEC_CONTACT']
+          assert classify(
+              'The merger became effective today.'
+          ) == 'COMPLETION_MENTION'
+
+          assert classify(
+              'The merger agreement was terminated.'
+          ) == 'TERMINATION_MENTION'
+
+          print('V6.1 synthetic tests passed')
+
+          contact = os.environ.get('SEC_CONTACT')
 
           if not contact:
               raise RuntimeError('Missing SEC_CONTACT')
 
           def fetch(url):
-              time.sleep(0.5)
+              for attempt in range(3):
+                  try:
+                      time.sleep(0.5)
 
-              req = urllib.request.Request(
-                  url,
-                  headers={
-                      'User-Agent': 'StockSabq ' + contact
-                  }
-              )
+                      req = urllib.request.Request(
+                          url,
+                          headers={
+                              'User-Agent': 'StockSabq ' + contact
+                          }
+                      )
 
-              with urllib.request.urlopen(
-                  req, timeout=30
-              ) as response:
-                  return response.read()
+                      with urllib.request.urlopen(
+                          req, timeout=30
+                      ) as response:
+                          return response.read()
+
+                  except Exception:
+                      if attempt == 2:
+                          raise
+
+                      time.sleep(2 ** attempt)
 
           with open(
               'radar.json', encoding='utf-8'
           ) as f:
               items = json.load(f)['items']
 
+          priorities = {
+              'BRZE', 'CCC', 'DSGR', 'BOLD', 'EQBK'
+          }
+
+          items.sort(
+              key=lambda x: x.get('ticker') not in priorities
+          )
+
+          scanned = 0
+          errors = 0
+          documents_read = 0
+          single = 0
+          multiple = 0
+          empty = 0
+          results = []
+
           for item in items[:25]:
+              ticker = item.get('ticker', 'UNKNOWN')
+
               try:
                   url = item['url']
 
@@ -122,7 +204,9 @@ jobs:
                       fetch(url), 'html.parser'
                   )
 
-                  results = {}
+                  candidates = {}
+                  documents = []
+                  statuses = set()
 
                   for row in soup.select('table.tableFile tr'):
                       cells = row.find_all('td')
@@ -154,25 +238,121 @@ jobs:
                       if urlparse(doc).hostname != 'www.sec.gov':
                           continue
 
-                      document = BeautifulSoup(
-                          fetch(doc), 'html.parser'
+                      documents.append(
+                          (kind != item['type'], doc)
                       )
 
-                      results.update(
-                          extract(document.get_text(' ', strip=True))
+                  read_count = 0
+
+                  for _, doc in sorted(set(documents))[:4]:
+                      try:
+                          document = BeautifulSoup(
+                              fetch(doc), 'html.parser'
+                          )
+
+                          text = document.get_text(
+                              ' ', strip=True
+                          )
+
+                          read_count += 1
+                          documents_read += 1
+
+                          candidates.update(extract(text))
+                          statuses.add(classify(text))
+
+                      except Exception as e:
+                          errors += 1
+                          print('DOCUMENT ERROR:', ticker, str(e))
+
+                  if read_count == 0:
+                      errors += 1
+                      print(ticker, 'NO DOCUMENTS READ')
+                      continue
+
+                  scanned += 1
+
+                  if (
+                      'CONFLICT_REVIEW' in statuses
+                      or (
+                          'COMPLETION_MENTION' in statuses
+                          and 'TERMINATION_MENTION' in statuses
                       )
+                  ):
+                      status = 'CONFLICT_REVIEW'
+
+                  elif 'TERMINATION_MENTION' in statuses:
+                      status = 'TERMINATION_MENTION'
+
+                  elif 'COMPLETION_MENTION' in statuses:
+                      status = 'COMPLETION_MENTION'
+
+                  else:
+                      status = 'STATUS_UNCONFIRMED'
+
+                  prices = sorted(candidates)
+
+                  if len(prices) == 1:
+                      single += 1
+                      candidate = prices[0]
+
+                  elif len(prices) > 1:
+                      multiple += 1
+                      candidate = None
+
+                  else:
+                      empty += 1
+                      candidate = None
+
+                  market = item.get('market_price')
+
+                  result = {
+                      'ticker': ticker,
+                      'candidate_price': candidate,
+                      'all_candidates': prices,
+                      'market_reference': market,
+                      'market_stale': item.get('market_stale'),
+                      'status': status,
+                      'target_verified': False,
+                      'verified': False,
+                      'url': url
+                  }
+
+                  results.append(result)
 
                   print(
-                      item['ticker'],
-                      'UNVERIFIED candidates:',
-                      json.dumps(results, ensure_ascii=False)
+                      'RESULT:',
+                      json.dumps(result, ensure_ascii=False)
                   )
+
+                  for value, evidence in candidates.items():
+                      print(
+                          'EVIDENCE:',
+                          ticker, value, evidence
+                      )
 
               except Exception as e:
-                  print(
-                      item.get('ticker'),
-                      'ERROR',
-                      str(e)
-                  )
+                  errors += 1
+                  print('ERROR:', ticker, str(e))
+
+          print('========== V6.1 SUMMARY ==========')
+
+          for result in results:
+              print(
+                  result['ticker'],
+                  '| candidates:', result['all_candidates'],
+                  '| market:', result['market_reference'],
+                  '| status:', result['status']
+              )
+
+          print('Filings scanned:', scanned)
+          print('Documents read:', documents_read)
+          print('Single candidate:', single)
+          print('Multiple candidates:', multiple)
+          print('No candidates:', empty)
+          print('Errors:', errors)
+          print('Website unchanged')
+
+          if scanned == 0:
+              raise RuntimeError('No filings successfully scanned')
 
           PY
