@@ -1,0 +1,1121 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>ستوك سبق | رادار الاندماجات V9</title>
+
+<style>
+:root {
+  --bg: #08111f;
+  --card: #111e30;
+  --border: #24354b;
+  --green: #34d399;
+  --yellow: #fbbf24;
+  --red: #fb7185;
+  --blue: #60a5fa;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+}
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 18px;
+}
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-size: 29px;
+  font-weight: 900;
+  color: var(--green);
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+h1 {
+  font-size: 25px;
+  margin: 25px 0 8px;
+}
+h2 {
+  font-size: 19px;
+  margin: 28px 0 12px;
+}
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+button, input, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px;
+  min-height: 44px;
+}
+button { cursor: pointer; }
+button:disabled { opacity: .5; }
+button.active {
+  color: var(--green);
+  border-color: var(--green);
+}
+.refresh {
+  background: #123b32;
+  color: var(--green);
+  border-color: #236451;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.stat strong {
+  display: block;
+  font-size: 27px;
+}
+.green { color: var(--green); }
+.yellow { color: var(--yellow); }
+.red { color: var(--red); }
+.muted { color: var(--muted); }
+.toolbar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 8px;
+  margin: 18px 0;
+}
+.toolbar input, .toolbar select {
+  width: 100%;
+  min-width: 0;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.tabs button { white-space: nowrap; }
+.notice {
+  padding: 12px;
+  background: #172235;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.stock {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 17px;
+  overflow-wrap: anywhere;
+}
+.stock.potential { border-color: #28644f; }
+.stock.confirmed { border-color: var(--green); }
+.stock-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ticker {
+  color: var(--green);
+  font-size: 26px;
+  font-weight: 900;
+}
+.company {
+  font-size: 13px;
+  color: var(--muted);
+}
+.exchange {
+  font-size: 11px;
+  color: var(--blue);
+}
+.gap {
+  font-size: 26px;
+  font-weight: 900;
+  direction: ltr;
+  text-align: left;
+}
+.gap-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: left;
+}
+.status {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--yellow);
+  background: #30291b;
+  border-radius: 7px;
+  padding: 5px 9px;
+  margin: 12px 0;
+}
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 10px 0;
+}
+.metric {
+  padding: 11px;
+  background: #0b1626;
+  border-radius: 10px;
+}
+.metric-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.metric-value {
+  font-size: 21px;
+  font-weight: 700;
+  direction: ltr;
+  text-align: right;
+}
+.info {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.date-box {
+  border-right: 3px solid var(--blue);
+  padding: 7px 10px;
+  background: #0c1828;
+  margin: 9px 0;
+  font-size: 13px;
+}
+details {
+  margin-top: 12px;
+  font-size: 13px;
+}
+summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+.evidence {
+  direction: ltr;
+  text-align: left;
+  padding: 12px;
+  background: #08111f;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+.links a {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 10px;
+}
+footer {
+  margin-top: 35px;
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-width: 650px) {
+  .container { padding: 13px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .toolbar { grid-template-columns: 1fr 1fr; }
+  .toolbar input { grid-column: 1 / -1; }
+  .stock { padding: 14px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">ستوك سبق ↗</div>
+  <div class="subtitle">
+    STOCKSABQ | MERGER RADAR V9
+  </div>
+  <a href="index.html">الصفحة الرئيسية</a>
+</header>
+
+<h1>رادار الاندماجات والاستحواذات</h1>
+
+<div class="subtitle">
+  رصد الإفصاحات الرسمية للشركات الأمريكية
+  المدرجة بين 1 و50 دولارًا
+</div>
+
+<div class="notice">
+  الأسعار من Alpaca IEX وقد لا تشمل جميع
+  تداولات السوق. الفرص المستخرجة آليًا
+  تحتاج إلى التحقق من شروط الصفقة.
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <span>الإفصاحات المفحوصة</span>
+    <strong id="scanned">—</strong>
+  </div>
+  <div class="stat">
+    <span>فرص محتملة بسعر حديث</span>
+    <strong id="potential" class="green">—</strong>
+  </div>
+  <div class="stat">
+    <span>فرص متحقق منها</span>
+    <strong id="confirmed" class="green">—</strong>
+  </div>
+  <div class="stat">
+    <span>تحتاج مراجعة</span>
+    <strong id="review" class="yellow">—</strong>
+  </div>
+  <div class="stat">
+    <span>إفصاحات مؤرشفة</span>
+    <strong id="archived">—</strong>
+  </div>
+  <div class="stat">
+    <span>أسعار قديمة أو مفقودة</span>
+    <strong id="stale" class="yellow">—</strong>
+  </div>
+  <div class="stat">
+    <span>إجمالي الإفصاحات</span>
+    <strong id="total">—</strong>
+  </div>
+  <div class="stat">
+    <span>المستبعدة في آخر تشغيل</span>
+    <strong id="excluded">—</strong>
+  </div>
+</div>
+
+<button id="refresh" class="refresh">
+  ↻ تحديث البيانات المنشورة
+</button>
+
+<div id="updated" class="info">
+  جارٍ تحميل البيانات...
+</div>
+
+<div id="message" class="notice" hidden></div>
+
+<div class="toolbar">
+
+  <input id="search"
+    placeholder="ابحث بالرمز أو اسم الشركة"
+    autocomplete="off">
+
+  <select id="exchange">
+    <option value="">جميع البورصات</option>
+    <option value="NASDAQ">Nasdaq</option>
+    <option value="NYSE">NYSE</option>
+    <option value="NYSE AMERICAN">NYSE American</option>
+  </select>
+
+  <select id="sort">
+    <option value="gap">أعلى فجوة سعرية</option>
+    <option value="new">أحدث الإفصاحات</option>
+    <option value="price">أقل سعر سوق</option>
+    <option value="date">أقرب موعد محتمل</option>
+  </select>
+
+  <select id="form">
+    <option value="">جميع الإفصاحات</option>
+    <option value="tender">عروض الاستحواذ وتعديلاتها</option>
+    <option value="merger">مستندات الاندماج وتعديلاتها</option>
+    <option value="vote">وثائق التصويت</option>
+    <option value="event">الأحداث الجوهرية</option>
+  </select>
+
+  <select id="freshness">
+    <option value="">جميع حالات الأسعار</option>
+    <option value="fresh">أسعار حديثة فقط</option>
+    <option value="stale">أسعار قديمة أو مفقودة</option>
+  </select>
+
+</div>
+
+<div class="tabs" id="tabs">
+  <button data-tab="all" class="active">الكل</button>
+  <button data-tab="potential">الفرص المحتملة</button>
+  <button data-tab="confirmed">المتحقق منها</button>
+  <button data-tab="review">قيد المراجعة</button>
+  <button data-tab="archive">الأرشيف</button>
+</div>
+
+<div id="count" class="info"></div>
+<div id="results"></div>
+
+<footer>
+  <strong>ستوك سبق — StockSabq V9</strong>
+  <p>
+    البيانات لأغراض المعلومات والمتابعة.
+    الفجوة السعرية ليست ربحًا مضمونًا.
+    قد تتغير شروط الصفقات أو تتأخر أو تُلغى.
+  </p>
+  <p>
+    تحديث العرض كل دقيقة، وجلب البيانات المنشورة
+    كل خمس دقائق أثناء فتح الصفحة.
+    زر التحديث لا يشغّل محرك GitHub Actions.
+  </p>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+const MAX_PRICE_AGE = 15 * 60 * 1000;
+const DATA_URL = "radar.json";
+const ALLOWED = new Set([
+  "NASDAQ", "NYSE", "NYSE AMERICAN"
+]);
+
+let data = null;
+let items = [];
+let activeTab = "all";
+let loading = false;
+
+const $ = id => document.getElementById(id);
+
+function number(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    value === "" ||
+    typeof value === "boolean"
+  ) return null;
+
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function money(value) {
+  const n = number(value);
+  if (n === null || n <= 0) return "غير متاح";
+
+  return "$" + n.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 4
+  });
+}
+
+function percent(value) {
+  const n = number(value);
+  if (n === null) return "—";
+  return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]
+  );
+}
+
+function safeSEC(value) {
+  try {
+    const url = new URL(value);
+
+    if (
+      url.protocol === "https:" &&
+      ["sec.gov", "www.sec.gov"].includes(url.hostname) &&
+      !url.username &&
+      !url.password &&
+      url.pathname.startsWith("/Archives/")
+    ) return url.href;
+
+  } catch (_) {}
+
+  return "";
+}
+
+function timeValue(value) {
+  if (!value) return NaN;
+  return Date.parse(value);
+}
+
+function dateTime(value) {
+  const stamp = timeValue(value);
+
+  if (!Number.isFinite(stamp)) return "غير متاح";
+
+  return new Intl.DateTimeFormat("ar-SA", {
+    calendar: "gregory",
+    timeZone: "Asia/Riyadh",
+    dateStyle: "medium",
+    timeStyle: "short"
+  }).format(new Date(stamp));
+}
+
+function isStale(row) {
+  const stamp = timeValue(row.market_time);
+  const price = number(row.market_price);
+
+  if (price === null || price <= 0) return true;
+  if (row.market_stale !== false) return true;
+  if (!Number.isFinite(stamp)) return true;
+
+  const age = Date.now() - stamp;
+
+  return age < 0 || age > MAX_PRICE_AGE;
+}
+
+function priceAge(row) {
+  const stamp = timeValue(row.market_time);
+
+  if (!Number.isFinite(stamp)) return "وقت السعر غير متاح";
+
+  const minutes = Math.floor((Date.now() - stamp) / 60000);
+
+  if (minutes < 0) return "توقيت السعر غير صالح";
+  if (minutes < 1) return "أقل من دقيقة";
+  if (minutes < 60) return minutes + " دقيقة";
+  if (minutes < 1440) {
+    return Math.floor(minutes / 60) + " ساعة";
+  }
+
+  return Math.floor(minutes / 1440) + " يوم";
+}
+
+function offerPrice(row) {
+  const candidate = number(row.candidate_offer);
+  const fallback = number(row.deal_price);
+  const offer = candidate ?? fallback;
+
+  return offer !== null && offer > 0 ? offer : null;
+}
+
+function isArchive(row) {
+  return row.classification === "ARCHIVED_REVIEW";
+}
+
+function isBlocked(row) {
+  const status = String(row.deal_status || "").toUpperCase();
+
+  return (
+    row.classification === "STATUS_REVIEW" ||
+    row.classification === "EXCLUDED" ||
+    /COMPLETED|TERMINATED|CANCELLED|CANCELED|CLOSED/.test(status)
+  );
+}
+
+function historicalGap(row) {
+  if (isArchive(row) || isBlocked(row)) return null;
+
+  if (
+    !["POTENTIAL_GAP", "CONFIRMED_GAP", "NO_POSITIVE_GAP"]
+      .includes(row.classification)
+  ) return null;
+
+  const price = number(row.market_price);
+  const offer = offerPrice(row);
+
+  if (price === null || price <= 0 || offer === null) {
+    return null;
+  }
+
+  return ((offer - price) / price) * 100;
+}
+
+function currentGap(row) {
+  if (isStale(row)) return null;
+  return historicalGap(row);
+}
+
+function group(row) {
+  if (isArchive(row)) return "archive";
+  if (isBlocked(row)) return "review";
+
+  const gap = currentGap(row);
+
+  if (gap !== null && gap > 0) {
+    if (
+      row.verified === true &&
+      row.target_verified === true &&
+      row.classification === "CONFIRMED_GAP"
+    ) return "confirmed";
+
+    if (row.classification === "POTENTIAL_GAP") {
+      return "potential";
+    }
+  }
+
+  return "review";
+}
+
+function statusLabel(row) {
+  const type = group(row);
+
+  if (type === "archive") {
+    return "إفصاح مؤرشف يحتاج إعادة تحقق";
+  }
+
+  if (isBlocked(row)) {
+    return "حالة الصفقة تحتاج مراجعة";
+  }
+
+  if (isStale(row)) {
+    return "سعر قديم أو غير متاح";
+  }
+
+  if (type === "confirmed") {
+    return "فرصة متحقق منها وفق بيانات المحرك";
+  }
+
+  if (type === "potential") {
+    return "فرصة محتملة — غير مؤكدة";
+  }
+
+  if (offerPrice(row) === null) {
+    return "سعر العرض يحتاج مراجعة";
+  }
+
+  return "تحتاج مراجعة شروط الصفقة";
+}
+
+function dayStamp(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) {
+    return NaN;
+  }
+
+  const stamp = Date.parse(value + "T00:00:00Z");
+
+  if (!Number.isFinite(stamp)) return NaN;
+
+  if (new Date(stamp).toISOString().slice(0, 10) !== value) {
+    return NaN;
+  }
+
+  return stamp;
+}
+
+function todayStamp() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const get = key => parts.find(p => p.type === key)?.value;
+
+  return dayStamp(
+    get("year") + "-" + get("month") + "-" + get("day")
+  );
+}
+
+function daysLeft(value) {
+  const stamp = dayStamp(value);
+
+  if (!Number.isFinite(stamp)) return null;
+
+  return Math.round(
+    (stamp - todayStamp()) / 86400000
+  );
+}
+
+function dateBox(label, value) {
+  const days = daysLeft(value);
+
+  if (days === null) return "";
+
+  let countdown;
+
+  if (days === 0) countdown = "الموعد اليوم";
+  else if (days > 0) countdown = "متبقي " + days + " يوم";
+  else countdown = "مضى " + Math.abs(days) + " يوم";
+
+  return `
+    <div class="date-box">
+      ${escapeHTML(label)}:
+      <strong>${escapeHTML(value)}</strong>
+      <br>
+      <span class="${days < 0 ? "muted" : "yellow"}">
+        ${escapeHTML(countdown)}
+      </span>
+      <div class="info">
+        موعد مستخرج آليًا يحتاج تحقق
+      </div>
+    </div>
+  `;
+}
+
+function evidenceList(row) {
+  const values = [
+    row.price_evidence,
+    ...(Array.isArray(row.evidence) ? row.evidence : [])
+  ];
+
+  return [...new Set(
+    values.filter(v => typeof v === "string")
+      .map(v => v.trim())
+      .filter(Boolean)
+  )];
+}
+
+function renderCard(row) {
+  const type = group(row);
+  const stale = isStale(row);
+  const gap = currentGap(row);
+  const oldGap = historicalGap(row);
+  const offer = offerPrice(row);
+  const url = safeSEC(row.url);
+  const evidenceURL = safeSEC(row.evidence_url);
+  const evidence = evidenceList(row);
+
+  let gapLabel = "الفجوة غير متاحة";
+
+  if (gap !== null) {
+    gapLabel = type === "confirmed"
+      ? "فجوة متحقق منها"
+      : "فجوة أولية غير مؤكدة";
+  }
+
+  const oldGapHTML = stale && oldGap !== null
+    ? `<div class="info">
+         الفجوة التاريخية: ${percent(oldGap)}
+         — ليست فرصة حالية
+       </div>`
+    : "";
+
+  const evidenceHTML = evidence.length
+    ? `<details>
+         <summary>عرض النص المستخرج من الإفصاح</summary>
+         ${evidence.map(text =>
+           `<div class="evidence">${escapeHTML(text)}</div>`
+         ).join("")}
+       </details>`
+    : `<div class="info">لا يوجد دليل سعري مستخرج.</div>`;
+
+  return `
+    <article class="stock ${type}">
+
+      <div class="stock-head">
+        <div>
+          <div class="ticker">${escapeHTML(row.ticker)}</div>
+          <div class="company">${escapeHTML(row.company)}</div>
+          <div class="exchange">
+            ${escapeHTML(row.exchange)}
+            · ${escapeHTML(row.type)}
+          </div>
+        </div>
+
+        <div>
+          <div class="gap ${
+            gap === null ? "muted" :
+            gap > 0 ? "green" : "red"
+          }">
+            ${percent(gap)}
+          </div>
+          <div class="gap-label">${gapLabel}</div>
+        </div>
+      </div>
+
+      <div class="status">${escapeHTML(statusLabel(row))}</div>
+
+      <div class="price-grid">
+        <div class="metric">
+          <div class="metric-label">
+            ${stale ? "آخر سعر مسجل" : "سعر السوق المسجل"}
+          </div>
+          <div class="metric-value">
+            ${money(row.market_price)}
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">سعر العرض المحتمل</div>
+          <div class="metric-value green">${money(offer)}</div>
+        </div>
+      </div>
+
+      ${oldGapHTML}
+
+      <div class="info ${stale ? "yellow" : "green"}">
+        ${stale ? "⚠ سعر قديم أو غير صالح" : "● سعر حديث"}
+        · ${escapeHTML(priceAge(row))}
+      </div>
+
+      <div class="info">
+        توقيت السعر: ${escapeHTML(dateTime(row.market_time))}
+        بتوقيت السعودية
+      </div>
+
+      <div class="info">
+        المصدر: ${escapeHTML(row.market_source || "غير محدد")}
+      </div>
+
+      <div class="info">
+        تاريخ الإفصاح: ${escapeHTML(dateTime(row.date))}
+      </div>
+
+      <div class="info">
+        الشركة المستهدفة:
+        ${row.target_verified === true
+          ? "تم التحقق"
+          : "لم يتم التحقق"}
+      </div>
+
+      ${dateBox("التصويت المحتمل", row.vote_date)}
+      ${dateBox("الإغلاق المحتمل", row.closing_date)}
+
+      ${evidenceHTML}
+
+      <div class="links">
+        ${url
+          ? `<a href="${escapeHTML(url)}"
+               target="_blank"
+               rel="noopener noreferrer">
+               الإفصاح الرسمي SEC ↗
+             </a>`
+          : ""}
+        ${evidenceURL && evidenceURL !== url
+          ? `<a href="${escapeHTML(evidenceURL)}"
+               target="_blank"
+               rel="noopener noreferrer">
+               مستند الدليل ↗
+             </a>`
+          : ""}
+      </div>
+
+    </article>
+  `;
+}
+
+function formMatches(row, filter) {
+  if (!filter) return true;
+
+  const form = String(row.type || "").toUpperCase();
+
+  const forms = {
+    tender: [
+      "SC TO-T", "SC TO-T/A",
+      "SC 14D9", "SC 14D9/A"
+    ],
+    merger: ["S-4", "S-4/A"],
+    vote: ["DEFM14A", "PREM14A"],
+    event: ["8-K", "6-K"]
+  };
+
+  return (forms[filter] || []).includes(form);
+}
+
+function nextDate(row) {
+  const dates = [row.vote_date, row.closing_date]
+    .map(daysLeft)
+    .filter(n => n !== null && n >= 0);
+
+  return dates.length ? Math.min(...dates) : Infinity;
+}
+
+function sortRows(rows) {
+  const mode = $("sort").value;
+
+  return [...rows].sort((a, b) => {
+
+    if (mode === "new") {
+      return (timeValue(b.date) || 0) -
+             (timeValue(a.date) || 0);
+    }
+
+    if (mode === "price") {
+      return (number(a.market_price) ?? Infinity) -
+             (number(b.market_price) ?? Infinity);
+    }
+
+    if (mode === "date") {
+      return nextDate(a) - nextDate(b) || 0;
+    }
+
+    const gapA = currentGap(a) ?? -Infinity;
+    const gapB = currentGap(b) ?? -Infinity;
+
+    return gapB - gapA ||
+      (timeValue(b.date) || 0) -
+      (timeValue(a.date) || 0);
+  });
+}
+
+function updateStats() {
+  const stats = data?.statistics || {};
+
+  $("scanned").textContent = stats.scanned ?? "—";
+  $("excluded").textContent = stats.excluded ?? "—";
+
+  $("potential").textContent =
+    items.filter(r => group(r) === "potential").length;
+
+  $("confirmed").textContent =
+    items.filter(r => group(r) === "confirmed").length;
+
+  $("review").textContent =
+    items.filter(r => group(r) === "review").length;
+
+  $("archived").textContent =
+    items.filter(r => group(r) === "archive").length;
+
+  $("stale").textContent =
+    items.filter(isStale).length;
+
+  $("total").textContent = items.length;
+}
+
+function render() {
+  if (!data) return;
+
+  updateStats();
+
+  const query = $("search").value.trim().toLowerCase();
+  const exchange = $("exchange").value;
+  const form = $("form").value;
+  const freshness = $("freshness").value;
+
+  let rows = items.filter(row => {
+
+    const text = [
+      row.ticker, row.company, row.type
+    ].join(" ").toLowerCase();
+
+    if (query && !text.includes(query)) return false;
+
+    if (
+      exchange &&
+      String(row.exchange).toUpperCase() !== exchange
+    ) return false;
+
+    if (!formMatches(row, form)) return false;
+
+    if (freshness === "fresh" && isStale(row)) return false;
+    if (freshness === "stale" && !isStale(row)) return false;
+
+    if (activeTab !== "all" && group(row) !== activeTab) {
+      return false;
+    }
+
+    return true;
+  });
+
+  rows = sortRows(rows);
+
+  $("count").textContent =
+    "عرض " + rows.length + " من " + items.length + " إفصاح";
+
+  if (!rows.length) {
+    $("results").innerHTML =
+      '<div class="empty">لا توجد نتائج مطابقة حاليًا.</div>';
+    return;
+  }
+
+  const sections = [
+    ["confirmed", "الفرص المتحقق منها"],
+    ["potential", "فرص الاستحواذ المحتملة"],
+    ["review", "إفصاحات تحتاج مراجعة"],
+    ["archive", "أرشيف الإفصاحات"]
+  ];
+
+  $("results").innerHTML = sections.map(([key, title]) => {
+    const matches = rows.filter(row => group(row) === key);
+
+    if (!matches.length) return "";
+
+    return `
+      <section>
+        <h2>${title} (${matches.length})</h2>
+        <div class="cards">
+          ${matches.map(renderCard).join("")}
+        </div>
+      </section>
+    `;
+  }).join("");
+}
+
+function showMessage(message) {
+  $("message").hidden = !message;
+  $("message").textContent = message || "";
+}
+
+async function loadData() {
+  if (loading) return;
+
+  loading = true;
+  $("refresh").disabled = true;
+  $("refresh").textContent = "جارٍ تحديث البيانات...";
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+
+  try {
+    const response = await fetch(
+      DATA_URL + "?t=" + Date.now(),
+      {
+        cache: "no-store",
+        signal: controller.signal
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const incoming = await response.json();
+
+    if (!incoming || !Array.isArray(incoming.items)) {
+      throw new Error("Invalid radar data");
+    }
+
+    if (!Number.isFinite(timeValue(incoming.updated))) {
+      throw new Error("Invalid update timestamp");
+    }
+
+    if (
+      data &&
+      timeValue(incoming.updated) < timeValue(data.updated)
+    ) {
+      throw new Error("Older snapshot");
+    }
+
+    const unique = new Map();
+
+    for (const row of incoming.items) {
+      if (!row || typeof row !== "object") continue;
+
+      if (!row.ticker || !safeSEC(row.url)) continue;
+
+      const exchange = String(row.exchange || "").toUpperCase();
+
+      if (!ALLOWED.has(exchange)) continue;
+
+      const price = number(row.market_price);
+
+      if (price !== null && (price < 1 || price > 50)) {
+        continue;
+      }
+
+      const key = safeSEC(row.url) + "|" +
+        String(row.ticker).toUpperCase();
+
+      unique.set(key, row);
+    }
+
+    data = incoming;
+    items = [...unique.values()];
+
+    $("updated").textContent =
+      "آخر نشر للمحرك: " +
+      dateTime(data.updated) +
+      " بتوقيت السعودية" +
+      " | إصدار البيانات V" +
+      String(data.version ?? "?");
+
+    const age = Date.now() - timeValue(data.updated);
+
+    if (age > 2 * 60 * 60 * 1000) {
+      showMessage(
+        "تنبيه: مضى أكثر من ساعتين على آخر نشر للمحرك."
+      );
+    } else if (age < 0) {
+      showMessage("تنبيه: توقيت نشر البيانات يحتاج مراجعة.");
+    } else {
+      showMessage("");
+    }
+
+    render();
+
+  } catch (error) {
+    console.error(error);
+
+    showMessage(
+      data
+        ? "تعذر جلب التحديث. يتم عرض آخر بيانات محملة مع إعادة تقييم حداثة الأسعار."
+        : "تعذر تحميل بيانات الرادار. حاول التحديث مرة أخرى."
+    );
+
+    render();
+
+  } finally {
+    clearTimeout(timeout);
+    loading = false;
+    $("refresh").disabled = false;
+    $("refresh").textContent = "↻ تحديث البيانات المنشورة";
+  }
+}
+
+$("refresh").addEventListener("click", loadData);
+
+$("search").addEventListener("input", render);
+
+["exchange", "sort", "form", "freshness"].forEach(id => {
+  $(id).addEventListener("change", render);
+});
+
+document.querySelectorAll("#tabs button").forEach(button => {
+  button.addEventListener("click", () => {
+
+    activeTab = button.dataset.tab;
+
+    document.querySelectorAll("#tabs button").forEach(b => {
+      b.classList.toggle("active", b === button);
+    });
+
+    render();
+  });
+});
+
+setInterval(render, 60000);
+setInterval(loadData, 300000);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    render();
+    loadData();
+  }
+});
+
+loadData();
+
+</script>
+</body>
+</html>
