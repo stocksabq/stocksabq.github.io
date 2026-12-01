@@ -1,0 +1,705 @@
+name: Test StockSabq V7
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install tools
+        run: pip install beautifulsoup4
+
+      - name: StockSabq V7 unified radar
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import json
+          import time
+          import math
+          import datetime
+          import urllib.request
+          import urllib.parse
+          import xml.etree.ElementTree as ET
+          from bs4 import BeautifulSoup
+          from decimal import Decimal
+
+          UTC = datetime.timezone.utc
+          now = datetime.datetime.now(UTC)
+
+          contact = os.environ.get("SEC_CONTACT")
+          key = os.environ.get("ALPACA_KEY")
+          secret = os.environ.get("ALPACA_SECRET")
+
+          if not contact:
+              raise RuntimeError("Missing SEC_CONTACT")
+
+          headers = {
+              "User-Agent": "StockSabq " + contact
+          }
+
+          allowed = {
+              "NASDAQ", "NYSE", "NYSE AMERICAN"
+          }
+
+          def fetch(url, custom_headers=None):
+              for attempt in range(3):
+                  try:
+                      time.sleep(0.4)
+                      req = urllib.request.Request(
+                          url,
+                          headers=custom_headers or headers
+                      )
+                      with urllib.request.urlopen(
+                          req, timeout=30
+                      ) as response:
+                          return response.read()
+                  except Exception:
+                      if attempt == 2:
+                          raise
+                      time.sleep(2 ** attempt)
+
+          def sec_url(url):
+              parsed = urllib.parse.urlparse(url)
+              return (
+                  parsed.scheme == "https"
+                  and parsed.hostname == "www.sec.gov"
+              )
+
+          def normalize(text):
+              return re.sub(r"\s+", " ", text).strip()
+
+          def extract_prices(text):
+              text = normalize(text)
+              found = {}
+
+              pattern = (
+                  r"\$\s*(\d+(?:\.\d+)?)\s*"
+                  r"(?:per share\s+in cash|"
+                  r"in cash\s+per share|"
+                  r"in cash for each share|"
+                  r"in cash for each outstanding share)"
+              )
+
+              for m in re.finditer(pattern, text, re.I):
+                  before = text[max(0, m.start()-220):m.start()]
+                  after = text[m.end():m.end()+150]
+
+                  if re.search(
+                      r"\b(?:non.binding|dividend|warrant|"
+                      r"exercise price|par value|proposal)\b",
+                      before[-130:], re.I
+                  ):
+                      continue
+
+                  strong = re.search(
+                      r"right to receive|converted into|"
+                      r"merger consideration|offer price|"
+                      r"acquired all outstanding shares|"
+                      r"purchase all outstanding shares",
+                      before, re.I
+                  )
+
+                  if not strong and not re.search(
+                      r"merger consideration", after, re.I
+                  ):
+                      continue
+
+                  value = float(m.group(1))
+
+                  if math.isfinite(value) and value > 0:
+                      found[value] = (
+                          before[-180:] + m.group() + after
+                      )
+
+              return found
+
+          def classify(text):
+              text = normalize(text)
+
+              completed = re.search(
+                  r"the merger became effective|"
+                  r"announced the completion of the merger|"
+                  r"the merger was completed|"
+                  r"consummated the merger|"
+                  r"completed the acquisition of",
+                  text, re.I
+              )
+
+              terminated = re.search(
+                  r"terminated the merger agreement|"
+                  r"merger agreement was terminated|"
+                  r"announced the termination of the merger",
+                  text, re.I
+              )
+
+              if completed and terminated:
+                  return "CONFLICT_REVIEW"
+
+              if terminated:
+                  return "TERMINATION_MENTION"
+
+              if completed:
+                  return "COMPLETION_MENTION"
+
+              if re.search(
+                  r"entered into.{0,100}merger agreement|"
+                  r"definitive merger agreement|"
+                  r"agreement and plan of merger|"
+                  r"definitive acquisition agreement",
+                  text, re.I
+              ):
+                  return "AGREEMENT_MENTION"
+
+              return "STATUS_UNCONFIRMED"
+
+          date_pattern = (
+              r"(?:January|February|March|April|May|June|"
+              r"July|August|September|October|November|December)"
+              r"\s+\d{1,2},?\s+\d{4}"
+          )
+
+          def extract_date(text, prefixes):
+              dates = set()
+
+              for prefix in prefixes:
+                  pattern = (
+                      prefix + r".{0,100}?("
+                      + date_pattern + r")"
+                  )
+
+                  for m in re.finditer(
+                      pattern, text, re.I
+                  ):
+                      try:
+                          value = m.group(1).replace(",", "")
+                          parsed = datetime.datetime.strptime(
+                              value.title(), "%B %d %Y"
+                          ).date()
+                          dates.add(parsed.isoformat())
+                      except ValueError:
+                          continue
+
+              return next(iter(dates)) if len(dates) == 1 else None
+
+          assert list(extract_prices(
+              "Each share will be converted into the "
+              "right to receive $47.50 per share in cash."
+          )) == [47.5]
+
+          assert not extract_prices(
+              "A non-binding proposal for $35 per share in cash."
+          )
+
+          assert not extract_prices(
+              "A dividend of $2.25 per share in cash."
+          )
+
+          assert classify(
+              "The merger became effective today."
+          ) == "COMPLETION_MENTION"
+
+          assert classify(
+              "The merger agreement was terminated."
+          ) == "TERMINATION_MENTION"
+
+          print("V7 SYNTHETIC TESTS PASSED")
+
+          directory = json.loads(fetch(
+              "https://www.sec.gov/files/company_tickers_exchange.json"
+          ))
+
+          companies = {}
+
+          for row in directory["data"]:
+              cik, name, ticker, exchange = row
+
+              if (exchange or "").upper() not in allowed:
+                  continue
+
+              companies.setdefault(str(cik), {
+                  "ticker": ticker,
+                  "company": name,
+                  "exchange": exchange
+              })
+
+          forms = [
+              "SC TO-T", "SC TO-T/A",
+              "SC 14D9", "SC 14D9/A",
+              "S-4", "S-4/A",
+              "DEFM14A", "PREM14A",
+              "8-K", "6-K"
+          ]
+
+          filings = {}
+          feed_success = 0
+          errors = 0
+
+          ns = {
+              "a": "http://www.w3.org/2005/Atom"
+          }
+
+          cutoff = now - datetime.timedelta(days=90)
+
+          if os.path.exists("radar.json"):
+              with open("radar.json", encoding="utf-8") as f:
+                  old = json.load(f)
+
+              for item in old.get("items", []):
+                  url = item.get("url", "")
+
+                  if not sec_url(url):
+                      continue
+
+                  if (item.get("exchange") or "").upper() not in allowed:
+                      continue
+
+                  try:
+                      stamp = datetime.datetime.fromisoformat(
+                          item["date"].replace("Z", "+00:00")
+                      )
+                      if stamp.tzinfo is None:
+                          stamp = stamp.replace(tzinfo=UTC)
+                      if stamp < cutoff:
+                          continue
+                  except (ValueError, KeyError, TypeError):
+                      continue
+
+                  if item.get("ticker") and item.get("type") in forms:
+                      filings[url] = item
+
+          for form in forms:
+              params = urllib.parse.urlencode({
+                  "action": "getcurrent",
+                  "type": form,
+                  "count": 100,
+                  "output": "atom"
+              })
+
+              url = (
+                  "https://www.sec.gov/cgi-bin/browse-edgar?"
+                  + params
+              )
+
+              try:
+                  root = ET.fromstring(fetch(url))
+                  feed_success += 1
+              except Exception as e:
+                  errors += 1
+                  print("FEED ERROR:", form, type(e).__name__)
+                  continue
+
+              for entry in root.findall("a:entry", ns):
+                  link = entry.find("a:link", ns)
+
+                  if link is None:
+                      continue
+
+                  href = link.get("href", "")
+
+                  if not sec_url(href):
+                      continue
+
+                  title = entry.findtext("a:title", "", ns)
+                  match = re.search(r"\((\d{10})\)", title)
+
+                  if not match:
+                      continue
+
+                  cik = match.group(1).lstrip("0")
+                  company = companies.get(cik)
+
+                  if not company:
+                      continue
+
+                  actual_form = title.split(" - ", 1)[0].strip()
+
+                  if actual_form not in forms:
+                      continue
+
+                  if actual_form == "8-K":
+                      summary = entry.findtext("a:summary", "", ns)
+
+                      clean = BeautifulSoup(
+                          summary, "html.parser"
+                      ).get_text(" ", strip=True)
+
+                      if not re.search(
+                          r"\b(?:1\.01|2\.01|1\.02|5\.07|8\.01)\b",
+                          clean
+                      ):
+                          continue
+
+                  filings[href] = {
+                      **company,
+                      "type": actual_form,
+                      "url": href,
+                      "date": entry.findtext("a:updated", "", ns)
+                  }
+
+          if feed_success == 0:
+              raise RuntimeError("All SEC feeds failed")
+
+          print("SEC FEEDS:", feed_success)
+          print("AVAILABLE FILINGS:", len(filings))
+
+          market = {}
+
+          if key and secret:
+              alpaca_headers = {
+                  "APCA-API-KEY-ID": key,
+                  "APCA-API-SECRET-KEY": secret
+              }
+
+              symbols = sorted({
+                  item["ticker"] for item in filings.values()
+              })
+
+              for start in range(0, len(symbols), 50):
+                  batch = symbols[start:start+50]
+
+                  params = urllib.parse.urlencode({
+                      "symbols": ",".join(batch),
+                      "feed": "iex"
+                  })
+
+                  url = (
+                      "https://data.alpaca.markets"
+                      "/v2/stocks/bars/latest?" + params
+                  )
+
+                  try:
+                      data = json.loads(
+                          fetch(url, alpaca_headers)
+                      )
+                      market.update(data.get("bars", {}))
+                  except Exception as e:
+                      errors += 1
+                      print("MARKET ERROR:", type(e).__name__)
+
+          else:
+              print("ALPACA CREDENTIALS MISSING")
+
+          def market_info(ticker):
+              bar = market.get(ticker)
+
+              if not bar:
+                  return None, True, None
+
+              try:
+                  price = float(bar["c"])
+
+                  stamp = datetime.datetime.fromisoformat(
+                      bar["t"].replace("Z", "+00:00")
+                  )
+
+                  age = (
+                      datetime.datetime.now(UTC) - stamp
+                  ).total_seconds()
+
+                  if not math.isfinite(price) or price <= 0:
+                      return None, True, None
+
+                  return price, not (-60 <= age <= 900), bar["t"]
+
+              except (ValueError, KeyError, TypeError):
+                  return None, True, None
+
+          def read_documents(item):
+              soup = BeautifulSoup(
+                  fetch(item["url"]), "html.parser"
+              )
+
+              documents = []
+
+              for row in soup.select("table.tableFile tr"):
+                  cells = row.find_all("td")
+
+                  if len(cells) < 4:
+                      continue
+
+                  kind = cells[3].get_text(strip=True)
+
+                  if kind != item["type"] and not kind.startswith(
+                      ("EX-2.", "EX-99.")
+                  ):
+                      continue
+
+                  link = cells[2].find("a", href=True)
+
+                  if not link:
+                      continue
+
+                  doc = urllib.parse.urljoin(
+                      item["url"], link["href"]
+                  )
+
+                  query = urllib.parse.parse_qs(
+                      urllib.parse.urlparse(doc).query
+                  )
+
+                  if "doc" in query:
+                      doc = urllib.parse.urljoin(
+                          "https://www.sec.gov", query["doc"][0]
+                      )
+
+                  if sec_url(doc):
+                      documents.append((
+                          kind != item["type"], doc
+                      ))
+
+              return sorted(set(documents))[:4]
+
+          results = []
+          opportunities = []
+          excluded = 0
+          pending = 0
+          scanned = 0
+          documents_read = 0
+          outside_range = 0
+          irrelevant = 0
+
+          ordered = sorted(
+              filings.values(),
+              key=lambda x: x.get("date", ""),
+              reverse=True
+          )
+
+          ordered.sort(
+              key=lambda x: x.get("type") in ("8-K", "6-K")
+          )
+
+          eligible = []
+
+          for item in ordered:
+              price, stale, market_time = market_info(
+                  item["ticker"]
+              )
+
+              if price is not None and not 1 <= price <= 50:
+                  outside_range += 1
+                  continue
+
+              eligible.append((
+                  item, price, stale, market_time
+              ))
+
+          print("ELIGIBLE FILINGS:", len(eligible))
+          print("OUTSIDE PRICE RANGE:", outside_range)
+
+          deadline = time.monotonic() + 900
+
+          for item, price, stale, market_time in eligible[:60]:
+              if time.monotonic() > deadline:
+                  print("SCAN TIME LIMIT REACHED")
+                  break
+
+              ticker = item["ticker"]
+
+              try:
+                  documents = read_documents(item)
+                  candidates = {}
+                  statuses = set()
+                  texts = []
+                  evidence_sources = {}
+
+                  for _, doc in documents:
+                      try:
+                          soup = BeautifulSoup(
+                              fetch(doc), "html.parser"
+                          )
+
+                          text = normalize(
+                              soup.get_text(" ", strip=True)
+                          )
+
+                          texts.append(text)
+                          documents_read += 1
+
+                          found = extract_prices(text)
+                          candidates.update(found)
+
+                          for value in found:
+                              evidence_sources[value] = doc
+
+                          statuses.add(classify(text))
+
+                      except Exception as e:
+                          errors += 1
+                          print("DOCUMENT ERROR:", ticker, type(e).__name__)
+
+                  if not texts:
+                      errors += 1
+                      continue
+
+                  scanned += 1
+                  text = " ".join(texts)
+
+                  if not re.search(
+                      r"merger agreement|"
+                      r"agreement and plan of merger|"
+                      r"business combination agreement|"
+                      r"tender offer|"
+                      r"acquisition agreement|"
+                      r"merger consideration|"
+                      r"completed the acquisition",
+                      text, re.I
+                  ):
+                      irrelevant += 1
+                      continue
+
+                  if (
+                      "CONFLICT_REVIEW" in statuses
+                      or (
+                          "COMPLETION_MENTION" in statuses
+                          and "TERMINATION_MENTION" in statuses
+                      )
+                  ):
+                      status = "CONFLICT_REVIEW"
+
+                  elif "TERMINATION_MENTION" in statuses:
+                      status = "TERMINATION_MENTION"
+
+                  elif "COMPLETION_MENTION" in statuses:
+                      status = "COMPLETION_MENTION"
+
+                  elif "AGREEMENT_MENTION" in statuses:
+                      status = "AGREEMENT_MENTION"
+
+                  else:
+                      status = "STATUS_UNCONFIRMED"
+
+                  prices = sorted(candidates)
+
+                  offer = prices[0] if len(prices) == 1 else None
+
+                  vote = extract_date(text, [
+                      r"special meeting will be held on",
+                      r"special meeting to be held on",
+                      r"special meeting is scheduled for"
+                  ])
+
+                  closing = extract_date(text, [
+                      r"expected to close on",
+                      r"scheduled to close on",
+                      r"closing is expected to occur on"
+                  ])
+
+                  row = {
+                      "ticker": ticker,
+                      "company": item.get("company"),
+                      "exchange": item.get("exchange"),
+                      "market_price": price,
+                      "market_time": market_time,
+                      "market_stale": stale,
+                      "candidate_offer": offer,
+                      "all_candidates": prices,
+                      "status": status,
+                      "vote_date": vote,
+                      "closing_date": closing,
+                      "target_verified": False,
+                      "verified": False,
+                      "gap": None,
+                      "url": item["url"],
+                      "evidence": candidates.get(offer),
+                      "evidence_url": evidence_sources.get(offer)
+                  }
+
+                  if status in (
+                      "COMPLETION_MENTION",
+                      "TERMINATION_MENTION",
+                      "CONFLICT_REVIEW"
+                  ):
+                      row["classification"] = "STATUS_REVIEW"
+                      excluded += 1
+
+                  elif price is None or stale:
+                      row["classification"] = "STALE_OR_UNKNOWN_PRICE"
+                      pending += 1
+
+                  elif offer is None:
+                      row["classification"] = "OFFER_REVIEW"
+                      pending += 1
+
+                  else:
+                      offer_d = Decimal(str(offer))
+                      price_d = Decimal(str(price))
+
+                      gap = (
+                          (offer_d - price_d) / price_d * 100
+                      )
+
+                      if gap > 0:
+                          row["gap"] = round(float(gap), 2)
+                          row["classification"] = "POTENTIAL_GAP"
+                          opportunities.append(row)
+                      else:
+                          row["classification"] = "NO_POSITIVE_GAP"
+                          excluded += 1
+
+                  results.append(row)
+
+                  print(
+                      "RESULT:",
+                      json.dumps(row, ensure_ascii=False)
+                  )
+
+              except Exception as e:
+                  errors += 1
+                  print("ERROR:", ticker, type(e).__name__)
+
+          opportunities.sort(
+              key=lambda x: x["gap"],
+              reverse=True
+          )
+
+          print("\n========== STOCKSABQ V7 ==========")
+
+          for row in opportunities:
+              print(
+                  row["ticker"],
+                  "| Market:", row["market_price"],
+                  "| Candidate offer:", row["candidate_offer"],
+                  "| Gap:", row["gap"], "%",
+                  "| Status:", row["status"],
+                  "| Vote:", row["vote_date"],
+                  "| Closing:", row["closing_date"]
+              )
+
+              print("SEC:", row["url"])
+              print("EVIDENCE URL:", row["evidence_url"])
+              print("EVIDENCE:", row["evidence"])
+              print("MANUAL VERIFICATION REQUIRED")
+
+          print("\n========== V7 SUMMARY ==========")
+          print("Successful feeds:", feed_success)
+          print("Available filings:", len(filings))
+          print("Market prices:", len(market))
+          print("Filings scanned:", scanned)
+          print("Documents read:", documents_read)
+          print("Outside price range:", outside_range)
+          print("Irrelevant filings:", irrelevant)
+          print("Potential opportunities:", len(opportunities))
+          print("Excluded or status review:", excluded)
+          print("Pending review:", pending)
+          print("Confirmed opportunities: 0")
+          print("Errors:", errors)
+          print("Website unchanged")
+          print("========== END V7 ==========")
+
+          if scanned == 0:
+              raise RuntimeError("No filings successfully scanned")
+
+          PY
