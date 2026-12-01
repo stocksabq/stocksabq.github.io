@@ -8,6 +8,30 @@
     "date": "2026-12-01T16:17:51-05:00"
   },
   {
+    "ticker": "GIPR",
+    "company": "GENERATION INCOME PROPERTIES, INC.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651721/000119312526483931/0001193125-26-483931-index.htm",
+    "date": "2026-12-01T17:26:48-05:00"
+  },
+  {
+    "ticker": "VAL",
+    "company": "Valaris Ltd",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/314808/000114036126046401/0001140361-26-046401-index.htm",
+    "date": "2026-12-01T17:20:47-05:00"
+  },
+  {
+    "ticker": "PLUS",
+    "company": "EPLUS INC",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1022408/000102240826000138/0001022408-26-000138-index.htm",
+    "date": "2026-12-01T17:18:55-05:00"
+  },
+  {
     "ticker": "LUCY",
     "company": "Innovative Eyewear Inc",
     "exchange": "Nasdaq",
@@ -94,22 +118,6 @@
     "type": "8-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1707925/000119312526483696/0001193125-26-483696-index.htm",
     "date": "2026-12-01T16:06:00-05:00"
-  },
-  {
-    "ticker": "CACC",
-    "company": "CREDIT ACCEPTANCE CORP",
-    "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/885550/000088555026000214/0000885550-26-000214-index.htm",
-    "date": "2026-12-01T16:01:51-05:00"
-  },
-  {
-    "ticker": "HZO",
-    "company": "MARINEMAX INC",
-    "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1057060/000119312526483675/0001193125-26-483675-index.htm",
-    "date": "2026-12-01T16:01:37-05:00"
   },
   {
     "ticker": "WETO",
