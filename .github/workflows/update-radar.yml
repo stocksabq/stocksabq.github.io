@@ -1,4 +1,5 @@
-name: Update SEC radar V9
+
+name: Update SEC radar V10
 
 on:
   workflow_dispatch:
@@ -23,7 +24,7 @@ jobs:
       - name: Install tools
         run: pip install beautifulsoup4 pyyaml
 
-      - name: StockSabq V9 production radar
+      - name: StockSabq V10 production radar
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
@@ -36,9 +37,14 @@ jobs:
           import os
           from pathlib import Path
 
+          print('========== STOCKSABQ V10 PRODUCTION ==========')
+
           engine = Path(
-              '.github/workflows/test-radar-v9.yml'
+              '.github/workflows/test-radar-v10.yml'
           )
+
+          if not engine.exists():
+              raise RuntimeError('V10 engine missing')
 
           workflow = yaml.safe_load(
               engine.read_text(encoding='utf-8')
@@ -48,7 +54,7 @@ jobs:
               s['run']
               for s in workflow['jobs']['test']['steps']
               if s.get('name') ==
-              'Test V9 discovery and price retention'
+              'StockSabq V10 verification engine'
           )
 
           script = source.split('\n', 1)[1]
@@ -57,18 +63,18 @@ jobs:
           namespace = {}
 
           exec(
-              compile(script, 'stocksabq_v9', 'exec'),
+              compile(script, 'stocksabq_v10', 'exec'),
               namespace
           )
 
           output = json.loads(
-              Path('radar-v9-test.json').read_text(
+              Path('radar-v10-test.json').read_text(
                   encoding='utf-8'
               )
           )
 
           pending = json.loads(
-              Path('radar-v9-pending.json').read_text(
+              Path('radar-v10-pending.json').read_text(
                   encoding='utf-8'
               )
           )
@@ -82,11 +88,21 @@ jobs:
           if stats.get('scanned', 0) <= 0:
               raise RuntimeError('No filings scanned')
 
+          if stats.get('errors', 0) > 0:
+              raise RuntimeError(
+                  'Engine errors detected. Publication stopped.'
+              )
+
           if not items:
               raise RuntimeError('Empty radar output')
 
+          if not isinstance(pending, list):
+              raise RuntimeError('Invalid pending data')
+
           allowed = {
-              'NASDAQ', 'NYSE', 'NYSE AMERICAN'
+              'NASDAQ',
+              'NYSE',
+              'NYSE AMERICAN'
           }
 
           labels = {
@@ -107,6 +123,7 @@ jobs:
           clean = []
 
           for row in items:
+
               if (
                   row.get('exchange') or ''
               ).upper() not in allowed:
@@ -131,6 +148,24 @@ jobs:
                   'classification', ''
               )
 
+              score = row.get(
+                  'confidence_score', 0
+              )
+
+              if (
+                  classification == 'POTENTIAL_GAP'
+                  and score < 95
+              ):
+                  classification = 'OFFER_REVIEW'
+                  row['classification'] = classification
+                  row['verification_reason'] = (
+                      'INSUFFICIENT_CONFIDENCE'
+                  )
+
+              if classification != 'POTENTIAL_GAP':
+                  row['gap'] = None
+                  row['indicative_premium'] = None
+
               row['status'] = labels.get(
                   classification,
                   'Requires review'
@@ -138,12 +173,9 @@ jobs:
 
               row['summary_ar'] = row['status']
 
-              if classification in (
-                  'STATUS_REVIEW',
-                  'ARCHIVED_REVIEW'
-              ):
-                  row['gap'] = None
-                  row['indicative_premium'] = None
+              row['market_stale'] = (
+                  row.get('market_stale') is not False
+              )
 
               clean.append(row)
 
@@ -154,6 +186,8 @@ jobs:
               key=lambda r: (
                   r.get('classification') ==
                   'POTENTIAL_GAP',
+                  r.get('market_stale') is False,
+                  r.get('confidence_score') or 0,
                   r.get('gap') or 0
               ),
               reverse=True
@@ -174,10 +208,15 @@ jobs:
               for r in clean
           )
 
+          stats['stale_prices'] = sum(
+              r.get('market_stale') is True
+              for r in clean
+          )
+
           stats['confirmed_opportunities'] = 0
           stats['pending_filings'] = len(pending)
 
-          output['version'] = 9
+          output['version'] = 10
           output['items'] = clean
 
           Path('radar.json.tmp').write_text(
@@ -190,12 +229,7 @@ jobs:
               encoding='utf-8'
           )
 
-          os.replace(
-              'radar.json.tmp',
-              'radar.json'
-          )
-
-          Path('radar-pending.json').write_text(
+          Path('radar-pending.json.tmp').write_text(
               json.dumps(
                   pending,
                   ensure_ascii=False,
@@ -205,13 +239,24 @@ jobs:
               encoding='utf-8'
           )
 
-          print('========== STOCKSABQ V9 ==========')
+          os.replace(
+              'radar.json.tmp',
+              'radar.json'
+          )
+
+          os.replace(
+              'radar-pending.json.tmp',
+              'radar-pending.json'
+          )
+
+          print('========== STOCKSABQ V10 ==========')
           print(json.dumps(stats, indent=2))
           print('RADAR JSON READY')
-          print('========== END V9 ==========')
+          print('MANUAL VERIFICATION STILL REQUIRED')
+          print('========== END V10 ==========')
           PY
 
-      - name: Publish StockSabq V9
+      - name: Publish StockSabq V10
         run: |
           git config user.name "StockSabq Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -219,6 +264,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update StockSabq radar V9"
+            git commit -m "Update StockSabq radar V10"
             git push
           fi
