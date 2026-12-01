@@ -1,50 +1,193 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رادار ستوك سبق</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رادار الاندماجات | ستوك سبق</title>
 <style>
-body{background:#080f1c;color:#eef2f7;font:17px Arial;margin:20px;line-height:1.8}
-a{color:#6dd5a3}
-article{background:#131e30;padding:16px;margin:12px 0;border-radius:14px;border:1px solid #34445b}
-button{padding:12px;background:#6dd5a3;border:0;border-radius:8px}
-small{color:#b8c5d6}
+*{box-sizing:border-box}
+body{margin:0;background:#080f1c;color:#eef2f7;font:16px Arial,sans-serif}
+header{padding:22px;background:#101c30;border-bottom:1px solid #26354a}
+.logo{color:#34d399;font-size:29px;font-weight:bold}
+small{color:#94a3b8}
+main{max-width:1000px;margin:auto;padding:16px}
+a{color:#34d399;text-decoration:none}
+h1{font-size:25px}
+p{line-height:1.8;color:#b8c5d6}
+.panel,article{background:#131e30;border:1px solid #26354a;border-radius:14px;padding:17px;margin-bottom:15px}
+input,select,button{width:100%;padding:13px;border-radius:9px;font-size:16px;margin:6px 0}
+input,select{background:#080f1c;color:white;border:1px solid #35455e}
+button{background:#34d399;color:#08251b;border:0;font-weight:bold;cursor:pointer}
+.ticker{font-size:28px;color:#34d399;font-weight:bold}
+.company{font-size:18px;margin:8px 0}
+.tag{display:inline-block;background:#23334a;color:#d5e4f5;padding:6px 10px;border-radius:8px;font-size:12px;margin:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.metric{background:#080f1c;padding:12px;border-radius:9px}
+.metric span{display:block;color:#94a3b8;font-size:12px;margin-bottom:8px}
+.metric strong{font-size:18px;color:#eef2f7}
+.notice{color:#fbbf24;font-size:13px;line-height:1.8}
+.source{display:block;border:1px solid #34d399;border-radius:8px;text-align:center;padding:12px;margin-top:14px}
+details{margin:12px 0;color:#b8c5d6;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#94a3b8;font-size:12px}
 </style>
-<a href="./">الرئيسية</a>
-<h1>رادار الاندماجات | ستوك سبق</h1>
-<p>إفصاحات SEC المرشحة آليًا للمراجعة. لا تعني تأكيد صفقة أو توصية شراء.</p>
-<button onclick="load()">تحديث العرض</button>
-<p id="status" role="status"></p>
+</head>
+<body>
+<header>
+<div class="logo">↗ ستوك سبق</div>
+<small>STOCKSABQ</small>
+</header>
+<main>
+<a href="./">← الرئيسية</a>
+<h1>رادار الاندماجات والاستحواذات</h1>
+<p>رصد وتحليل أولي للإفصاحات الرسمية الأمريكية.</p>
+
+<div class="panel">
+<button id="refresh">تحديث العرض</button>
+<p id="status" role="status">جاري التحميل...</p>
+<input id="search" placeholder="ابحث برمز السهم أو اسم الشركة">
+<select id="filter">
+<option value="all">جميع الإفصاحات</option>
+<option value="price">سعر استحواذ محتمل متوفر</option>
+<option value="vote">وثائق التصويت</option>
+<option value="tender">عروض الاستحواذ</option>
+</select>
+</div>
+
+<p class="notice">النتائج مرشحة آليًا للمراجعة وليست صفقات مؤكدة أو توصيات شراء.</p>
+<p id="count"></p>
 <section id="results"></section>
+</main>
+<footer>STOCKSABQ © 2026 | ستوك سبق</footer>
+
 <script>
-async function load(){
-const s=document.getElementById('status'),r=document.getElementById('results');
-s.textContent='جارٍ التحميل';
-r.replaceChildren();
+let items=[];
+
+const $=id=>document.getElementById(id);
+
+function el(tag,value,cls){
+const node=document.createElement(tag);
+node.textContent=value??'';
+if(cls)node.className=cls;
+return node;
+}
+
+function dateFormat(value){
+const d=new Date(value);
+if(!value||isNaN(d.getTime()))return 'غير متوفر';
+return d.toLocaleString('ar-SA-u-ca-gregory',{
+timeZone:'Asia/Riyadh',
+year:'numeric',
+month:'short',
+day:'numeric',
+hour:'2-digit',
+minute:'2-digit'
+});
+}
+
+function money(value){
+return typeof value==='number'&&Number.isFinite(value)&&value>0
+?'$'+value.toFixed(2)
+:'غير متوفر';
+}
+
+function metric(label,value){
+const box=el('div','','metric');
+box.append(el('span',label),el('strong',value));
+return box;
+}
+
+function render(){
+const query=$('search').value.trim().toLowerCase();
+const filter=$('filter').value;
+const results=$('results');
+results.replaceChildren();
+
+const filtered=items.filter(x=>{
+const text=[x.ticker,x.company,x.title].join(' ').toLowerCase();
+if(!text.includes(query))return false;
+if(filter==='price')return typeof x.deal_price==='number'&&x.deal_price>0;
+if(filter==='vote')return ['DEFM14A','PREM14A'].includes(x.type);
+if(filter==='tender')return ['SC TO-T','SC 14D9'].includes(x.type);
+return true;
+});
+
+$('count').textContent='النتائج المعروضة: '+filtered.length+' من '+items.length;
+
+for(const x of filtered){
+const card=el('article','');
+card.append(
+el('div',x.ticker||'رمز غير متوفر','ticker'),
+el('div',x.company||x.original_title||x.title,'company'),
+el('span',x.exchange||'بورصة غير محددة','tag'),
+el('span',x.type||'SEC','tag'),
+el('p',x.status||x.category||'إفصاح يحتاج مراجعة'),
+el('p',x.summary_ar||'يرجى مراجعة المستند الرسمي.')
+);
+
+const grid=el('div','','grid');
+grid.append(
+metric('سعر السوق',money(x.market_price)),
+metric('سعر الاستحواذ المحتمل',money(x.deal_price)),
+metric('الفجوة السعرية','غير متاحة'),
+metric('موعد الإغلاق',x.closing_date||'غير مستخرج'),
+metric('موعد التصويت',x.vote_date||'غير مستخرج'),
+metric('حالة التحقق',x.verified===true?'تم التحقق':'يحتاج مراجعة')
+);
+card.append(grid);
+card.append(el('small','تاريخ الإفصاح: '+dateFormat(x.date)+' بتوقيت السعودية'));
+
+if(x.price_evidence||x.evidence?.length){
+const details=el('details','');
+details.append(el('summary','عبارات رصدها المحرك'));
+if(x.price_evidence)details.append(el('p',x.price_evidence));
+if(Array.isArray(x.evidence)){
+for(const e of x.evidence)details.append(el('p',e));
+}
+card.append(details);
+}
+
 try{
-const res=await fetch('./radar.json',{cache:'no-store'});
-if(!res.ok)throw Error();
-const d=await res.json();
-s.textContent='آخر فحص: '+new Date(d.updated).toLocaleString('ar-SA')+' — '+d.items.length+' إفصاح';
-for(const x of d.items){
-const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),l=document.createElement('a');
-h.textContent=x.title;
-p.textContent=x.date+' | '+x.type;
-l.textContent='الإفصاح الرسمي';
-const u=new URL(x.url);
-if(u.protocol==='https:'&&u.hostname==='www.sec.gov'){
-l.href=u.href;
-l.target='_blank';
-l.rel='noopener noreferrer';
+const url=new URL(x.url);
+if(url.protocol==='https:'&&url.hostname==='www.sec.gov'){
+const link=el('a','فتح الإفصاح الرسمي SEC','source');
+link.href=url.href;
+link.target='_blank';
+link.rel='noopener noreferrer';
+card.append(link);
 }
-a.append(h,p,l);
-r.append(a);
+}catch(e){}
+
+results.append(card);
 }
-if(!d.items.length)r.textContent='لا توجد نتائج في الدفعة المفحوصة.';
+
+if(!filtered.length){
+results.append(el('p','لا توجد نتائج مطابقة.'));
+}
+}
+
+async function load(){
+$('refresh').disabled=true;
+$('status').textContent='جاري تحميل البيانات...';
+try{
+const res=await fetch('./radar.json?t='+Date.now(),{cache:'no-store'});
+if(!res.ok)throw Error('Fetch failed');
+const data=await res.json();
+if(!Array.isArray(data.items))throw Error('Invalid data');
+items=data.items;
+$('status').textContent='آخر فحص: '+dateFormat(data.updated)+' — '+items.length+' إفصاح';
+render();
 }catch(e){
-s.textContent='البيانات غير متاحة بعد. يلزم تشغيل مهمة التحديث.';
+$('status').textContent='تعذر تحميل البيانات الجديدة. حاول مرة أخرى.';
+}finally{
+$('refresh').disabled=false;
 }
 }
-load()
+
+$('refresh').addEventListener('click',load);
+$('search').addEventListener('input',render);
+$('filter').addEventListener('change',render);
+load();
 </script>
+</body>
 </html>
