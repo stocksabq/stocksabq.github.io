@@ -8,6 +8,14 @@
     "date": "2026-12-01T16:17:51-05:00"
   },
   {
+    "ticker": "CGNX",
+    "company": "COGNEX CORP",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/851205/000085120526000092/0000851205-26-000092-index.htm",
+    "date": "2026-12-02T07:01:32-05:00"
+  },
+  {
     "ticker": "GIPR",
     "company": "GENERATION INCOME PROPERTIES, INC.",
     "exchange": "Nasdaq",
@@ -96,28 +104,36 @@
     "date": "2026-12-01T16:24:48-05:00"
   },
   {
-    "ticker": "COKE",
-    "company": "Coca-Cola Consolidated, Inc.",
-    "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/317540/000162828026076477/0001628280-26-076477-index.htm",
-    "date": "2026-12-01T16:13:40-05:00"
-  },
-  {
-    "ticker": "CATX",
-    "company": "Perspective Therapeutics, Inc.",
+    "ticker": "VIST",
+    "company": "Vista Energy, S.A.B. de C.V.",
     "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/728387/000119312526483713/0001193125-26-483713-index.htm",
-    "date": "2026-12-01T16:08:12-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526484331/0001193125-26-484331-index.htm",
+    "date": "2026-12-02T06:55:03-05:00"
   },
   {
-    "ticker": "LIN",
-    "company": "LINDE PLC",
+    "ticker": "RYAAY",
+    "company": "RYANAIR HOLDINGS PLC",
     "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1707925/000119312526483696/0001193125-26-483696-index.htm",
-    "date": "2026-12-01T16:06:00-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1038683/000165495426010281/0001654954-26-010281-index.htm",
+    "date": "2026-12-02T06:08:24-05:00"
+  },
+  {
+    "ticker": "BTTC",
+    "company": "Black Titan Corp",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2034400/000149315226054881/0001493152-26-054881-index.htm",
+    "date": "2026-12-01T20:33:08-05:00"
+  },
+  {
+    "ticker": "GMAB",
+    "company": "GENMAB A/S",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1434265/000143426526000170/0001434265-26-000170-index.htm",
+    "date": "2026-12-01T18:02:46-05:00"
   },
   {
     "ticker": "WETO",
@@ -334,69 +350,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/2000530/000149315226054789/0001493152-26-054789-index.htm",
     "date": "2026-12-01T09:00:05-05:00"
-  },
-  {
-    "ticker": "SHEL",
-    "company": "Shell plc",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1306965/000117184326007817/0001171843-26-007817-index.htm",
-    "date": "2026-12-01T08:55:03-05:00"
-  },
-  {
-    "ticker": "YOUL",
-    "company": "Youlife Group Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2028177/000121390026125228/0001213900-26-125228-index.htm",
-    "date": "2026-12-01T08:45:01-05:00"
-  },
-  {
-    "ticker": "RDHL",
-    "company": "RedHill Biopharma Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1553846/000117891326005442/0001178913-26-005442-index.htm",
-    "date": "2026-12-01T08:33:34-05:00"
-  },
-  {
-    "ticker": "ZTG",
-    "company": "Zenta Group Co Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2011458/000149315226054781/0001493152-26-054781-index.htm",
-    "date": "2026-12-01T08:30:55-05:00"
-  },
-  {
-    "ticker": "MRM",
-    "company": "Medirom Healthcare Technologies Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1819704/000119312526483004/0001193125-26-483004-index.htm",
-    "date": "2026-12-01T08:30:03-05:00"
-  },
-  {
-    "ticker": "NUR",
-    "company": "Nuran Wireless Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1680637/000149315226054776/0001493152-26-054776-index.htm",
-    "date": "2026-12-01T08:17:53-05:00"
-  },
-  {
-    "ticker": "SVRE",
-    "company": "SaverOne 2014 Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1894693/000121390026125199/0001213900-26-125199-index.htm",
-    "date": "2026-12-01T08:01:27-05:00"
-  },
-  {
-    "ticker": "BGL",
-    "company": "Blue Gold Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2019435/000121390026125194/0001213900-26-125194-index.htm",
-    "date": "2026-12-01T08:00:01-05:00"
   }
 ]
