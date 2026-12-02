@@ -8,6 +8,22 @@
     "date": "2026-12-01T16:17:51-05:00"
   },
   {
+    "ticker": "DE",
+    "company": "DEERE & CO",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926133683/0001104659-26-133683-index.htm",
+    "date": "2026-12-02T11:39:20-05:00"
+  },
+  {
+    "ticker": "TECH",
+    "company": "BIO-TECHNE Corp",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/0001140361-26-046493-index.htm",
+    "date": "2026-12-02T11:25:30-05:00"
+  },
+  {
     "ticker": "CHRS",
     "company": "Coherus Oncology, Inc.",
     "exchange": "Nasdaq",
@@ -22,14 +38,6 @@
     "type": "8-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1624512/000143774926038618/0001437749-26-038618-index.htm",
     "date": "2026-12-02T09:00:19-05:00"
-  },
-  {
-    "ticker": "NTRP",
-    "company": "NextTrip, Inc.",
-    "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/788611/000149315226054912/0001493152-26-054912-index.htm",
-    "date": "2026-12-02T08:00:23-05:00"
   },
   {
     "ticker": "CGNX",
@@ -88,20 +96,20 @@
     "date": "2026-12-01T16:53:30-05:00"
   },
   {
-    "ticker": "JELD",
-    "company": "JELD-WEN Holding, Inc.",
+    "ticker": "E",
+    "company": "ENI SPA",
     "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1674335/000167433526000146/0001674335-26-000146-index.htm",
-    "date": "2026-12-01T16:42:11-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1002242/000117494726001017/0001174947-26-001017-index.htm",
+    "date": "2026-12-02T11:44:36-05:00"
   },
   {
-    "ticker": "BRNX",
-    "company": "BRENX LTD.",
+    "ticker": "GMAB",
+    "company": "GENMAB A/S",
     "exchange": "Nasdaq",
     "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1901215/000121390026125744/0001213900-26-125744-index.htm",
-    "date": "2026-12-02T09:21:38-05:00"
+    "url": "https://www.sec.gov/Archives/edgar/data/1434265/000143426526000173/0001434265-26-000173-index.htm",
+    "date": "2026-12-02T10:58:27-05:00"
   },
   {
     "ticker": "DEFT",
@@ -110,14 +118,6 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1888274/000127956926001113/0001279569-26-001113-index.htm",
     "date": "2026-12-02T09:09:54-05:00"
-  },
-  {
-    "ticker": "UK",
-    "company": "Ucommune International Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1821424/000121390026125734/0001213900-26-125734-index.htm",
-    "date": "2026-12-02T09:05:04-05:00"
   },
   {
     "ticker": "TLSA",
@@ -310,13 +310,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/217410/000165495426010277/0001654954-26-010277-index.htm",
     "date": "2026-12-01T13:24:43-05:00"
-  },
-  {
-    "ticker": "CCEP",
-    "company": "COCA-COLA EUROPACIFIC PARTNERS plc",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1650107/000165010726000157/0001650107-26-000157-index.htm",
-    "date": "2026-12-01T12:18:42-05:00"
   }
 ]
