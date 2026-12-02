@@ -1,0 +1,413 @@
+name: Test StockSabq Compliance V4
+on:
+  workflow_dispatch:
+    inputs:
+      self_test_only:
+        description: Run synthetic tests only (no SEC or Alpaca calls)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: stocksabq-compliance-v4-test
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: pip install requests beautifulsoup4 python-dateutil lxml 'exchange-calendars>=4.8,<5'
+      - name: StockSabq Compliance V4 engine
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
+          SELF_TEST_ONLY: ${{ inputs.self_test_only && '1' || '0' }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, time, math, datetime as dt
+          from collections import Counter, defaultdict
+          from pathlib import Path
+          from urllib.parse import urljoin, urlparse, parse_qs
+          from zoneinfo import ZoneInfo
+          from dateutil.parser import parse, isoparse
+          from bs4 import BeautifulSoup
+          import requests
+          import exchange_calendars as xc
+
+          UTC=dt.timezone.utc
+          NY=ZoneInfo('America/New_York')
+          NOW=dt.datetime.now(UTC)
+          TODAY=NOW.astimezone(NY).date()
+          CUTOFF=TODAY-dt.timedelta(days=550)
+          FORMS={'8-K','6-K','8-K/A','6-K/A','10-Q','10-K','20-F','40-F'}
+          EVENT_FORMS={'8-K','6-K','8-K/A','6-K/A'}
+          QUERIES=['minimum bid price','minimum closing bid price','bid price requirement','regained compliance','additional 180 calendar days','delisting determination','minimum share price','minimum price requirement','5550(a)(2)','5450(a)(1)','second compliance period','reverse stock split']
+          EXCHANGES={'NASDAQ','NYSE','NYSE AMERICAN'}
+          STATS=Counter(); FAILURES=[]; PENDING={}; FILINGS={}; SCANNED=set(); EVENTS=defaultdict(list); DIRECTORY=defaultdict(list); CLASSES=defaultdict(dict)
+          MONTH=r'(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?'
+          DATE=rf'{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+20\d{{2}}'
+          BID=r'minimum\s+(?:closing\s+)?(?:bid|share|stock)\s+price|bid\s+price\s+requirement|minimum\s+price\s+requirement|5550\s*\(a\)\s*\(2\)|5450\s*\(a\)\s*\(1\)'
+          DOLLAR=r'\$\s*1(?:\.0{1,2})?(?![\d.]\d|\d)|\bone dollar\b|\b1(?:\.00)?\s*(?:USD|dollars?)\b'
+          RULE=r'5550\s*\(a\)\s*\(2\)|5450\s*\(a\)\s*\(1\)'
+          GRANT=r'(?:granted|received|provided|eligible and granted|approved|afforded)\b.{0,100}\b(?:extension|additional|second|compliance period)|(?:extension|additional compliance period)\b.{0,80}\b(?:granted|approved)'
+          UNCERTAIN=r'\b(?:may|might|could|if|requested|seeking|eligible|intends|expects|subject to|not yet)\b'
+          REGAIN=r'\b(?:has|have)\s+regained\s+(?:full\s+)?compliance|(?:nasdaq|exchange)\b.{0,120}\b(?:confirmed|notified|determined)\b.{0,100}\b(?:regained|in compliance)|matter is now closed'
+          DELIST=r'(?:received|issued|delivered)\b.{0,130}\b(?:delisting determination|determination to delist|delisting notice)|staff (?:has )?determined to delist'
+          SPLIT=r'reverse\s+(?:stock|share)\s+split|share consolidation'
+
+          def norm(s): return re.sub(r'\s+',' ',str(s or '').replace('\u00a0',' ')).strip()
+          def sentences(s): return re.split(r'(?<=[.!?])\s+(?=[A-Zâ])|[\n;]+',s)
+          def date_value(s):
+              try: return parse(s,fuzzy=False).date()
+              except (ValueError,OverflowError): return None
+
+          def split_details(text):
+              candidates=[]
+              ss=sentences(text)
+              for i,s in enumerate(ss):
+                  if not re.search(SPLIT,s,re.I): continue
+                  ctx=' '.join(ss[i:i+2])
+                  ratios={int(x) for x in re.findall(r'\b1\s*[- ]?(?:for|to|:)\s*[- ]?(\d{1,5})\b',ctx,re.I) if int(x)>1}
+                  ratios.update(int(x) for x in re.findall(r'\b(\d{1,5})\s*[- ]?(?:for|to)\s*[- ]?1\s+(?:reverse|share consolidation)',ctx,re.I) if int(x)>1)
+                  dates=[]
+                  for m in re.finditer(rf'(?:effective(?:\s+(?:on|as of|at))?|split-adjusted basis(?:\s+on)?|begin trading(?:\s+on)?|market open(?:\s+on)?)\s*.{{0,65}}?({DATE})',ctx,re.I):
+                      d=date_value(m[1]); dates.append(d) if d else None
+                  dates=set(dates)
+                  status='MENTIONED_REVIEW'
+                  if re.search(r'became effective|was effected|has been effected|completed the reverse|began trading on a split',ctx,re.I): status='EFFECTIVE_REVIEW'
+                  elif re.search(r'will (?:become effective|be effective|effect|begin trading|implement)|is scheduled to|effective at',ctx,re.I): status='SCHEDULED_REVIEW'
+                  elif re.search(r'approved|authorized',ctx,re.I): status='APPROVED_REVIEW'
+                  elif re.search(r'proposed|may implement|intends to implement',ctx,re.I): status='PROPOSED_REVIEW'
+                  if re.search(r'cancelled|canceled|postponed|will not implement',ctx,re.I): status='CANCELLED_REVIEW'
+                  if re.search(r'between|ranging from|range of|up to',ctx,re.I): ratios=set()
+                  candidates.append(dict(reverse_split_status=status,split_ratio=f'1:{next(iter(ratios))}' if len(ratios)==1 else None,split_date=next(iter(dates)).isoformat() if len(dates)==1 else None,split_evidence=ctx[:1000]))
+              if not candidates: return dict(reverse_split_mentioned=False,reverse_split_status='NOT_MENTIONED',split_ratio=None,split_date=None)
+              concrete=[c for c in candidates if c['reverse_split_status'] in {'EFFECTIVE_REVIEW','SCHEDULED_REVIEW','CANCELLED_REVIEW'}]
+              pool=concrete or candidates
+              keys={(c['reverse_split_status'],c['split_ratio'],c['split_date']) for c in pool}
+              best=pool[0] if len(keys)==1 else dict(reverse_split_status='CONFLICT_REVIEW',split_ratio=None,split_date=None,split_evidence='Multiple split descriptions')
+              return dict(reverse_split_mentioned=True,**best)
+
+          def analyze(text,today=TODAY):
+              text=norm(text); ss=sentences(text); relevant=[]
+              for i,s in enumerate(ss):
+                  if re.search(BID,s,re.I):
+                      ctx=' '.join(ss[max(0,i-1):i+3])
+                      if re.search(DOLLAR,ctx,re.I) or re.search(RULE,ctx,re.I): relevant.append(i)
+              if not relevant: return None
+              indices=sorted({j for i in relevant for j in range(max(0,i-1),min(len(ss),i+4))})
+              dates=[]; terminal=[]; pending_extension=False
+              for i in indices:
+                  s=ss[i]; ctx=' '.join(ss[max(0,i-1):i+2]); granted=bool(re.search(GRANT,s,re.I)) and not bool(re.search(r'not (?:been )?granted|if granted|may be granted|requested an extension|subject to approval',s,re.I))
+                  if re.search(r'extension|additional 180|second compliance period',s,re.I) and not granted: pending_extension=True
+                  for m in re.finditer(rf'(?:until|through|no later than|deadline (?:of|is)|expires? on|ending on|ends on|compliance date of|by|on or before)\s+({DATE})',s,re.I):
+                      d=date_value(m[1]); before=s[max(0,m.start()-180):m.start()]; after=s[m.end():m.end()+180]
+                      if not d or not today-dt.timedelta(days=730)<=d<=today+dt.timedelta(days=730): continue
+                      if not re.search(r'compliance|grace period|180.calendar.day|minimum bid',s,re.I): continue
+                      if re.search(r'appeal|hearing request|submit (?:a|its) plan|reverse split effective',before[-80:]+' '+after[:50],re.I): continue
+                      hypothetical=bool(re.search(r'if (?:granted|approved)|may (?:be|receive|have)|would have|requested|proposed|subject to',before,re.I))
+                      old=bool(re.search(r'original(?:ly)?|initial(?:ly)?|previous(?:ly)?|prior deadline',before,re.I))
+                      rank=3 if granted and not hypothetical else 0 if hypothetical else 1 if old else 2
+                      dates.append(dict(date=d.isoformat(),rank=rank,evidence=s[:1200]))
+                  for pattern,status in [(REGAIN,'REGAINED_REVIEW'),(DELIST,'DELISTING_REVIEW')]:
+                      if re.search(pattern,s,re.I) and not re.search(r'\b(?:if|may|could|might|would|not yet|has not|have not)\b',s,re.I): terminal.append((status,s))
+              eligible=[x for x in dates if x['rank']>0]; best_rank=max((x['rank'] for x in eligible),default=0)
+              best_dates={x['date'] for x in eligible if x['rank']==best_rank}; deadline=next(iter(best_dates)) if len(best_dates)==1 else None
+              days=(dt.date.fromisoformat(deadline)-today).days if deadline else None
+              states={x[0] for x in terminal}
+              status='MANUAL_REVIEW'
+              if len(states)==1 and not (deadline and days>=0): status=next(iter(states))
+              elif states: status='MANUAL_REVIEW'
+              elif days is not None: status='EXPIRED_REVIEW' if days<0 else 'DEADLINE_CANDIDATE' if days<=30 else 'LATER_DEADLINE'
+              return dict(classification=status,deadline=deadline,days_remaining=days,candidate_dates=sorted({x['date'] for x in dates}),date_evidence=dates,extension_mentioned=pending_extension or best_rank==3,extension_granted=best_rank==3,required_price=1.0,regained_mentioned='REGAINED_REVIEW' in states,delisting_mentioned='DELISTING_REVIEW' in states,delisting_warning=bool(re.search(r'may be delisted|could be delisted|subject to delisting',text,re.I)),item_301=bool(re.search(r'item\s+3\.01\b',text,re.I)),evidence=(next((x['evidence'] for x in dates if x['date']==deadline),None) or (terminal[0][1] if terminal else ss[relevant[0]]))[:1500],verified=False,**split_details(text))
+
+          def security_classes(soup):
+              found={}
+              for table in soup.find_all('table'):
+                  if not re.search(r'trading symbol|title of each class',table.get_text(' ',strip=True),re.I): continue
+                  for tr in table.find_all('tr'):
+                      cells=[norm(c.get_text(' ',strip=True)) for c in tr.find_all(['td','th'],recursive=False)]
+                      cells=[c for c in cells if c]
+                      if len(cells)>=3 and re.fullmatch(r'[A-Z][A-Z0-9.\-]{0,12}',cells[1]): found[cells[1]]=cells[0]
+              for tag in soup.find_all(lambda t: t.name and t.name.lower().endswith('nonnumeric')):
+                  if str(tag.get('name','')).lower().endswith(':tradingsymbol'):
+                      symbol=norm(tag.get_text()); context=tag.get('contextref'); titles=[norm(x.get_text()) for x in soup.find_all(lambda t: str(t.get('name','')).lower().endswith(':security12btitle') and t.get('contextref')==context)]
+                      if len(set(titles))==1 and symbol: found[symbol]=titles[0]
+              return found
+
+          def security_kind(title):
+              if re.search(r'\bwarrants?\b|\brights?\b|\bunits?\b|\bpreferred\b|\bnotes?\b|\bbonds?\b',title,re.I): return 'EXCLUDED'
+              if re.search(r'common (?:stock|shares)|ordinary shares|american depositary (?:shares|receipts)',title,re.I): return 'COMMON'
+              return 'UNKNOWN'
+
+          def freshness(stamp,now,cal):
+              if stamp.tzinfo is None or stamp>now+dt.timedelta(seconds=60): return 'INVALID_TIMESTAMP'
+              local=now.astimezone(NY); day=local.date(); sd=stamp.astimezone(NY).date()
+              session=cal.date_to_session(str(day),direction='previous')
+              op=cal.session_open(session).to_pydatetime(); close=cal.session_close(session).to_pydatetime()
+              if op<=now<close: return 'LIVE_RECENT' if stamp>=op and now-stamp<=dt.timedelta(minutes=15) else 'STALE'
+              if now<op:
+                  session=cal.previous_session(session); close=cal.session_close(session).to_pydatetime()
+              if cal.is_session(str(day)) and sd==day and dt.time(4)<=stamp.astimezone(NY).time()<dt.time(20) and now-stamp<=dt.timedelta(minutes=15): return 'EXTENDED_RECENT'
+              if close-dt.timedelta(minutes=15)<=stamp<=close+dt.timedelta(minutes=1): return 'LAST_SESSION_CLOSE'
+              return 'STALE'
+
+          SESSION=requests.Session()
+          def sec_url(url):
+              p=urlparse(url); return p.scheme=='https' and p.hostname in {'www.sec.gov','sec.gov','data.sec.gov','efts.sec.gov'}
+          def request(url,params=None,headers=None,sec=True):
+              if sec and not sec_url(url): raise ValueError('Invalid SEC URL')
+              if not sec and urlparse(url).hostname not in {'data.alpaca.markets','paper-api.alpaca.markets'}: raise ValueError('Invalid Alpaca URL')
+              last='unknown'
+              for attempt in range(4):
+                  if sec: time.sleep(.25)
+                  try:
+                      r=SESSION.get(url,params=params,headers=headers,timeout=(10,35),allow_redirects=False)
+                      if r.status_code==200: return r
+                      last=f'HTTP {r.status_code}'
+                      if r.status_code not in {429,500,502,503,504,408}: break
+                      delay=r.headers.get('Retry-After',''); delay=min(60,int(delay)) if delay.isdigit() else 2**attempt
+                  except requests.RequestException as e: last=type(e).__name__; delay=2**attempt
+                  if attempt<3: STATS['http_retries']+=1; time.sleep(delay)
+              raise RuntimeError(last)
+          def failure(stage,key,error):
+              STATS['errors']+=1; FAILURES.append(dict(stage=stage,key=str(key),error=str(error)[:250])); print('ERROR',stage,key,str(error)[:120],flush=True)
+          def add_filing(cik,acc,date,form,source,primary=None):
+              cik=str(cik).lstrip('0'); acc=str(acc)
+              if cik not in DIRECTORY or form not in FORMS or not re.fullmatch(r'\d{10}-\d{2}-\d{6}',acc): return
+              try: d=dt.date.fromisoformat(date)
+              except (ValueError,TypeError): return
+              if not CUTOFF<=d<=TODAY: return
+              key=cik+':'+acc; base=f'https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace("-","")}/'
+              if key not in FILINGS: FILINGS[key]=dict(key=key,cik=cik,accession=acc,date=date,type=form,source=source,url=base+acc+'-index.htm',primary=primary)
+              elif primary: FILINGS[key]['primary']=primary
+
+          def search_window(query,start,end):
+              STATS['historical_queries']+=1
+              for offset in range(0,1000,100):
+                  try:
+                      data=request('https://efts.sec.gov/LATEST/search-index',dict(q='"'+query+'"',dateRange='custom',startdt=start.isoformat(),enddt=end.isoformat(),forms=','.join(sorted(FORMS)),**{'from':offset,'size':100})).json()['hits']; hits=data['hits']; STATS['search_pages']+=1; STATS['raw_search_hits']+=len(hits)
+                      for hit in hits:
+                          src=hit.get('_source',{}); forms=src.get('root_forms') or src.get('form') or []; forms=[forms] if isinstance(forms,str) else forms; form=next((f for f in forms if f in FORMS),None)
+                          acc=src.get('adsh') or hit.get('_id','').split(':')[0]
+                          for cik in src.get('ciks') or []: add_filing(cik,acc,src.get('file_date'),form,'HISTORICAL')
+                      if len(hits)<100: return
+                  except Exception as e: failure('search',f'{query}:{start}:{end}:{offset}',e); return
+              if start<end:
+                  mid=start+(end-start)//2; search_window(query,start,mid); search_window(query,mid+dt.timedelta(days=1),end)
+              else: STATS['search_truncated']+=1
+
+          def get_documents(f):
+              page=BeautifulSoup(request(f['url']).text,'html.parser'); found=[]
+              for tr in page.find_all('tr'):
+                  cells=tr.find_all('td')
+                  if len(cells)<4: continue
+                  form=cells[3].get_text(strip=True); a=cells[2].find('a')
+                  if not a or not (form in FORMS or form.startswith(('EX-99','EX-3'))): continue
+                  href=a.get('href',''); href=parse_qs(urlparse(href).query).get('doc',[href])[0]; url=urljoin(f['url'],href)
+                  if sec_url(url): found.append((0 if form in FORMS else 1 if form.startswith('EX-99') else 2,url))
+              if f.get('primary'):
+                  url=urljoin(f['url'],f['primary'])
+                  if sec_url(url): found.append((0,url))
+              urls=list(dict.fromkeys(u for _,u in sorted(found)))
+              if len(urls)>12: STATS['document_truncated']+=1
+              return urls[:12]
+
+          def scan(f):
+              key=f['key']; cik=f['cik']
+              if key in SCANNED: return
+              STATS['scanned']+=1; checks=[]; incomplete=False
+              try: urls=get_documents(f)
+              except Exception as e: failure('index',key,e); PENDING[key]=f; return
+              if not urls: failure('documents',key,'No supported documents'); PENDING[key]=f; return
+              for url in urls:
+                  try:
+                      soup=BeautifulSoup(request(url).text,'html.parser'); STATS['documents_read']+=1
+                      for ticker,title in security_classes(soup).items():
+                          if ticker not in CLASSES[cik] or f['date']>=CLASSES[cik][ticker][0]: CLASSES[cik][ticker]=(f['date'],title)
+                      txt=soup.get_text(' ',strip=True); result=analyze(txt)
+                      if result: checks.append(dict(result,evidence_url=url))
+                      elif re.search(SPLIT,txt,re.I):
+                          split=split_details(norm(txt))
+                          if split['reverse_split_status'] in {'SCHEDULED_REVIEW','EFFECTIVE_REVIEW','CANCELLED_REVIEW'}: checks.append(dict(split,classification='SPLIT_ONLY',deadline=None,days_remaining=None,evidence_url=url))
+                  except Exception as e: incomplete=True; failure('document',url,e)
+              if incomplete: PENDING[key]=f
+              else: SCANNED.add(key); PENDING.pop(key,None)
+              if checks:
+                  EVENTS[cik].append(dict(f,checks=checks,incomplete=incomplete)); STATS['matched_filings']+=1
+
+          def merge_events(events,today=TODAY):
+              ordered=sorted(events,key=lambda f:(f['date'],f['accession']),reverse=True)
+              by_day=defaultdict(list); splits=[]
+              for f in ordered:
+                  for c in f['checks']:
+                      row=dict(c,filing_date=f['date'],accession=f['accession'],url=f['url'],form=f['type'])
+                      if c.get('reverse_split_mentioned'): splits.append(row)
+                      if c['classification']!='SPLIT_ONLY': by_day[f['date']].append(row)
+              if not by_day: return None
+              best=None; newer_uncertain=False
+              for day,rows in sorted(by_day.items(),reverse=True):
+                  decisive=[r for r in rows if r['classification']!='MANUAL_REVIEW']
+                  if not decisive: newer_uncertain=True; continue
+                  keys={(r['classification'],r['deadline']) for r in decisive}
+                  if len(keys)>1 or any(r.get('regained_mentioned') or r.get('delisting_mentioned') for r in rows if r['classification']=='MANUAL_REVIEW'):
+                      best=dict(decisive[0],classification='MANUAL_REVIEW',deadline=None,days_remaining=None,conflict=True); break
+                  best=dict(decisive[0]); break
+              if best is None: best=dict(next(iter(by_day.values()))[0])
+              best['newer_uncertain_filing']=newer_uncertain
+              if newer_uncertain: best['classification']='MANUAL_REVIEW'
+              best['related_filings']=[dict(date=f['date'],url=f['url'],classifications=sorted({c['classification'] for c in f['checks']})) for f in ordered[:25]]
+              if splits:
+                  latest_day=splits[0]['filing_date']; same=[s for s in splits if s['filing_date']==latest_day]; concrete=[s for s in same if s['reverse_split_status'] in {'SCHEDULED_REVIEW','EFFECTIVE_REVIEW','CANCELLED_REVIEW'}] or same
+                  keys={(s['reverse_split_status'],s.get('split_ratio'),s.get('split_date')) for s in concrete}
+                  if len(keys)==1:
+                      for k in ('reverse_split_status','split_ratio','split_date','split_evidence'): best[k]=concrete[0].get(k)
+                      best['split_source_url']=concrete[0]['evidence_url']
+                  else: best.update(reverse_split_status='CONFLICT_REVIEW',split_ratio=None,split_date=None)
+              best['historical_split_mentioned']=bool(splits); best['historical_extension_mentioned']=any(c.get('extension_mentioned') for f in ordered for c in f['checks']); return best
+
+          def self_tests():
+              today=dt.date(2026,12,2); prefix='Minimum bid price of $1.00. '
+              cases=[('deadline',prefix+'The company has until December 7, 2026 to regain compliance.','DEADLINE_CANDIDATE','2026-12-07'),('warning',prefix+'The company has until December 7, 2026 to regain compliance. If it fails, it may be delisted.','DEADLINE_CANDIDATE','2026-12-07'),('regained','The company has regained compliance with the minimum bid price of $1.00.','REGAINED_REVIEW',None),('delisting','The company received a delisting determination regarding the minimum bid price of $1.00.','DELISTING_REVIEW',None),('wrong price','Minimum bid price of $1.50.',None,None),('irrelevant','Quarterly earnings increased.',None,None),('extension',prefix+'The company originally had until December 7, 2026 to regain compliance. Nasdaq granted an additional compliance period until June 5, 2027.','LATER_DEADLINE','2027-06-05'),('requested',prefix+'The company has until December 7, 2026 to regain compliance. The company requested an extension until June 5, 2027.','DEADLINE_CANDIDATE','2026-12-07'),('conflict',prefix+'The company has until December 7, 2026 to regain compliance. The company has until December 8, 2026 to regain compliance.','MANUAL_REVIEW',None),('expired',prefix+'The company had until November 30, 2026 to regain compliance.','EXPIRED_REVIEW','2026-11-30'),('appeal',prefix+'The company may appeal by December 7, 2026.','MANUAL_REVIEW',None),('wrong price 10','Minimum bid price of $10.00.',None,None)]
+              count=0
+              def check(name,actual,expected):
+                  nonlocal count
+                  assert actual==expected,(name,actual,expected)
+                  count+=1; print('SELF TEST PASS:',name)
+              for name,txt,status,deadline in cases:
+                  r=analyze(txt,today); check(name,(r['classification'],r['deadline']) if r else (None,None),(status,deadline))
+              for name,txt,status,ratio,date in [('scheduled','The 1-for-20 reverse stock split will become effective at 12:01 a.m. on December 7, 2026.','SCHEDULED_REVIEW','1:20','2026-12-07'),('effective','The 1-for-10 reverse stock split became effective on November 30, 2026.','EFFECTIVE_REVIEW','1:10','2026-11-30'),('range','Shareholders approved a reverse stock split at a ratio ranging from 1-for-5 to 1-for-20.','APPROVED_REVIEW',None,None),('cancelled','The 1-for-20 reverse stock split was postponed.','CANCELLED_REVIEW','1:20',None)]:
+                  r=split_details(txt); check(name,(r['reverse_split_status'],r['split_ratio'],r['split_date']),(status,ratio,date))
+              check('common',security_kind('Class A Ordinary Shares'),'COMMON'); check('rights',security_kind('Rights to acquire common stock'),'EXCLUDED'); check('unknown',security_kind('Equity'),'UNKNOWN')
+              soup=BeautifulSoup('<table><tr><th>Title of each class</th><th>Trading Symbol</th><th>Exchange</th></tr><tr><td>Common Stock</td><td>ABC</td><td>NASDAQ</td></tr></table>','html.parser'); check('cover table',security_classes(soup),{'ABC':'Common Stock'})
+              cal=xc.get_calendar('XNYS'); stamp=lambda x:isoparse(x)
+              for name,t,n,expected in [('live','2026-12-02T15:00:00Z','2026-12-02T15:05:00Z','LIVE_RECENT'),('stale live','2026-12-02T14:30:00Z','2026-12-02T15:05:00Z','STALE'),('overnight','2026-12-01T20:59:00Z','2026-12-02T08:00:00Z','LAST_SESSION_CLOSE'),('weekend','2026-12-04T20:59:00Z','2026-12-06T12:00:00Z','LAST_SESSION_CLOSE'),('holiday','2026-11-25T20:59:00Z','2026-11-26T15:00:00Z','LAST_SESSION_CLOSE'),('early close','2026-11-27T17:59:00Z','2026-11-27T20:00:00Z','LAST_SESSION_CLOSE'),('extended','2026-12-02T13:00:00Z','2026-12-02T13:05:00Z','EXTENDED_RECENT')]: check(name,freshness(stamp(t),stamp(n),cal),expected)
+              def ev(date,txt,acc): return dict(date=date,accession=acc,url='https://www.sec.gov/test',type='8-K',checks=[analyze(txt,today)])
+              old=ev('2026-11-01',prefix+'The company has until December 7, 2026 to regain compliance.','1'); new=ev('2026-12-01','The company has regained compliance with the minimum bid price of $1.00.','2')
+              check('newer regained overrides',merge_events([old,new],today)['classification'],'REGAINED_REVIEW')
+              check('newer ambiguous review',merge_events([old,ev('2026-12-01',prefix+'The company requested an extension.','3')],today)['classification'],'MANUAL_REVIEW')
+              print(f'ALL {count} SYNTHETIC TESTS PASSED'); return count
+
+          def save(name,obj): Path(name).write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+          def main():
+              STATS['synthetic_tests']=self_tests()
+              if os.getenv('SELF_TEST_ONLY')=='1': return
+              contact=os.getenv('SEC_CONTACT','').strip()
+              if not contact: raise RuntimeError('SEC_CONTACT missing')
+              SESSION.headers.update({'User-Agent':'StockSabq Research '+contact,'Accept-Encoding':'gzip, deflate'})
+              directory=request('https://www.sec.gov/files/company_tickers_exchange.json').json()
+              for values in directory['data']:
+                  r=dict(zip(directory['fields'],values)); exchange=str(r.get('exchange','')).upper()
+                  if exchange in EXCHANGES: DIRECTORY[str(r['cik']).lstrip('0')].append(dict(ticker=r['ticker'],company=r['name'],exchange=exchange))
+              STATS['listed_companies']=len(DIRECTORY); print('Listed companies:',len(DIRECTORY),flush=True)
+              discovery_started=time.monotonic()
+              for query in QUERIES:
+                  start=CUTOFF
+                  while start<=TODAY:
+                      if time.monotonic()-discovery_started>15*60: STATS['time_budget_hit']=1; break
+                      end=min(start+dt.timedelta(days=59),TODAY); search_window(query,start,end); start=end+dt.timedelta(days=1)
+              STATS['historical_filings']=len(FILINGS)
+              for form in ('8-K','6-K'):
+                  try:
+                      feed=BeautifulSoup(request('https://www.sec.gov/cgi-bin/browse-edgar',dict(action='getcurrent',type=form,owner='exclude',count=100,output='atom')).text,'xml')
+                      for entry in feed.find_all('entry'):
+                          title=entry.find('title'); link=entry.find('link'); updated=entry.find('updated')
+                          if not all((title,link,updated)): continue
+                          cik=re.search(r'\((\d{5,10})\)',title.get_text()); acc=re.search(r'\d{10}-\d{2}-\d{6}',link.get('href',''))
+                          if cik and acc: add_filing(cik[1],acc[0],parse(updated.get_text()).astimezone(NY).date().isoformat(),form,'RECENT')
+                      STATS['recent_feeds']+=1
+                  except Exception as e: failure('feed',form,e)
+              if not STATS['search_pages'] and not STATS['recent_feeds']: raise RuntimeError('All discovery sources unavailable')
+              for filename in ('compliance-v3-history.json','compliance-v3-pending.json','compliance-v4-history.json','compliance-v4-pending.json'):
+                  if Path(filename).exists():
+                      try:
+                          for r in json.loads(Path(filename).read_text()): add_filing(r['cik'],r['accession'],r['date'],r['type'],'ARCHIVE',r.get('primary'))
+                      except Exception as e: failure('archive',filename,e)
+              def priority(f):
+                  age=(TODAY-dt.date.fromisoformat(f['date'])).days
+                  return (0 if f['source']=='RECENT' else 1 if 130<=age<=210 or 300<=age<=390 else 2 if age<=45 else 3,abs(age-180))
+              started=time.monotonic(); budget=35*60
+              for f in sorted(FILINGS.values(),key=priority)[:650]:
+                  if time.monotonic()-started>budget: STATS['time_budget_hit']=1; break
+                  scan(f)
+              candidate_ciks=sorted(cik for cik,events in EVENTS.items() if any(c['classification']!='SPLIT_ONLY' for f in events for c in f['checks']))
+              followup_ok=set(); followup_incomplete=set()
+              for cik in candidate_ciks[:150]:
+                  if time.monotonic()-started>budget: STATS['time_budget_hit']=1; break
+                  try:
+                      data=request('https://data.sec.gov/submissions/CIK'+cik.zfill(10)+'.json').json(); STATS['companies_checked']+=1
+                      recent=data.get('filings',{}).get('recent',{}); earliest=min(f['date'] for f in EVENTS[cik]); selected=0
+                      for i,form in enumerate(recent.get('form',[])):
+                          if form not in FORMS: continue
+                          date=recent['filingDate'][i]; acc=recent['accessionNumber'][i]
+                          if date<earliest: continue
+                          items=recent.get('items',[]); item=str(items[i]) if i<len(items) else ''
+                          if form not in {'6-K','6-K/A'} and not any(x in item for x in ('3.01','5.03','8.01','7.01')) and date<(TODAY-dt.timedelta(days=60)).isoformat() and form in EVENT_FORMS: continue
+                          primary=recent.get('primaryDocument',[]); add_filing(cik,acc,date,form,'FOLLOWUP',primary[i] if i<len(primary) else None)
+                          key=cik+':'+acc
+                          if key in FILINGS and key not in SCANNED:
+                              if selected>=30 or time.monotonic()-started>budget: followup_incomplete.add(cik); break
+                              scan(FILINGS[key]); selected+=1; STATS['followup_filings']+=1
+                              if key not in SCANNED: followup_incomplete.add(cik)
+                      if cik not in followup_incomplete: followup_ok.add(cik)
+                  except Exception as e: failure('followup',cik,e)
+              rows=[]
+              for cik in candidate_ciks:
+                  best=merge_events(EVENTS[cik]);
+                  if not best: continue
+                  for company in DIRECTORY[cik]:
+                      ticker=company['ticker']; title=CLASSES[cik].get(ticker,('', ''))[1]; kind=security_kind(title)
+                      if kind=='EXCLUDED': STATS['excluded_securities']+=1; continue
+                      rows.append(dict(best,**company,cik=cik,security_class=title,security_verified=kind=='COMMON',followup_complete=cik in followup_ok,market_price=None,market_time=None,market_stale=True,price_status='MISSING',required_gain=None))
+              key=os.getenv('ALPACA_KEY',''); secret=os.getenv('ALPACA_SECRET',''); bars={}; feed='iex'; cal=xc.get_calendar('XNYS')
+              if key and secret:
+                  headers={'APCA-API-KEY-ID':key,'APCA-API-SECRET-KEY':secret}; symbols=sorted({r['ticker'] for r in rows})
+                  for i in range(0,len(symbols),100):
+                      try: bars.update(request('https://data.alpaca.markets/v2/stocks/bars/latest',dict(symbols=','.join(symbols[i:i+100]),feed=feed),headers,sec=False).json().get('bars',{}))
+                      except Exception as e: failure('price',i,e)
+              else: STATS['price_credentials_missing']=1
+              for r in rows:
+                  bar=bars.get(r['ticker'])
+                  if bar:
+                      try:
+                          p=float(bar['c']); stamp=isoparse(bar['t']); assert math.isfinite(p) and p>0
+                          status=freshness(stamp,dt.datetime.now(UTC),cal); r.update(market_price=p,market_time=bar['t'],market_source='Alpaca IEX',price_status=status,market_stale=status in {'STALE','INVALID_TIMESTAMP'},required_gain=round(max(0,(1-p)/p*100),2)); STATS['market_prices']+=1
+                      except Exception as e: failure('price_parse',r['ticker'],e)
+                  r['review_reasons']=[]
+                  if not r['security_verified']: r['review_reasons'].append('SECURITY_UNVERIFIED')
+                  if not r['followup_complete']: r['review_reasons'].append('FOLLOWUP_INCOMPLETE')
+                  if r['market_stale']: r['review_reasons'].append('PRICE_STALE_OR_MISSING')
+                  if any(f['cik']==r['cik'] and f['date']>=r['filing_date'] for f in PENDING.values()): r['review_reasons'].append('DOCUMENTS_INCOMPLETE')
+                  if len(DIRECTORY[r['cik']])>1 and any(security_kind(CLASSES[r['cik']].get(c['ticker'],('', ''))[1])!='EXCLUDED' for c in DIRECTORY[r['cik']] if c['ticker']!=r['ticker']): r['review_reasons'].append('MULTIPLE_SECURITY_CLASSES')
+                  r['eligible_for_priority_review']=r['classification']=='DEADLINE_CANDIDATE' and not r['review_reasons']; r['verified']=False
+                  ratio=r.get('split_ratio'); split_date=r.get('split_date'); r['theoretical_split_price']=None
+                  if ratio and split_date and r['market_price'] and not r['market_stale'] and r['reverse_split_status']=='SCHEDULED_REVIEW' and dt.date.fromisoformat(split_date)>TODAY and isoparse(r['market_time']).astimezone(NY).date()<dt.date.fromisoformat(split_date): r['theoretical_split_price']=round(r['market_price']*int(ratio.split(':')[1]),4)
+              rows.sort(key=lambda r:(not r['eligible_for_priority_review'],r['days_remaining'] if r['days_remaining'] is not None and r['days_remaining']>=0 else 99999,r['ticker']))
+              upcoming=[r for r in rows if r['classification']=='DEADLINE_CANDIDATE']; pending=[f for k,f in FILINGS.items() if k not in SCANNED]
+              STATS.update(dict(available_filings=len(FILINGS),compliance_candidates=len(rows),upcoming_deadlines=len(upcoming),priority_review=len([r for r in upcoming if r['eligible_for_priority_review']]),today_deadlines=sum(r['days_remaining']==0 for r in upcoming),tomorrow_deadlines=sum(r['days_remaining']==1 for r in upcoming),within_7_days=sum(0<=r['days_remaining']<=7 for r in upcoming),within_30_days=len(upcoming),pending_filings=len(pending),stale_prices=sum(r['market_stale'] for r in rows),security_verified=sum(r['security_verified'] for r in rows),reverse_split_mentions=sum(r['historical_split_mentioned'] for r in rows),reverse_split_effective_review=sum(r['reverse_split_status']=='EFFECTIVE_REVIEW' for r in rows),extension_mentions=sum(r['historical_extension_mentioned'] for r in rows)))
+              for field,status in [('later_deadlines','LATER_DEADLINE'),('expired_deadlines','EXPIRED_REVIEW'),('regained_review','REGAINED_REVIEW'),('delisting_review','DELISTING_REVIEW'),('manual_review','MANUAL_REVIEW')]: STATS[field]=sum(r['classification']==status for r in rows)
+              partial=bool(STATS['errors'] or pending or STATS['search_truncated'] or STATS['document_truncated'] or STATS['time_budget_hit'] or STATS['price_credentials_missing'] or len(followup_ok)<len(candidate_ciks))
+              output=dict(version=4,radar='compliance',updated=dt.datetime.now(UTC).isoformat(),coverage_partial=partial,manual_verification_required=True,statistics=dict(STATS),items=rows)
+              save('compliance-v4-test.json',output); save('compliance-v4-pending.json',pending); save('compliance-v4-history.json',list(FILINGS.values())); save('compliance-v4-errors.json',FAILURES)
+              for r in rows: print(r['ticker'],'| Price:',r['market_price'],'| Price status:',r['price_status'],'| Deadline:',r['deadline'],'| Days:',r['days_remaining'],'| Split:',r['reverse_split_status'],r.get('split_ratio'),r.get('split_date'),'| Status:',r['classification'],'| Review:',','.join(r['review_reasons']))
+              print('========== COMPLIANCE V4 SUMMARY =========='); print(json.dumps(dict(STATS),indent=2)); print('COVERAGE PARTIAL:',partial); print('MANUAL VERIFICATION REQUIRED'); print('PRODUCTION WEBSITE UNCHANGED')
+
+          if __name__=='__main__': main()
+          PY
+      - name: Upload Compliance V4 results
+        if: ${{ always() && !inputs.self_test_only }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: stocksabq-compliance-v4-test
+          if-no-files-found: warn
+          path: |
+            compliance-v4-test.json
+            compliance-v4-pending.json
+            compliance-v4-history.json
+            compliance-v4-errors.json
