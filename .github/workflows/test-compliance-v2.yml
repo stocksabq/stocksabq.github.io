@@ -18,7 +18,7 @@ jobs:
       - name: Install tools
         run: pip install requests beautifulsoup4 python-dateutil lxml
 
-      - name: StockSabq Compliance V2 engine
+      - name: StockSabq Compliance V2.1 engine
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
@@ -40,12 +40,10 @@ jobs:
           from dateutil import parser
 
           UTC = datetime.timezone.utc
-          now = datetime.datetime.now(UTC)
-          today = now.date()
+          today = datetime.datetime.now(UTC).date()
           cutoff = today - datetime.timedelta(days=365)
-          horizon = today + datetime.timedelta(days=30)
 
-          print("========== STOCKSABQ COMPLIANCE V2 ==========")
+          print("========== STOCKSABQ COMPLIANCE V2.1 ==========")
 
           contact = os.environ.get("SEC_CONTACT", "")
 
@@ -59,40 +57,34 @@ jobs:
               "Accept-Encoding": "gzip, deflate"
           })
 
-          stats = {
-              "historical_queries": 0,
-              "search_pages": 0,
-              "available_filings": 0,
-              "scanned": 0,
-              "documents_read": 0,
-              "compliance_candidates": 0,
-              "upcoming_deadlines": 0,
-              "today_deadlines": 0,
-              "tomorrow_deadlines": 0,
-              "later_deadlines": 0,
-              "expired_deadlines": 0,
-              "regained_review": 0,
-              "delisting_review": 0,
-              "reverse_split_mentions": 0,
-              "reverse_split_effective_review": 0,
-              "extension_mentions": 0,
-              "manual_review": 0,
-              "market_prices": 0,
-              "stale_prices": 0,
-              "pending_filings": 0,
-              "search_truncated": 0,
-              "errors": 0
-          }
-
-          allowed = {
-              "NASDAQ",
-              "NYSE",
-              "NYSE AMERICAN"
-          }
+          stats = dict.fromkeys([
+              "historical_queries",
+              "search_pages",
+              "feeds",
+              "available_filings",
+              "scanned",
+              "documents_read",
+              "compliance_candidates",
+              "upcoming_deadlines",
+              "today_deadlines",
+              "tomorrow_deadlines",
+              "later_deadlines",
+              "expired_deadlines",
+              "regained_review",
+              "delisting_review",
+              "reverse_split_mentions",
+              "reverse_split_effective_review",
+              "extension_mentions",
+              "manual_review",
+              "market_prices",
+              "stale_prices",
+              "pending_filings",
+              "search_truncated",
+              "errors"
+          ], 0)
 
           def sec_url(url):
               p = urlparse(url)
-
               return (
                   p.scheme == "https"
                   and p.hostname in {
@@ -113,17 +105,19 @@ jobs:
                   time.sleep(0.25)
 
                   try:
-                      response = session.get(
+                      r = session.get(
                           url,
                           params=params,
                           timeout=30,
                           allow_redirects=False
                       )
 
-                      if response.status_code == 200:
-                          return response.text
+                      if r.status_code == 200:
+                          return r.text
 
-                      if response.status_code in (403, 429):
+                      print("HTTP STATUS:", r.status_code)
+
+                      if r.status_code in (403, 429):
                           time.sleep(3 * (attempt + 1))
 
                   except requests.RequestException:
@@ -132,21 +126,322 @@ jobs:
               raise RuntimeError("SEC request failed")
 
           def normalize(text):
+              text = str(text or "")
+              text = text.replace("\u00a0", " ")
               return re.sub(r"\s+", " ", text).strip()
 
-          directory = json.loads(
-              fetch(
-                  "https://www.sec.gov/files/company_tickers_exchange.json"
-              )
+          date_pattern = (
+              r"(?:January|February|March|April|May|June|"
+              r"July|August|September|October|November|December)"
+              r"\s+\d{1,2},?\s+\d{4}"
           )
+
+          deadline_pattern = (
+              r"(?:until|through|no later than|"
+              r"deadline of|deadline is|expires on|"
+              r"ending on|ends on|compliance date of|"
+              r"has until|have until|prior to)"
+              r"\s+(" + date_pattern + ")"
+          )
+
+          compliance_pattern = (
+              r"minimum\s+(?:closing\s+)?bid\s+price|"
+              r"bid\s+price\s+requirement|"
+              r"minimum\s+share\s+price|"
+              r"minimum\s+price\s+requirement|"
+              r"5550\s*\(a\)\s*\(2\)|"
+              r"5450\s*\(a\)\s*\(1\)"
+          )
+
+          dollar_pattern = (
+              r"\$\s*1(?:\.0{1,2})?(?!\d|\.\d)|"
+              r"\b1(?:\.00)?\s*(?:USD|dollars?)\b|"
+              r"\bone dollar\b"
+          )
+
+          def analyze(text):
+
+              text = normalize(text)
+
+              matches = list(re.finditer(
+                  compliance_pattern,
+                  text,
+                  re.I
+              ))
+
+              if not matches:
+                  return None
+
+              contexts = []
+
+              for match in matches[:30]:
+
+                  context = text[
+                      max(0, match.start()-1000):
+                      min(len(text), match.end()+2200)
+                  ]
+
+                  if (
+                      re.search(
+                          dollar_pattern,
+                          context,
+                          re.I
+                      )
+                      or re.search(
+                          r"5550\s*\(a\)\s*\(2\)|"
+                          r"5450\s*\(a\)\s*\(1\)",
+                          context,
+                          re.I
+                      )
+                  ):
+                      contexts.append(context)
+
+              if not contexts:
+                  return None
+
+              combined = " ".join(contexts)
+
+              dates = set()
+              evidence = []
+
+              for context in contexts:
+
+                  for match in re.finditer(
+                      deadline_pattern,
+                      context,
+                      re.I
+                  ):
+
+                      nearby = context[
+                          max(0, match.start()-350):
+                          min(len(context), match.end()+350)
+                      ]
+
+                      if not re.search(
+                          r"compliance|grace period|"
+                          r"bid price|180.calendar.day",
+                          nearby,
+                          re.I
+                      ):
+                          continue
+
+                      try:
+                          date = parser.parse(
+                              match.group(1)
+                          ).date()
+
+                          if (
+                              cutoff <= date <=
+                              today + datetime.timedelta(days=365)
+                          ):
+                              dates.add(date)
+                              evidence.append(nearby)
+
+                      except Exception:
+                          pass
+
+              deadline = (
+                  next(iter(dates))
+                  if len(dates) == 1
+                  else None
+              )
+
+              regained = bool(re.search(
+                  r"\b(?:has|had|have)\s+regained\s+"
+                  r"(?:full\s+)?compliance|"
+                  r"regained compliance with|"
+                  r"matter is now closed|"
+                  r"has regained the minimum",
+                  combined,
+                  re.I
+              ))
+
+              delisting = bool(re.search(
+                  r"determination to delist|"
+                  r"will be delisted|"
+                  r"trading will be suspended|"
+                  r"delisting determination",
+                  combined,
+                  re.I
+              ))
+
+              extension = bool(re.search(
+                  r"additional 180|"
+                  r"extension of the compliance period|"
+                  r"granted an extension|"
+                  r"second compliance period",
+                  combined,
+                  re.I
+              ))
+
+              split = bool(re.search(
+                  r"reverse\s+(?:stock|share)\s+split",
+                  text,
+                  re.I
+              ))
+
+              split_status = "NOT_MENTIONED"
+
+              if split:
+
+                  split_status = "MENTIONED_REVIEW"
+
+                  if re.search(
+                      r"reverse (?:stock|share) split"
+                      r".{0,160}?"
+                      r"(?:became effective|"
+                      r"was effected|has been effected)",
+                      text,
+                      re.I
+                  ):
+                      split_status = "EFFECTIVE_REVIEW"
+
+                  elif re.search(
+                      r"(?:approved|authorized)"
+                      r".{0,120}?"
+                      r"reverse (?:stock|share) split",
+                      text,
+                      re.I
+                  ):
+                      split_status = "APPROVED_REVIEW"
+
+                  elif re.search(
+                      r"(?:proposed|may implement|"
+                      r"intends to implement)"
+                      r".{0,120}?"
+                      r"reverse (?:stock|share) split",
+                      text,
+                      re.I
+                  ):
+                      split_status = "PROPOSED_REVIEW"
+
+              days = (
+                  (deadline-today).days
+                  if deadline else None
+              )
+
+              status = "MANUAL_REVIEW"
+
+              if delisting:
+                  status = "DELISTING_REVIEW"
+
+              elif regained:
+                  status = "REGAINED_REVIEW"
+
+              elif days is not None:
+
+                  if days < 0:
+                      status = "EXPIRED_REVIEW"
+
+                  elif days <= 30:
+                      status = "DEADLINE_CANDIDATE"
+
+                  else:
+                      status = "LATER_DEADLINE"
+
+              return {
+                  "deadline": (
+                      deadline.isoformat()
+                      if deadline else None
+                  ),
+                  "candidate_dates": sorted(
+                      d.isoformat() for d in dates
+                  ),
+                  "days_remaining": days,
+                  "required_price": 1.0,
+                  "classification": status,
+                  "reverse_split_mentioned": split,
+                  "reverse_split_status": split_status,
+                  "extension_mentioned": extension,
+                  "regained_mentioned": regained,
+                  "delisting_mentioned": delisting,
+                  "verified": False,
+                  "evidence": (
+                      evidence[0]
+                      if evidence
+                      else contexts[0][:1800]
+                  )
+              }
+
+          sample_date = (
+              today + datetime.timedelta(days=5)
+          ).strftime("%B %d, %Y")
+
+          tests = [
+              (
+                  "deadline",
+                  "The company received a minimum bid price "
+                  "notice requiring $1.00. The company has "
+                  "until " + sample_date +
+                  " to regain compliance.",
+                  "DEADLINE_CANDIDATE"
+              ),
+              (
+                  "regained",
+                  "The company has regained compliance "
+                  "with the minimum bid price of $1.00.",
+                  "REGAINED_REVIEW"
+              ),
+              (
+                  "regained alternative",
+                  "The company has regained full compliance "
+                  "with the minimum closing bid price "
+                  "requirement of $1.00.",
+                  "REGAINED_REVIEW"
+              ),
+              (
+                  "irrelevant",
+                  "Quarterly earnings increased.",
+                  None
+              ),
+              (
+                  "wrong price",
+                  "The minimum bid price is $1.50.",
+                  None
+              )
+          ]
+
+          for name, sample, expected in tests:
+
+              result = analyze(sample)
+
+              actual = (
+                  result.get("classification")
+                  if isinstance(result, dict)
+                  else None
+              )
+
+              print(
+                  "SELF TEST:", name,
+                  "| Expected:", expected,
+                  "| Actual:", actual
+              )
+
+              if actual != expected:
+                  raise RuntimeError(
+                      "SELF TEST FAILED: " + name
+                  )
+
+          print("ALL SYNTHETIC TESTS PASSED")
+
+          allowed = {
+              "NASDAQ",
+              "NYSE",
+              "NYSE AMERICAN"
+          }
+
+          directory = json.loads(fetch(
+              "https://www.sec.gov/files/company_tickers_exchange.json"
+          ))
 
           companies = {}
 
           for values in directory["data"]:
 
-              row = dict(
-                  zip(directory["fields"], values)
-              )
+              row = dict(zip(
+                  directory["fields"],
+                  values
+              ))
 
               exchange = str(
                   row.get("exchange") or ""
@@ -171,22 +466,22 @@ jobs:
               '"minimum bid price"',
               '"minimum closing bid price"',
               '"bid price requirement"',
-              '"minimum bid price requirement"'
+              '"5550(a)(2)"',
+              '"5450(a)(1)"',
+              '"regained compliance"'
           ]
 
           windows = []
-
           start = cutoff
 
           while start <= today:
 
               end = min(
-                  start + datetime.timedelta(days=89),
+                  start + datetime.timedelta(days=59),
                   today
               )
 
               windows.append((start, end))
-
               start = end + datetime.timedelta(days=1)
 
           for query in queries:
@@ -197,16 +492,14 @@ jobs:
 
                   print(
                       "HISTORICAL SEARCH:",
-                      query,
-                      start.isoformat(),
-                      end.isoformat()
+                      query, start, end
                   )
 
                   for offset in range(0, 500, 100):
 
                       try:
 
-                          raw = fetch(
+                          data = json.loads(fetch(
                               "https://efts.sec.gov/LATEST/search-index",
                               params={
                                   "q": query,
@@ -217,9 +510,7 @@ jobs:
                                   "from": offset,
                                   "size": 100
                               }
-                          )
-
-                          data = json.loads(raw)
+                          ))
 
                           hits = data.get(
                               "hits", {}
@@ -229,9 +520,7 @@ jobs:
 
                           for hit in hits:
 
-                              source = hit.get(
-                                  "_source", {}
-                              )
+                              source = hit.get("_source", {})
 
                               form = source.get("form", "")
 
@@ -242,7 +531,8 @@ jobs:
                                   continue
 
                               accession = str(
-                                  source.get("adsh", "")
+                                  source.get("adsh") or
+                                  hit.get("_id", "").split(":")[0]
                               )
 
                               if not re.fullmatch(
@@ -261,7 +551,7 @@ jobs:
                                           file_date
                                       )
                                   )
-                              except ValueError:
+                              except Exception:
                                   continue
 
                               if parsed_date < cutoff:
@@ -271,23 +561,18 @@ jobs:
                                   "ciks", []
                               ):
 
-                                  cik = str(
-                                      raw_cik
-                                  ).lstrip("0")
+                                  cik = str(raw_cik).lstrip("0")
 
                                   if cik not in companies:
                                       continue
 
-                                  base = (
+                                  url = (
                                       "https://www.sec.gov/"
                                       "Archives/edgar/data/"
                                       + cik + "/"
                                       + accession.replace("-", "")
                                       + "/"
-                                  )
-
-                                  url = (
-                                      base + accession
+                                      + accession
                                       + "-index.htm"
                                   )
 
@@ -310,28 +595,114 @@ jobs:
 
                           print(
                               "SEARCH ERROR:",
-                              type(e).__name__
+                              type(e).__name__,
+                              str(e)
                           )
 
                           break
 
-          archive = Path("compliance.json")
+          print(
+              "Historical filings found:",
+              len(filings)
+          )
 
-          if archive.exists():
+          for form in ("8-K", "6-K"):
+
+              url = (
+                  "https://www.sec.gov/cgi-bin/browse-edgar"
+                  "?action=getcurrent"
+                  "&type=" + form +
+                  "&owner=exclude"
+                  "&count=100"
+                  "&output=atom"
+              )
 
               try:
 
-                  old = json.loads(
-                      archive.read_text(
-                          encoding="utf-8"
-                      )
+                  feed = BeautifulSoup(
+                      fetch(url), "xml"
                   )
 
-                  for row in old.get("items", []):
+                  stats["feeds"] += 1
+
+                  for entry in feed.find_all("entry"):
+
+                      title = entry.find("title")
+                      link = entry.find("link")
+                      updated = entry.find("updated")
+
+                      if not title or not link or not updated:
+                          continue
+
+                      match = re.search(
+                          r"\((\d{5,10})\)",
+                          title.get_text()
+                      )
+
+                      if not match:
+                          continue
+
+                      cik = match.group(1).lstrip("0")
+
+                      if cik not in companies:
+                          continue
+
+                      filing_url = link.get("href", "")
+
+                      if not sec_url(filing_url):
+                          continue
+
+                      filings[filing_url] = {
+                          "url": filing_url,
+                          "cik": cik,
+                          "date": parser.parse(
+                              updated.get_text()
+                          ).date().isoformat(),
+                          "type": form
+                      }
+
+                  print("FEED OK:", form)
+
+              except Exception as e:
+
+                  stats["errors"] += 1
+                  print("FEED ERROR:", form, str(e))
+
+          priority_urls = set()
+
+          for filename in (
+              "compliance.json",
+              "compliance-pending.json"
+          ):
+
+              path = Path(filename)
+
+              if not path.exists():
+                  continue
+
+              try:
+
+                  data = json.loads(
+                      path.read_text(encoding="utf-8")
+                  )
+
+                  rows = (
+                      data.get("items", [])
+                      if isinstance(data, dict)
+                      else data
+                  )
+
+                  for row in rows:
 
                       url = row.get("url", "")
                       cik = str(row.get("cik", ""))
-                      date = row.get("filing_date", "")
+                      date = (
+                          row.get("filing_date")
+                          or row.get("date")
+                      )
+
+                      if not date:
+                          continue
 
                       if (
                           sec_url(url)
@@ -345,328 +716,22 @@ jobs:
                               "url": url,
                               "cik": cik,
                               "date": date,
-                              "type": row.get("form", "")
+                              "type": (
+                                  row.get("form")
+                                  or row.get("type")
+                                  or "8-K"
+                              )
                           }
 
-              except Exception:
-
-                  print("ARCHIVE REVIEW REQUIRED")
-
-          pending_file = Path(
-              "compliance-pending.json"
-          )
-
-          priority_urls = set()
-
-          if pending_file.exists():
-
-              try:
-
-                  old_pending = json.loads(
-                      pending_file.read_text(
-                          encoding="utf-8"
-                      )
-                  )
-
-                  for row in old_pending:
-
-                      url = row.get("url", "")
-
-                      if (
-                          sec_url(url)
-                          and row.get("cik") in companies
-                          and datetime.date.fromisoformat(
-                              row["date"]
-                          ) >= cutoff
-                      ):
-
-                          filings[url] = row
                           priority_urls.add(url)
 
-              except Exception:
-
-                  print("PENDING ARCHIVE REVIEW")
+              except Exception as e:
+                  print("ARCHIVE REVIEW:", str(e))
 
           stats["available_filings"] = len(filings)
 
-          print(
-              "Historical filings found:",
-              len(filings)
-          )
-
-          if not stats["search_pages"]:
-              raise RuntimeError(
-                  "Historical search unavailable"
-              )
-
-          months = (
-              r"January|February|March|April|May|June|"
-              r"July|August|September|October|November|December"
-          )
-
-          date_pattern = (
-              r"(?:" + months + r")"
-              r"\s+\d{1,2},?\s+\d{4}"
-          )
-
-          deadline_pattern = (
-              r"(?:until|through|no later than|"
-              r"deadline of|deadline is|expires on|"
-              r"ending on|ends on|"
-              r"compliance date of)"
-              r"\s+(" + date_pattern + ")"
-          )
-
-          compliance_pattern = (
-              r"minimum bid price|"
-              r"minimum closing bid price|"
-              r"bid price requirement|"
-              r"5550\s*\(a\)\s*\(2\)|"
-              r"5450\s*\(a\)\s*\(1\)"
-          )
-
-          def analyze(text):
-
-              text = normalize(text)
-
-              matches = list(
-                  re.finditer(
-                      compliance_pattern,
-                      text,
-                      re.I
-                  )
-              )
-
-              if not matches:
-                  return None
-
-              contexts = []
-
-              for match in matches[:20]:
-
-                  context = text[
-                      max(0, match.start()-800):
-                      min(len(text), match.end()+1800)
-                  ]
-
-                  if re.search(
-                      r"\$\s*1(?:\.00)?(?![\d.])|"
-                      r"one dollar",
-                      context,
-                      re.I
-                  ):
-
-                      contexts.append(context)
-
-              if not contexts:
-                  return None
-
-              dates = set()
-              evidence = []
-
-              for context in contexts:
-
-                  for match in re.finditer(
-                      deadline_pattern,
-                      context,
-                      re.I
-                  ):
-
-                      nearby = context[
-                          max(0, match.start()-300):
-                          min(len(context), match.end()+300)
-                      ]
-
-                      if not re.search(
-                          r"compliance|grace period|"
-                          r"bid price|180.calendar.day",
-                          nearby,
-                          re.I
-                      ):
-                          continue
-
-                      try:
-
-                          date = parser.parse(
-                              match.group(1)
-                          ).date()
-
-                          if (
-                              cutoff <= date <=
-                              today + datetime.timedelta(
-                                  days=365
-                              )
-                          ):
-
-                              dates.add(date)
-                              evidence.append(nearby)
-
-                      except Exception:
-                          pass
-
-              deadline = (
-                  next(iter(dates))
-                  if len(dates) == 1
-                  else None
-              )
-
-              combined = " ".join(contexts)
-
-              regained = bool(
-                  re.search(
-                      r"has regained compliance|"
-                      r"regained compliance with|"
-                      r"has regained full compliance|"
-                      r"matter is now closed",
-                      combined,
-                      re.I
-                  )
-              )
-
-              delisting = bool(
-                  re.search(
-                      r"determination to delist|"
-                      r"will be delisted|"
-                      r"trading will be suspended",
-                      combined,
-                      re.I
-                  )
-              )
-
-              extension = bool(
-                  re.search(
-                      r"additional 180|"
-                      r"extension of the compliance period|"
-                      r"granted an extension|"
-                      r"second compliance period",
-                      combined,
-                      re.I
-                  )
-              )
-
-              split = bool(
-                  re.search(
-                      r"reverse stock split|"
-                      r"reverse share split",
-                      text,
-                      re.I
-                  )
-              )
-
-              split_status = "NOT_MENTIONED"
-
-              if split:
-
-                  split_status = "MENTIONED_REVIEW"
-
-                  if re.search(
-                      r"reverse (?:stock|share) split"
-                      r".{0,160}?"
-                      r"(?:became effective|"
-                      r"was effected|"
-                      r"has been effected)",
-                      text,
-                      re.I
-                  ):
-
-                      split_status = "EFFECTIVE_REVIEW"
-
-                  elif re.search(
-                      r"(?:approved|authorized)"
-                      r".{0,120}?"
-                      r"reverse (?:stock|share) split",
-                      text,
-                      re.I
-                  ):
-
-                      split_status = "APPROVED_REVIEW"
-
-                  elif re.search(
-                      r"(?:proposed|may implement|"
-                      r"intends to implement)"
-                      r".{0,120}?"
-                      r"reverse (?:stock|share) split",
-                      text,
-                      re.I
-                  ):
-
-                      split_status = "PROPOSED_REVIEW"
-
-              days = (
-                  (deadline-today).days
-                  if deadline else None
-              )
-
-              classification = "MANUAL_REVIEW"
-
-              if regained:
-
-                  classification = "REGAINED_REVIEW"
-
-              elif delisting:
-
-                  classification = "DELISTING_REVIEW"
-
-              elif days is not None:
-
-                  if days < 0:
-                      classification = "EXPIRED_REVIEW"
-
-                  elif days <= 30:
-                      classification = "DEADLINE_CANDIDATE"
-
-                  else:
-                      classification = "LATER_DEADLINE"
-
-              return {
-                  "deadline": (
-                      deadline.isoformat()
-                      if deadline else None
-                  ),
-                  "candidate_dates": sorted(
-                      d.isoformat() for d in dates
-                  ),
-                  "days_remaining": days,
-                  "required_price": 1.0,
-                  "classification": classification,
-                  "reverse_split_mentioned": split,
-                  "reverse_split_status": split_status,
-                  "extension_mentioned": extension,
-                  "regained_mentioned": regained,
-                  "delisting_mentioned": delisting,
-                  "verified": False,
-                  "evidence": (
-                      evidence[0]
-                      if evidence
-                      else contexts[0][:1800]
-                  )
-              }
-
-          sample_date = (
-              today + datetime.timedelta(days=5)
-          ).strftime("%B %d, %Y")
-
-          sample = (
-              "The company received a minimum bid price "
-              "notice requiring $1.00. The company has "
-              "until " + sample_date +
-              " to regain compliance."
-          )
-
-          assert analyze(sample)[
-              "classification"
-          ] == "DEADLINE_CANDIDATE"
-
-          assert analyze(
-              "Quarterly earnings increased."
-          ) is None
-
-          assert analyze(
-              "The company has regained compliance "
-              "with the minimum bid price of $1.00."
-          )["classification"] == "REGAINED_REVIEW"
-
-          print("SYNTHETIC TESTS PASSED")
+          if not stats["search_pages"] and not stats["feeds"]:
+              raise RuntimeError("All SEC sources unavailable")
 
           def documents(filing):
 
@@ -684,17 +749,14 @@ jobs:
                   if len(cells) < 4:
                       continue
 
-                  form = cells[3].get_text(
-                      strip=True
-                  )
+                  form = cells[3].get_text(strip=True)
 
-                  if not (
-                      form in {
-                          "8-K", "6-K",
-                          "8-K/A", "6-K/A"
-                      }
-                      or form.startswith("EX-99")
-                  ):
+                  primary = form in {
+                      "8-K", "6-K",
+                      "8-K/A", "6-K/A"
+                  }
+
+                  if not primary and not form.startswith("EX-99"):
                       continue
 
                   a = cells[2].find("a")
@@ -705,63 +767,47 @@ jobs:
                   href = a.get("href", "")
 
                   if "?doc=" in href:
-                      href = href.split(
-                          "?doc=", 1
-                      )[1]
+                      href = href.split("?doc=", 1)[1]
 
                   url = urljoin(
                       filing["url"], href
                   )
 
                   if sec_url(url):
-
-                      priority = (
-                          0 if form in {
-                              "8-K", "6-K",
-                              "8-K/A", "6-K/A"
-                          } else 1
-                      )
-
-                      found.append(
-                          (priority, url)
-                      )
+                      found.append((
+                          0 if primary else 1,
+                          url
+                      ))
 
               found.sort()
 
-              return list(
-                  dict.fromkeys(
-                      url for _, url in found
-                  )
-              )[:3]
+              return list(dict.fromkeys(
+                  url for _, url in found
+              ))[:3]
 
           def scan_priority(row):
 
               age = (
                   today -
-                  datetime.date.fromisoformat(
-                      row["date"]
-                  )
+                  datetime.date.fromisoformat(row["date"])
               ).days
 
               if row["url"] in priority_urls:
                   group = 0
 
-              elif 130 <= age <= 210:
+              elif age <= 30:
                   group = 1
 
-              elif 300 <= age <= 365:
+              elif 130 <= age <= 210:
                   group = 2
 
-              elif age <= 30:
+              elif 300 <= age <= 365:
                   group = 3
 
               else:
                   group = 4
 
-              return (
-                  group,
-                  abs(age-180)
-              )
+              return group, abs(age-180)
 
           ordered = sorted(
               filings.values(),
@@ -771,7 +817,7 @@ jobs:
           results = []
           scanned_urls = set()
 
-          for filing in ordered[:220]:
+          for filing in ordered[:260]:
 
               stats["scanned"] += 1
 
@@ -801,7 +847,7 @@ jobs:
 
                       check = analyze(text)
 
-                      if check:
+                      if check is not None:
 
                           check["evidence_url"] = url
                           checks.append(check)
@@ -812,46 +858,66 @@ jobs:
                       continue
 
                   dates = {
-                      check["deadline"]
+                      date
                       for check in checks
-                      if check["deadline"]
+                      for date in check["candidate_dates"]
                   }
 
-                  best = dict(
-                      next(
-                          (
-                              check for check in checks
-                              if check["deadline"]
-                          ),
-                          checks[0]
-                      )
-                  )
+                  best = dict(next(
+                      (
+                          check for check in checks
+                          if check["deadline"]
+                      ),
+                      checks[0]
+                  ))
 
                   if len(dates) > 1:
 
                       best["deadline"] = None
                       best["days_remaining"] = None
-                      best["classification"] = (
-                          "MANUAL_REVIEW"
-                      )
+                      best["classification"] = "MANUAL_REVIEW"
 
                   if any(
                       check["regained_mentioned"]
                       for check in checks
                   ):
-
-                      best["classification"] = (
-                          "REGAINED_REVIEW"
-                      )
+                      best["classification"] = "REGAINED_REVIEW"
 
                   if any(
                       check["delisting_mentioned"]
                       for check in checks
                   ):
+                      best["classification"] = "DELISTING_REVIEW"
 
-                      best["classification"] = (
-                          "DELISTING_REVIEW"
+                  best["candidate_dates"] = sorted(dates)
+
+                  for field in (
+                      "reverse_split_mentioned",
+                      "extension_mentioned",
+                      "regained_mentioned",
+                      "delisting_mentioned"
+                  ):
+
+                      best[field] = any(
+                          check[field]
+                          for check in checks
                       )
+
+                  split_order = {
+                      "NOT_MENTIONED": 0,
+                      "MENTIONED_REVIEW": 1,
+                      "PROPOSED_REVIEW": 2,
+                      "APPROVED_REVIEW": 3,
+                      "EFFECTIVE_REVIEW": 4
+                  }
+
+                  best["reverse_split_status"] = max(
+                      (
+                          check["reverse_split_status"]
+                          for check in checks
+                      ),
+                      key=lambda s: split_order[s]
+                  )
 
                   listed = companies.get(
                       filing["cik"], []
@@ -873,10 +939,7 @@ jobs:
                       }
 
                       if len(listed) > 1:
-
-                          row["classification"] = (
-                              "MANUAL_REVIEW"
-                          )
+                          row["classification"] = "MANUAL_REVIEW"
 
                       results.append(row)
 
@@ -887,13 +950,13 @@ jobs:
                   print(
                       "FILING ERROR:",
                       filing["cik"],
-                      type(e).__name__
+                      type(e).__name__,
+                      str(e)
                   )
 
           grouped = {}
 
           for row in results:
-
               grouped.setdefault(
                   row["ticker"], []
               ).append(row)
@@ -935,16 +998,12 @@ jobs:
                   latest["filing_date"]
               ]
 
-              states = {
+              if len({
                   r["classification"]
                   for r in same_date
-              }
+              }) > 1:
 
-              if len(states) > 1:
-
-                  latest["classification"] = (
-                      "MANUAL_REVIEW"
-                  )
+                  latest["classification"] = "MANUAL_REVIEW"
 
               if (
                   latest["classification"] ==
@@ -954,13 +1013,11 @@ jobs:
                           "REGAINED_REVIEW",
                           "DELISTING_REVIEW"
                       }
-                      for r in rows
+                      for r in rows[1:]
                   )
               ):
 
-                  latest["classification"] = (
-                      "MANUAL_REVIEW"
-                  )
+                  latest["classification"] = "MANUAL_REVIEW"
 
               clean.append(latest)
 
@@ -979,8 +1036,6 @@ jobs:
 
               for i in range(0, len(symbols), 100):
 
-                  batch = symbols[i:i+100]
-
                   try:
 
                       response = requests.get(
@@ -990,7 +1045,9 @@ jobs:
                               "APCA-API-SECRET-KEY": secret
                           },
                           params={
-                              "symbols": ",".join(batch),
+                              "symbols": ",".join(
+                                  symbols[i:i+100]
+                              ),
                               "feed": "iex"
                           },
                           timeout=30
@@ -999,19 +1056,13 @@ jobs:
                       response.raise_for_status()
 
                       bars.update(
-                          response.json().get(
-                              "bars", {}
-                          )
+                          response.json().get("bars", {})
                       )
 
                   except Exception as e:
 
                       stats["errors"] += 1
-
-                      print(
-                          "PRICE ERROR:",
-                          type(e).__name__
-                      )
+                      print("PRICE ERROR:", str(e))
 
           for row in results:
 
@@ -1024,19 +1075,13 @@ jobs:
 
                   price = float(bar["c"])
 
-                  if (
-                      not math.isfinite(price)
-                      or price <= 0
-                  ):
+                  if not math.isfinite(price) or price <= 0:
                       continue
 
-                  stamp = parser.isoparse(
-                      bar["t"]
-                  )
+                  stamp = parser.isoparse(bar["t"])
 
                   age = (
-                      datetime.datetime.now(UTC)
-                      - stamp
+                      datetime.datetime.now(UTC)-stamp
                   ).total_seconds()
 
                   row["market_price"] = price
@@ -1048,10 +1093,7 @@ jobs:
                   row["market_source"] = "Alpaca IEX"
 
                   row["required_gain"] = round(
-                      max(
-                          0,
-                          (1-price)/price*100
-                      ),
+                      max(0, (1-price)/price*100),
                       2
                   )
 
@@ -1137,7 +1179,7 @@ jobs:
           stats["pending_filings"] = len(pending)
 
           output = {
-              "version": 2,
+              "version": 2.1,
               "radar": "compliance",
               "updated": datetime.datetime.now(
                   UTC
@@ -1146,9 +1188,7 @@ jobs:
               "items": results
           }
 
-          Path(
-              "compliance-v2-test.json"
-          ).write_text(
+          Path("compliance-v2-test.json").write_text(
               json.dumps(
                   output,
                   ensure_ascii=False,
@@ -1158,9 +1198,7 @@ jobs:
               encoding="utf-8"
           )
 
-          Path(
-              "compliance-v2-pending.json"
-          ).write_text(
+          Path("compliance-v2-pending.json").write_text(
               json.dumps(
                   pending,
                   ensure_ascii=False,
@@ -1181,13 +1219,12 @@ jobs:
                   "| Days:", row["days_remaining"],
                   "| Gain:", row["required_gain"],
                   "| Split:", row["reverse_split_status"],
-                  "| Extension:", row["extension_mentioned"],
                   "| Stale:", row["market_stale"]
               )
 
           print("========== COMPLIANCE CANDIDATES ==========")
 
-          for row in results[:80]:
+          for row in results[:100]:
 
               print(
                   row["ticker"],
@@ -1198,12 +1235,12 @@ jobs:
                   "| Status:", row["classification"]
               )
 
-          print("========== COMPLIANCE V2 SUMMARY ==========")
+          print("========== COMPLIANCE V2.1 SUMMARY ==========")
           print(json.dumps(stats, indent=2))
-          print("COMPLIANCE V2 TEST JSON READY")
+          print("COMPLIANCE V2.1 TEST JSON READY")
           print("MANUAL VERIFICATION REQUIRED")
           print("PRODUCTION WEBSITE UNCHANGED")
-          print("========== END COMPLIANCE V2 ==========")
+          print("========== END COMPLIANCE V2.1 ==========")
 
           PY
 
