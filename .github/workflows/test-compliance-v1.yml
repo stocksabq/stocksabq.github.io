@@ -1,0 +1,625 @@
+
+name: Test StockSabq Compliance V1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install tools
+        run: pip install requests beautifulsoup4 python-dateutil
+
+      - name: StockSabq Compliance V1 engine
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
+
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import json
+          import time
+          import datetime
+          import requests
+
+          from pathlib import Path
+          from urllib.parse import urlparse
+          from bs4 import BeautifulSoup
+          from dateutil import parser
+
+          UTC = datetime.timezone.utc
+          now = datetime.datetime.now(UTC)
+          today = now.date()
+          cutoff = today - datetime.timedelta(days=180)
+
+          contact = os.environ.get("SEC_CONTACT", "")
+
+          if not contact:
+              raise RuntimeError("SEC_CONTACT missing")
+
+          session = requests.Session()
+
+          session.headers.update({
+              "User-Agent": "StockSabq Research " + contact,
+              "Accept-Encoding": "gzip, deflate"
+          })
+
+          stats = {
+              "feeds": 0,
+              "available_filings": 0,
+              "scanned": 0,
+              "compliance_candidates": 0,
+              "upcoming_deadlines": 0,
+              "reverse_splits": 0,
+              "manual_review": 0,
+              "market_prices": 0,
+              "errors": 0
+          }
+
+          print("========== STOCKSABQ COMPLIANCE V1 ==========")
+
+          def sec_url(url):
+              p = urlparse(url)
+              return (
+                  p.scheme == "https"
+                  and p.hostname in (
+                      "www.sec.gov",
+                      "sec.gov",
+                      "data.sec.gov"
+                  )
+              )
+
+          def fetch(url):
+              if not sec_url(url):
+                  raise ValueError("Invalid SEC URL")
+
+              for attempt in range(3):
+                  time.sleep(0.25)
+
+                  try:
+                      r = session.get(
+                          url,
+                          timeout=30,
+                          allow_redirects=False
+                      )
+
+                      if r.status_code == 200:
+                          return r.text
+
+                      if r.status_code in (403, 429):
+                          time.sleep(3 * (attempt + 1))
+
+                  except requests.RequestException:
+                      time.sleep(2)
+
+              raise RuntimeError("SEC request failed")
+
+          def normalize(text):
+              return re.sub(r"\s+", " ", text).strip()
+
+          allowed = {
+              "NASDAQ",
+              "NYSE",
+              "NYSE AMERICAN"
+          }
+
+          directory = json.loads(
+              fetch(
+                  "https://www.sec.gov/files/company_tickers_exchange.json"
+              )
+          )
+
+          companies = {}
+
+          for values in directory["data"]:
+
+              row = dict(zip(directory["fields"], values))
+
+              exchange = str(
+                  row.get("exchange") or ""
+              ).upper()
+
+              if exchange not in allowed:
+                  continue
+
+              cik = str(row["cik"]).lstrip("0")
+
+              companies.setdefault(cik, []).append({
+                  "ticker": row["ticker"],
+                  "company": row["name"],
+                  "exchange": exchange
+              })
+
+          print("Listed companies:", len(companies))
+
+          filings = {}
+
+          archive = Path("compliance.json")
+
+          if archive.exists():
+              try:
+                  old = json.loads(
+                      archive.read_text(encoding="utf-8")
+                  )
+
+                  for row in old.get("items", []):
+
+                      date = parser.parse(
+                          row["filing_date"]
+                      ).date()
+
+                      url = row.get("url", "")
+
+                      if date >= cutoff and sec_url(url):
+                          filings[url] = {
+                              "url": url,
+                              "cik": row["cik"],
+                              "date": row["filing_date"],
+                              "type": row.get("form", "")
+                          }
+
+              except Exception:
+                  print("Archive requires review")
+
+          for form in ("8-K", "6-K"):
+
+              url = (
+                  "https://www.sec.gov/cgi-bin/browse-edgar"
+                  "?action=getcurrent"
+                  "&type=" + form +
+                  "&owner=exclude"
+                  "&count=100"
+                  "&output=atom"
+              )
+
+              try:
+                  feed = BeautifulSoup(
+                      fetch(url),
+                      "xml"
+                  )
+
+                  stats["feeds"] += 1
+
+                  for entry in feed.find_all("entry"):
+
+                      title = entry.find("title")
+                      link = entry.find("link")
+                      updated = entry.find("updated")
+
+                      if not title or not link or not updated:
+                          continue
+
+                      title = title.get_text()
+                      url = link.get("href", "")
+
+                      if not sec_url(url):
+                          continue
+
+                      match = re.search(
+                          r"\((\d{5,10})\)",
+                          title
+                      )
+
+                      if not match:
+                          continue
+
+                      cik = match.group(1).lstrip("0")
+
+                      if cik not in companies:
+                          continue
+
+                      date = parser.parse(
+                          updated.get_text()
+                      ).date().isoformat()
+
+                      filings[url] = {
+                          "url": url,
+                          "cik": cik,
+                          "date": date,
+                          "type": form
+                      }
+
+              except Exception as e:
+                  stats["errors"] += 1
+                  print("FEED ERROR:", form, str(e))
+
+          stats["available_filings"] = len(filings)
+
+          if stats["feeds"] == 0:
+              raise RuntimeError("SEC feeds unavailable")
+
+          date_pattern = (
+              r"(?:January|February|March|April|May|June|"
+              r"July|August|September|October|November|December)"
+              r"\s+\d{1,2},?\s+\d{4}"
+          )
+
+          deadline_pattern = (
+              r"(?:until|through|deadline of|"
+              r"no later than|expires on|"
+              r"compliance period ends on)"
+              r"\s+(" + date_pattern + ")"
+          )
+
+          compliance_pattern = (
+              r"minimum bid price|"
+              r"minimum closing bid price|"
+              r"5550\(a\)\(2\)|"
+              r"5450\(a\)\(1\)|"
+              r"minimum price requirement"
+          )
+
+          def analyze(text):
+
+              text = normalize(text)
+
+              match = re.search(
+                  compliance_pattern,
+                  text,
+                  re.I
+              )
+
+              if not match:
+                  return None
+
+              context = text[
+                  max(0, match.start()-1500):
+                  min(len(text), match.end()+4500)
+              ]
+
+              if not re.search(
+                  r"\$1(?:\.00)?\b|one dollar",
+                  context,
+                  re.I
+              ):
+                  return None
+
+              dates = set()
+
+              for m in re.finditer(
+                  deadline_pattern,
+                  context,
+                  re.I
+              ):
+                  try:
+                      date = parser.parse(
+                          m.group(1)
+                      ).date()
+
+                      if date >= today:
+                          dates.add(date)
+
+                  except Exception:
+                      pass
+
+              deadline = (
+                  next(iter(dates))
+                  if len(dates) == 1
+                  else None
+              )
+
+              regained = bool(re.search(
+                  r"has regained compliance|"
+                  r"regained compliance with|"
+                  r"has regained full compliance",
+                  text,
+                  re.I
+              ))
+
+              delisting = bool(re.search(
+                  r"determination to delist|"
+                  r"will be delisted|"
+                  r"suspend trading",
+                  context,
+                  re.I
+              ))
+
+              split = bool(re.search(
+                  r"reverse stock split|"
+                  r"reverse share split",
+                  text,
+                  re.I
+              ))
+
+              days = (
+                  (deadline-today).days
+                  if deadline else None
+              )
+
+              status = "MANUAL_REVIEW"
+
+              if regained or delisting:
+                  status = "STATUS_REVIEW"
+
+              elif days is not None and 0 <= days <= 30:
+                  status = "DEADLINE_CANDIDATE"
+
+              elif days is not None:
+                  status = "LATER_DEADLINE"
+
+              return {
+                  "deadline": (
+                      deadline.isoformat()
+                      if deadline else None
+                  ),
+                  "days_remaining": days,
+                  "required_price": 1.0,
+                  "reverse_split_mentioned": split,
+                  "classification": status,
+                  "verified": False,
+                  "evidence": context[:1800]
+              }
+
+          assert analyze(
+              "The company received a minimum bid price "
+              "notice requiring a price of $1.00."
+          ) is not None
+
+          assert analyze(
+              "The company announced quarterly earnings."
+          ) is None
+
+          print("SYNTHETIC TESTS PASSED")
+
+          results = []
+
+          ordered = sorted(
+              filings.values(),
+              key=lambda r: r["date"],
+              reverse=True
+          )
+
+          for filing in ordered[:120]:
+
+              stats["scanned"] += 1
+
+              try:
+                  page = BeautifulSoup(
+                      fetch(filing["url"]),
+                      "html.parser"
+                  )
+
+                  document = None
+
+                  for table in page.find_all("table"):
+
+                      for tr in table.find_all("tr"):
+
+                          cells = tr.find_all("td")
+
+                          if len(cells) < 4:
+                              continue
+
+                          form = cells[3].get_text(
+                              strip=True
+                          )
+
+                          if form not in ("8-K", "6-K"):
+                              continue
+
+                          a = cells[2].find("a")
+
+                          if not a:
+                              continue
+
+                          href = a.get("href", "")
+
+                          if href.startswith("/ix?doc="):
+                              href = href.split(
+                                  "/ix?doc=", 1
+                              )[1]
+
+                          if href.startswith("/Archives/"):
+                              document = (
+                                  "https://www.sec.gov" + href
+                              )
+
+                          if document:
+                              break
+
+                      if document:
+                          break
+
+                  if not document:
+                      continue
+
+                  text = BeautifulSoup(
+                      fetch(document),
+                      "html.parser"
+                  ).get_text(" ", strip=True)
+
+                  check = analyze(text)
+
+                  if not check:
+                      continue
+
+                  listed = companies[filing["cik"]]
+
+                  for company in listed:
+
+                      row = {
+                          **company,
+                          **check,
+                          "cik": filing["cik"],
+                          "filing_date": filing["date"],
+                          "form": filing["type"],
+                          "url": filing["url"],
+                          "evidence_url": document,
+                          "market_price": None,
+                          "market_time": None,
+                          "market_stale": True,
+                          "required_gain": None
+                      }
+
+                      if len(listed) > 1:
+                          row["classification"] = (
+                              "MANUAL_REVIEW"
+                          )
+
+                      results.append(row)
+
+              except Exception as e:
+                  stats["errors"] += 1
+                  print(
+                      "FILING ERROR:",
+                      filing["cik"],
+                      type(e).__name__
+                  )
+
+          key = os.environ.get("ALPACA_KEY", "")
+          secret = os.environ.get("ALPACA_SECRET", "")
+
+          symbols = sorted({
+              row["ticker"] for row in results
+          })
+
+          bars = {}
+
+          if key and secret and symbols:
+
+              try:
+                  response = requests.get(
+                      "https://data.alpaca.markets/v2/stocks/bars/latest",
+                      headers={
+                          "APCA-API-KEY-ID": key,
+                          "APCA-API-SECRET-KEY": secret
+                      },
+                      params={
+                          "symbols": ",".join(symbols),
+                          "feed": "iex"
+                      },
+                      timeout=30
+                  )
+
+                  response.raise_for_status()
+
+                  bars = response.json().get("bars", {})
+
+              except Exception as e:
+                  stats["errors"] += 1
+                  print("PRICE ERROR:", type(e).__name__)
+
+          for row in results:
+
+              bar = bars.get(row["ticker"])
+
+              if not bar:
+                  continue
+
+              try:
+                  price = float(bar["c"])
+
+                  if price <= 0:
+                      continue
+
+                  stamp = parser.isoparse(bar["t"])
+
+                  age = (
+                      now - stamp
+                  ).total_seconds()
+
+                  row["market_price"] = price
+                  row["market_time"] = bar["t"]
+                  row["market_stale"] = not (
+                      0 <= age <= 900
+                  )
+
+                  row["market_source"] = "Alpaca IEX"
+
+                  row["required_gain"] = round(
+                      max(0, (1-price)/price*100),
+                      2
+                  )
+
+                  stats["market_prices"] += 1
+
+              except Exception:
+                  stats["errors"] += 1
+
+          results.sort(
+              key=lambda r: (
+                  r["classification"] != "DEADLINE_CANDIDATE",
+                  r["days_remaining"]
+                  if r["days_remaining"] is not None
+                  else 9999
+              )
+          )
+
+          stats["compliance_candidates"] = len(results)
+
+          stats["upcoming_deadlines"] = sum(
+              r["classification"] == "DEADLINE_CANDIDATE"
+              for r in results
+          )
+
+          stats["reverse_splits"] = sum(
+              r["reverse_split_mentioned"]
+              for r in results
+          )
+
+          stats["manual_review"] = sum(
+              r["classification"] in (
+                  "MANUAL_REVIEW",
+                  "STATUS_REVIEW"
+              )
+              for r in results
+          )
+
+          output = {
+              "version": 1,
+              "radar": "compliance",
+              "updated": now.isoformat(),
+              "statistics": stats,
+              "items": results
+          }
+
+          Path("compliance-v1-test.json").write_text(
+              json.dumps(
+                  output,
+                  ensure_ascii=False,
+                  indent=2,
+                  allow_nan=False
+              ),
+              encoding="utf-8"
+          )
+
+          print("========== COMPLIANCE CANDIDATES ==========")
+
+          for row in results:
+
+              print(
+                  row["ticker"],
+                  "| Price:", row["market_price"],
+                  "| Deadline:", row["deadline"],
+                  "| Days:", row["days_remaining"],
+                  "| Required gain:", row["required_gain"],
+                  "| Stale:", row["market_stale"],
+                  "| Reverse split:", row["reverse_split_mentioned"],
+                  "| Status:", row["classification"]
+              )
+
+          print("========== COMPLIANCE V1 SUMMARY ==========")
+          print(json.dumps(stats, indent=2))
+          print("COMPLIANCE V1 TEST JSON READY")
+          print("MANUAL VERIFICATION REQUIRED")
+          print("PRODUCTION WEBSITE UNCHANGED")
+          print("========== END COMPLIANCE V1 ==========")
+
+          PY
+
+      - name: Upload Compliance V1 results
+        uses: actions/upload-artifact@v4
+        with:
+          name: stocksabq-compliance-v1-test
+          path: compliance-v1-test.json
