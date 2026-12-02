@@ -1,5 +1,5 @@
 name: Test StockSabq Compliance V4
-on:
+"on":
   workflow_dispatch:
     inputs:
       self_test_only:
@@ -29,377 +29,575 @@ jobs:
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
           SELF_TEST_ONLY: ${{ inputs.self_test_only && '1' || '0' }}
         run: |
-          python3 - <<'PY'
-          import os, re, json, time, math, datetime as dt
-          from collections import Counter, defaultdict
-          from pathlib import Path
-          from urllib.parse import urljoin, urlparse, parse_qs
-          from zoneinfo import ZoneInfo
-          from dateutil.parser import parse, isoparse
-          from bs4 import BeautifulSoup
-          import requests
-          import exchange_calendars as xc
-
-          UTC=dt.timezone.utc
-          NY=ZoneInfo('America/New_York')
-          NOW=dt.datetime.now(UTC)
-          TODAY=NOW.astimezone(NY).date()
-          CUTOFF=TODAY-dt.timedelta(days=550)
-          FORMS={'8-K','6-K','8-K/A','6-K/A','10-Q','10-K','20-F','40-F'}
-          EVENT_FORMS={'8-K','6-K','8-K/A','6-K/A'}
-          QUERIES=['minimum bid price','minimum closing bid price','bid price requirement','regained compliance','additional 180 calendar days','delisting determination','minimum share price','minimum price requirement','5550(a)(2)','5450(a)(1)','second compliance period','reverse stock split']
-          EXCHANGES={'NASDAQ','NYSE','NYSE AMERICAN'}
-          STATS=Counter(); FAILURES=[]; PENDING={}; FILINGS={}; SCANNED=set(); EVENTS=defaultdict(list); DIRECTORY=defaultdict(list); CLASSES=defaultdict(dict)
-          MONTH=r'(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?'
-          DATE=rf'{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+20\d{{2}}'
-          BID=r'minimum\s+(?:closing\s+)?(?:bid|share|stock)\s+price|bid\s+price\s+requirement|minimum\s+price\s+requirement|5550\s*\(a\)\s*\(2\)|5450\s*\(a\)\s*\(1\)'
-          DOLLAR=r'\$\s*1(?:\.0{1,2})?(?![\d.]\d|\d)|\bone dollar\b|\b1(?:\.00)?\s*(?:USD|dollars?)\b'
-          RULE=r'5550\s*\(a\)\s*\(2\)|5450\s*\(a\)\s*\(1\)'
-          GRANT=r'(?:granted|received|provided|eligible and granted|approved|afforded)\b.{0,100}\b(?:extension|additional|second|compliance period)|(?:extension|additional compliance period)\b.{0,80}\b(?:granted|approved)'
-          UNCERTAIN=r'\b(?:may|might|could|if|requested|seeking|eligible|intends|expects|subject to|not yet)\b'
-          REGAIN=r'\b(?:has|have)\s+regained\s+(?:full\s+)?compliance|(?:nasdaq|exchange)\b.{0,120}\b(?:confirmed|notified|determined)\b.{0,100}\b(?:regained|in compliance)|matter is now closed'
-          DELIST=r'(?:received|issued|delivered)\b.{0,130}\b(?:delisting determination|determination to delist|delisting notice)|staff (?:has )?determined to delist'
-          SPLIT=r'reverse\s+(?:stock|share)\s+split|share consolidation'
-
-          def norm(s): return re.sub(r'\s+',' ',str(s or '').replace('\u00a0',' ')).strip()
-          def sentences(s): return re.split(r'(?<=[.!?])\s+(?=[A-Zâ])|[\n;]+',s)
-          def date_value(s):
-              try: return parse(s,fuzzy=False).date()
-              except (ValueError,OverflowError): return None
-
-          def split_details(text):
-              candidates=[]
-              ss=sentences(text)
-              for i,s in enumerate(ss):
-                  if not re.search(SPLIT,s,re.I): continue
-                  ctx=' '.join(ss[i:i+2])
-                  ratios={int(x) for x in re.findall(r'\b1\s*[- ]?(?:for|to|:)\s*[- ]?(\d{1,5})\b',ctx,re.I) if int(x)>1}
-                  ratios.update(int(x) for x in re.findall(r'\b(\d{1,5})\s*[- ]?(?:for|to)\s*[- ]?1\s+(?:reverse|share consolidation)',ctx,re.I) if int(x)>1)
-                  dates=[]
-                  for m in re.finditer(rf'(?:effective(?:\s+(?:on|as of|at))?|split-adjusted basis(?:\s+on)?|begin trading(?:\s+on)?|market open(?:\s+on)?)\s*.{{0,65}}?({DATE})',ctx,re.I):
-                      d=date_value(m[1]); dates.append(d) if d else None
-                  dates=set(dates)
-                  status='MENTIONED_REVIEW'
-                  if re.search(r'became effective|was effected|has been effected|completed the reverse|began trading on a split',ctx,re.I): status='EFFECTIVE_REVIEW'
-                  elif re.search(r'will (?:become effective|be effective|effect|begin trading|implement)|is scheduled to|effective at',ctx,re.I): status='SCHEDULED_REVIEW'
-                  elif re.search(r'approved|authorized',ctx,re.I): status='APPROVED_REVIEW'
-                  elif re.search(r'proposed|may implement|intends to implement',ctx,re.I): status='PROPOSED_REVIEW'
-                  if re.search(r'cancelled|canceled|postponed|will not implement',ctx,re.I): status='CANCELLED_REVIEW'
-                  if re.search(r'between|ranging from|range of|up to',ctx,re.I): ratios=set()
-                  candidates.append(dict(reverse_split_status=status,split_ratio=f'1:{next(iter(ratios))}' if len(ratios)==1 else None,split_date=next(iter(dates)).isoformat() if len(dates)==1 else None,split_evidence=ctx[:1000]))
-              if not candidates: return dict(reverse_split_mentioned=False,reverse_split_status='NOT_MENTIONED',split_ratio=None,split_date=None)
-              concrete=[c for c in candidates if c['reverse_split_status'] in {'EFFECTIVE_REVIEW','SCHEDULED_REVIEW','CANCELLED_REVIEW'}]
-              pool=concrete or candidates
-              keys={(c['reverse_split_status'],c['split_ratio'],c['split_date']) for c in pool}
-              best=pool[0] if len(keys)==1 else dict(reverse_split_status='CONFLICT_REVIEW',split_ratio=None,split_date=None,split_evidence='Multiple split descriptions')
-              return dict(reverse_split_mentioned=True,**best)
-
-          def analyze(text,today=TODAY):
-              text=norm(text); ss=sentences(text); relevant=[]
-              for i,s in enumerate(ss):
-                  if re.search(BID,s,re.I):
-                      ctx=' '.join(ss[max(0,i-1):i+3])
-                      if re.search(DOLLAR,ctx,re.I) or re.search(RULE,ctx,re.I): relevant.append(i)
-              if not relevant: return None
-              indices=sorted({j for i in relevant for j in range(max(0,i-1),min(len(ss),i+4))})
-              dates=[]; terminal=[]; pending_extension=False
-              for i in indices:
-                  s=ss[i]; ctx=' '.join(ss[max(0,i-1):i+2]); granted=bool(re.search(GRANT,s,re.I)) and not bool(re.search(r'not (?:been )?granted|if granted|may be granted|requested an extension|subject to approval',s,re.I))
-                  if re.search(r'extension|additional 180|second compliance period',s,re.I) and not granted: pending_extension=True
-                  for m in re.finditer(rf'(?:until|through|no later than|deadline (?:of|is)|expires? on|ending on|ends on|compliance date of|by|on or before)\s+({DATE})',s,re.I):
-                      d=date_value(m[1]); before=s[max(0,m.start()-180):m.start()]; after=s[m.end():m.end()+180]
-                      if not d or not today-dt.timedelta(days=730)<=d<=today+dt.timedelta(days=730): continue
-                      if not re.search(r'compliance|grace period|180.calendar.day|minimum bid',s,re.I): continue
-                      if re.search(r'appeal|hearing request|submit (?:a|its) plan|reverse split effective',before[-80:]+' '+after[:50],re.I): continue
-                      hypothetical=bool(re.search(r'if (?:granted|approved)|may (?:be|receive|have)|would have|requested|proposed|subject to',before,re.I))
-                      old=bool(re.search(r'original(?:ly)?|initial(?:ly)?|previous(?:ly)?|prior deadline',before,re.I))
-                      rank=3 if granted and not hypothetical else 0 if hypothetical else 1 if old else 2
-                      dates.append(dict(date=d.isoformat(),rank=rank,evidence=s[:1200]))
-                  for pattern,status in [(REGAIN,'REGAINED_REVIEW'),(DELIST,'DELISTING_REVIEW')]:
-                      if re.search(pattern,s,re.I) and not re.search(r'\b(?:if|may|could|might|would|not yet|has not|have not)\b',s,re.I): terminal.append((status,s))
-              eligible=[x for x in dates if x['rank']>0]; best_rank=max((x['rank'] for x in eligible),default=0)
-              best_dates={x['date'] for x in eligible if x['rank']==best_rank}; deadline=next(iter(best_dates)) if len(best_dates)==1 else None
-              days=(dt.date.fromisoformat(deadline)-today).days if deadline else None
-              states={x[0] for x in terminal}
-              status='MANUAL_REVIEW'
-              if len(states)==1 and not (deadline and days>=0): status=next(iter(states))
-              elif states: status='MANUAL_REVIEW'
-              elif days is not None: status='EXPIRED_REVIEW' if days<0 else 'DEADLINE_CANDIDATE' if days<=30 else 'LATER_DEADLINE'
-              return dict(classification=status,deadline=deadline,days_remaining=days,candidate_dates=sorted({x['date'] for x in dates}),date_evidence=dates,extension_mentioned=pending_extension or best_rank==3,extension_granted=best_rank==3,required_price=1.0,regained_mentioned='REGAINED_REVIEW' in states,delisting_mentioned='DELISTING_REVIEW' in states,delisting_warning=bool(re.search(r'may be delisted|could be delisted|subject to delisting',text,re.I)),item_301=bool(re.search(r'item\s+3\.01\b',text,re.I)),evidence=(next((x['evidence'] for x in dates if x['date']==deadline),None) or (terminal[0][1] if terminal else ss[relevant[0]]))[:1500],verified=False,**split_details(text))
-
-          def security_classes(soup):
-              found={}
-              for table in soup.find_all('table'):
-                  if not re.search(r'trading symbol|title of each class',table.get_text(' ',strip=True),re.I): continue
-                  for tr in table.find_all('tr'):
-                      cells=[norm(c.get_text(' ',strip=True)) for c in tr.find_all(['td','th'],recursive=False)]
-                      cells=[c for c in cells if c]
-                      if len(cells)>=3 and re.fullmatch(r'[A-Z][A-Z0-9.\-]{0,12}',cells[1]): found[cells[1]]=cells[0]
-              for tag in soup.find_all(lambda t: t.name and t.name.lower().endswith('nonnumeric')):
-                  if str(tag.get('name','')).lower().endswith(':tradingsymbol'):
-                      symbol=norm(tag.get_text()); context=tag.get('contextref'); titles=[norm(x.get_text()) for x in soup.find_all(lambda t: str(t.get('name','')).lower().endswith(':security12btitle') and t.get('contextref')==context)]
-                      if len(set(titles))==1 and symbol: found[symbol]=titles[0]
-              return found
-
-          def security_kind(title):
-              if re.search(r'\bwarrants?\b|\brights?\b|\bunits?\b|\bpreferred\b|\bnotes?\b|\bbonds?\b',title,re.I): return 'EXCLUDED'
-              if re.search(r'common (?:stock|shares)|ordinary shares|american depositary (?:shares|receipts)',title,re.I): return 'COMMON'
-              return 'UNKNOWN'
-
-          def freshness(stamp,now,cal):
-              if stamp.tzinfo is None or stamp>now+dt.timedelta(seconds=60): return 'INVALID_TIMESTAMP'
-              local=now.astimezone(NY); day=local.date(); sd=stamp.astimezone(NY).date()
-              session=cal.date_to_session(str(day),direction='previous')
-              op=cal.session_open(session).to_pydatetime(); close=cal.session_close(session).to_pydatetime()
-              if op<=now<close: return 'LIVE_RECENT' if stamp>=op and now-stamp<=dt.timedelta(minutes=15) else 'STALE'
-              if now<op:
-                  session=cal.previous_session(session); close=cal.session_close(session).to_pydatetime()
-              if cal.is_session(str(day)) and sd==day and dt.time(4)<=stamp.astimezone(NY).time()<dt.time(20) and now-stamp<=dt.timedelta(minutes=15): return 'EXTENDED_RECENT'
-              if close-dt.timedelta(minutes=15)<=stamp<=close+dt.timedelta(minutes=1): return 'LAST_SESSION_CLOSE'
-              return 'STALE'
-
-          SESSION=requests.Session()
-          def sec_url(url):
-              p=urlparse(url); return p.scheme=='https' and p.hostname in {'www.sec.gov','sec.gov','data.sec.gov','efts.sec.gov'}
-          def request(url,params=None,headers=None,sec=True):
-              if sec and not sec_url(url): raise ValueError('Invalid SEC URL')
-              if not sec and urlparse(url).hostname not in {'data.alpaca.markets','paper-api.alpaca.markets'}: raise ValueError('Invalid Alpaca URL')
-              last='unknown'
-              for attempt in range(4):
-                  if sec: time.sleep(.25)
-                  try:
-                      r=SESSION.get(url,params=params,headers=headers,timeout=(10,35),allow_redirects=False)
-                      if r.status_code==200: return r
-                      last=f'HTTP {r.status_code}'
-                      if r.status_code not in {429,500,502,503,504,408}: break
-                      delay=r.headers.get('Retry-After',''); delay=min(60,int(delay)) if delay.isdigit() else 2**attempt
-                  except requests.RequestException as e: last=type(e).__name__; delay=2**attempt
-                  if attempt<3: STATS['http_retries']+=1; time.sleep(delay)
-              raise RuntimeError(last)
-          def failure(stage,key,error):
-              STATS['errors']+=1; FAILURES.append(dict(stage=stage,key=str(key),error=str(error)[:250])); print('ERROR',stage,key,str(error)[:120],flush=True)
-          def add_filing(cik,acc,date,form,source,primary=None):
-              cik=str(cik).lstrip('0'); acc=str(acc)
-              if cik not in DIRECTORY or form not in FORMS or not re.fullmatch(r'\d{10}-\d{2}-\d{6}',acc): return
-              try: d=dt.date.fromisoformat(date)
-              except (ValueError,TypeError): return
-              if not CUTOFF<=d<=TODAY: return
-              key=cik+':'+acc; base=f'https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace("-","")}/'
-              if key not in FILINGS: FILINGS[key]=dict(key=key,cik=cik,accession=acc,date=date,type=form,source=source,url=base+acc+'-index.htm',primary=primary)
-              elif primary: FILINGS[key]['primary']=primary
-
-          def search_window(query,start,end):
-              STATS['historical_queries']+=1
-              for offset in range(0,1000,100):
-                  try:
-                      data=request('https://efts.sec.gov/LATEST/search-index',dict(q='"'+query+'"',dateRange='custom',startdt=start.isoformat(),enddt=end.isoformat(),forms=','.join(sorted(FORMS)),**{'from':offset,'size':100})).json()['hits']; hits=data['hits']; STATS['search_pages']+=1; STATS['raw_search_hits']+=len(hits)
-                      for hit in hits:
-                          src=hit.get('_source',{}); forms=src.get('root_forms') or src.get('form') or []; forms=[forms] if isinstance(forms,str) else forms; form=next((f for f in forms if f in FORMS),None)
-                          acc=src.get('adsh') or hit.get('_id','').split(':')[0]
-                          for cik in src.get('ciks') or []: add_filing(cik,acc,src.get('file_date'),form,'HISTORICAL')
-                      if len(hits)<100: return
-                  except Exception as e: failure('search',f'{query}:{start}:{end}:{offset}',e); return
-              if start<end:
-                  mid=start+(end-start)//2; search_window(query,start,mid); search_window(query,mid+dt.timedelta(days=1),end)
-              else: STATS['search_truncated']+=1
-
-          def get_documents(f):
-              page=BeautifulSoup(request(f['url']).text,'html.parser'); found=[]
-              for tr in page.find_all('tr'):
-                  cells=tr.find_all('td')
-                  if len(cells)<4: continue
-                  form=cells[3].get_text(strip=True); a=cells[2].find('a')
-                  if not a or not (form in FORMS or form.startswith(('EX-99','EX-3'))): continue
-                  href=a.get('href',''); href=parse_qs(urlparse(href).query).get('doc',[href])[0]; url=urljoin(f['url'],href)
-                  if sec_url(url): found.append((0 if form in FORMS else 1 if form.startswith('EX-99') else 2,url))
-              if f.get('primary'):
-                  url=urljoin(f['url'],f['primary'])
-                  if sec_url(url): found.append((0,url))
-              urls=list(dict.fromkeys(u for _,u in sorted(found)))
-              if len(urls)>12: STATS['document_truncated']+=1
-              return urls[:12]
-
-          def scan(f):
-              key=f['key']; cik=f['cik']
-              if key in SCANNED: return
-              STATS['scanned']+=1; checks=[]; incomplete=False
-              try: urls=get_documents(f)
-              except Exception as e: failure('index',key,e); PENDING[key]=f; return
-              if not urls: failure('documents',key,'No supported documents'); PENDING[key]=f; return
-              for url in urls:
-                  try:
-                      soup=BeautifulSoup(request(url).text,'html.parser'); STATS['documents_read']+=1
-                      for ticker,title in security_classes(soup).items():
-                          if ticker not in CLASSES[cik] or f['date']>=CLASSES[cik][ticker][0]: CLASSES[cik][ticker]=(f['date'],title)
-                      txt=soup.get_text(' ',strip=True); result=analyze(txt)
-                      if result: checks.append(dict(result,evidence_url=url))
-                      elif re.search(SPLIT,txt,re.I):
-                          split=split_details(norm(txt))
-                          if split['reverse_split_status'] in {'SCHEDULED_REVIEW','EFFECTIVE_REVIEW','CANCELLED_REVIEW'}: checks.append(dict(split,classification='SPLIT_ONLY',deadline=None,days_remaining=None,evidence_url=url))
-                  except Exception as e: incomplete=True; failure('document',url,e)
-              if incomplete: PENDING[key]=f
-              else: SCANNED.add(key); PENDING.pop(key,None)
-              if checks:
-                  EVENTS[cik].append(dict(f,checks=checks,incomplete=incomplete)); STATS['matched_filings']+=1
-
-          def merge_events(events,today=TODAY):
-              ordered=sorted(events,key=lambda f:(f['date'],f['accession']),reverse=True)
-              by_day=defaultdict(list); splits=[]
-              for f in ordered:
-                  for c in f['checks']:
-                      row=dict(c,filing_date=f['date'],accession=f['accession'],url=f['url'],form=f['type'])
-                      if c.get('reverse_split_mentioned'): splits.append(row)
-                      if c['classification']!='SPLIT_ONLY': by_day[f['date']].append(row)
-              if not by_day: return None
-              best=None; newer_uncertain=False
-              for day,rows in sorted(by_day.items(),reverse=True):
-                  decisive=[r for r in rows if r['classification']!='MANUAL_REVIEW']
-                  if not decisive: newer_uncertain=True; continue
-                  keys={(r['classification'],r['deadline']) for r in decisive}
-                  if len(keys)>1 or any(r.get('regained_mentioned') or r.get('delisting_mentioned') for r in rows if r['classification']=='MANUAL_REVIEW'):
-                      best=dict(decisive[0],classification='MANUAL_REVIEW',deadline=None,days_remaining=None,conflict=True); break
-                  best=dict(decisive[0]); break
-              if best is None: best=dict(next(iter(by_day.values()))[0])
-              best['newer_uncertain_filing']=newer_uncertain
-              if newer_uncertain: best['classification']='MANUAL_REVIEW'
-              best['related_filings']=[dict(date=f['date'],url=f['url'],classifications=sorted({c['classification'] for c in f['checks']})) for f in ordered[:25]]
-              if splits:
-                  latest_day=splits[0]['filing_date']; same=[s for s in splits if s['filing_date']==latest_day]; concrete=[s for s in same if s['reverse_split_status'] in {'SCHEDULED_REVIEW','EFFECTIVE_REVIEW','CANCELLED_REVIEW'}] or same
-                  keys={(s['reverse_split_status'],s.get('split_ratio'),s.get('split_date')) for s in concrete}
-                  if len(keys)==1:
-                      for k in ('reverse_split_status','split_ratio','split_date','split_evidence'): best[k]=concrete[0].get(k)
-                      best['split_source_url']=concrete[0]['evidence_url']
-                  else: best.update(reverse_split_status='CONFLICT_REVIEW',split_ratio=None,split_date=None)
-              best['historical_split_mentioned']=bool(splits); best['historical_extension_mentioned']=any(c.get('extension_mentioned') for f in ordered for c in f['checks']); return best
-
-          def self_tests():
-              today=dt.date(2026,12,2); prefix='Minimum bid price of $1.00. '
-              cases=[('deadline',prefix+'The company has until December 7, 2026 to regain compliance.','DEADLINE_CANDIDATE','2026-12-07'),('warning',prefix+'The company has until December 7, 2026 to regain compliance. If it fails, it may be delisted.','DEADLINE_CANDIDATE','2026-12-07'),('regained','The company has regained compliance with the minimum bid price of $1.00.','REGAINED_REVIEW',None),('delisting','The company received a delisting determination regarding the minimum bid price of $1.00.','DELISTING_REVIEW',None),('wrong price','Minimum bid price of $1.50.',None,None),('irrelevant','Quarterly earnings increased.',None,None),('extension',prefix+'The company originally had until December 7, 2026 to regain compliance. Nasdaq granted an additional compliance period until June 5, 2027.','LATER_DEADLINE','2027-06-05'),('requested',prefix+'The company has until December 7, 2026 to regain compliance. The company requested an extension until June 5, 2027.','DEADLINE_CANDIDATE','2026-12-07'),('conflict',prefix+'The company has until December 7, 2026 to regain compliance. The company has until December 8, 2026 to regain compliance.','MANUAL_REVIEW',None),('expired',prefix+'The company had until November 30, 2026 to regain compliance.','EXPIRED_REVIEW','2026-11-30'),('appeal',prefix+'The company may appeal by December 7, 2026.','MANUAL_REVIEW',None),('wrong price 10','Minimum bid price of $10.00.',None,None)]
-              count=0
-              def check(name,actual,expected):
-                  nonlocal count
-                  assert actual==expected,(name,actual,expected)
-                  count+=1; print('SELF TEST PASS:',name)
-              for name,txt,status,deadline in cases:
-                  r=analyze(txt,today); check(name,(r['classification'],r['deadline']) if r else (None,None),(status,deadline))
-              for name,txt,status,ratio,date in [('scheduled','The 1-for-20 reverse stock split will become effective at 12:01 a.m. on December 7, 2026.','SCHEDULED_REVIEW','1:20','2026-12-07'),('effective','The 1-for-10 reverse stock split became effective on November 30, 2026.','EFFECTIVE_REVIEW','1:10','2026-11-30'),('range','Shareholders approved a reverse stock split at a ratio ranging from 1-for-5 to 1-for-20.','APPROVED_REVIEW',None,None),('cancelled','The 1-for-20 reverse stock split was postponed.','CANCELLED_REVIEW','1:20',None)]:
-                  r=split_details(txt); check(name,(r['reverse_split_status'],r['split_ratio'],r['split_date']),(status,ratio,date))
-              check('common',security_kind('Class A Ordinary Shares'),'COMMON'); check('rights',security_kind('Rights to acquire common stock'),'EXCLUDED'); check('unknown',security_kind('Equity'),'UNKNOWN')
-              soup=BeautifulSoup('<table><tr><th>Title of each class</th><th>Trading Symbol</th><th>Exchange</th></tr><tr><td>Common Stock</td><td>ABC</td><td>NASDAQ</td></tr></table>','html.parser'); check('cover table',security_classes(soup),{'ABC':'Common Stock'})
-              cal=xc.get_calendar('XNYS'); stamp=lambda x:isoparse(x)
-              for name,t,n,expected in [('live','2026-12-02T15:00:00Z','2026-12-02T15:05:00Z','LIVE_RECENT'),('stale live','2026-12-02T14:30:00Z','2026-12-02T15:05:00Z','STALE'),('overnight','2026-12-01T20:59:00Z','2026-12-02T08:00:00Z','LAST_SESSION_CLOSE'),('weekend','2026-12-04T20:59:00Z','2026-12-06T12:00:00Z','LAST_SESSION_CLOSE'),('holiday','2026-11-25T20:59:00Z','2026-11-26T15:00:00Z','LAST_SESSION_CLOSE'),('early close','2026-11-27T17:59:00Z','2026-11-27T20:00:00Z','LAST_SESSION_CLOSE'),('extended','2026-12-02T13:00:00Z','2026-12-02T13:05:00Z','EXTENDED_RECENT')]: check(name,freshness(stamp(t),stamp(n),cal),expected)
-              def ev(date,txt,acc): return dict(date=date,accession=acc,url='https://www.sec.gov/test',type='8-K',checks=[analyze(txt,today)])
-              old=ev('2026-11-01',prefix+'The company has until December 7, 2026 to regain compliance.','1'); new=ev('2026-12-01','The company has regained compliance with the minimum bid price of $1.00.','2')
-              check('newer regained overrides',merge_events([old,new],today)['classification'],'REGAINED_REVIEW')
-              check('newer ambiguous review',merge_events([old,ev('2026-12-01',prefix+'The company requested an extension.','3')],today)['classification'],'MANUAL_REVIEW')
-              print(f'ALL {count} SYNTHETIC TESTS PASSED'); return count
-
-          def save(name,obj): Path(name).write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
-          def main():
-              STATS['synthetic_tests']=self_tests()
-              if os.getenv('SELF_TEST_ONLY')=='1': return
-              contact=os.getenv('SEC_CONTACT','').strip()
-              if not contact: raise RuntimeError('SEC_CONTACT missing')
-              SESSION.headers.update({'User-Agent':'StockSabq Research '+contact,'Accept-Encoding':'gzip, deflate'})
-              directory=request('https://www.sec.gov/files/company_tickers_exchange.json').json()
-              for values in directory['data']:
-                  r=dict(zip(directory['fields'],values)); exchange=str(r.get('exchange','')).upper()
-                  if exchange in EXCHANGES: DIRECTORY[str(r['cik']).lstrip('0')].append(dict(ticker=r['ticker'],company=r['name'],exchange=exchange))
-              STATS['listed_companies']=len(DIRECTORY); print('Listed companies:',len(DIRECTORY),flush=True)
-              discovery_started=time.monotonic()
-              for query in QUERIES:
-                  start=CUTOFF
-                  while start<=TODAY:
-                      if time.monotonic()-discovery_started>15*60: STATS['time_budget_hit']=1; break
-                      end=min(start+dt.timedelta(days=59),TODAY); search_window(query,start,end); start=end+dt.timedelta(days=1)
-              STATS['historical_filings']=len(FILINGS)
-              for form in ('8-K','6-K'):
-                  try:
-                      feed=BeautifulSoup(request('https://www.sec.gov/cgi-bin/browse-edgar',dict(action='getcurrent',type=form,owner='exclude',count=100,output='atom')).text,'xml')
-                      for entry in feed.find_all('entry'):
-                          title=entry.find('title'); link=entry.find('link'); updated=entry.find('updated')
-                          if not all((title,link,updated)): continue
-                          cik=re.search(r'\((\d{5,10})\)',title.get_text()); acc=re.search(r'\d{10}-\d{2}-\d{6}',link.get('href',''))
-                          if cik and acc: add_filing(cik[1],acc[0],parse(updated.get_text()).astimezone(NY).date().isoformat(),form,'RECENT')
-                      STATS['recent_feeds']+=1
-                  except Exception as e: failure('feed',form,e)
-              if not STATS['search_pages'] and not STATS['recent_feeds']: raise RuntimeError('All discovery sources unavailable')
-              for filename in ('compliance-v3-history.json','compliance-v3-pending.json','compliance-v4-history.json','compliance-v4-pending.json'):
-                  if Path(filename).exists():
-                      try:
-                          for r in json.loads(Path(filename).read_text()): add_filing(r['cik'],r['accession'],r['date'],r['type'],'ARCHIVE',r.get('primary'))
-                      except Exception as e: failure('archive',filename,e)
-              def priority(f):
-                  age=(TODAY-dt.date.fromisoformat(f['date'])).days
-                  return (0 if f['source']=='RECENT' else 1 if 130<=age<=210 or 300<=age<=390 else 2 if age<=45 else 3,abs(age-180))
-              started=time.monotonic(); budget=35*60
-              for f in sorted(FILINGS.values(),key=priority)[:650]:
-                  if time.monotonic()-started>budget: STATS['time_budget_hit']=1; break
-                  scan(f)
-              candidate_ciks=sorted(cik for cik,events in EVENTS.items() if any(c['classification']!='SPLIT_ONLY' for f in events for c in f['checks']))
-              followup_ok=set(); followup_incomplete=set()
-              for cik in candidate_ciks[:150]:
-                  if time.monotonic()-started>budget: STATS['time_budget_hit']=1; break
-                  try:
-                      data=request('https://data.sec.gov/submissions/CIK'+cik.zfill(10)+'.json').json(); STATS['companies_checked']+=1
-                      recent=data.get('filings',{}).get('recent',{}); earliest=min(f['date'] for f in EVENTS[cik]); selected=0
-                      for i,form in enumerate(recent.get('form',[])):
-                          if form not in FORMS: continue
-                          date=recent['filingDate'][i]; acc=recent['accessionNumber'][i]
-                          if date<earliest: continue
-                          items=recent.get('items',[]); item=str(items[i]) if i<len(items) else ''
-                          if form not in {'6-K','6-K/A'} and not any(x in item for x in ('3.01','5.03','8.01','7.01')) and date<(TODAY-dt.timedelta(days=60)).isoformat() and form in EVENT_FORMS: continue
-                          primary=recent.get('primaryDocument',[]); add_filing(cik,acc,date,form,'FOLLOWUP',primary[i] if i<len(primary) else None)
-                          key=cik+':'+acc
-                          if key in FILINGS and key not in SCANNED:
-                              if selected>=30 or time.monotonic()-started>budget: followup_incomplete.add(cik); break
-                              scan(FILINGS[key]); selected+=1; STATS['followup_filings']+=1
-                              if key not in SCANNED: followup_incomplete.add(cik)
-                      if cik not in followup_incomplete: followup_ok.add(cik)
-                  except Exception as e: failure('followup',cik,e)
-              rows=[]
-              for cik in candidate_ciks:
-                  best=merge_events(EVENTS[cik]);
-                  if not best: continue
-                  for company in DIRECTORY[cik]:
-                      ticker=company['ticker']; title=CLASSES[cik].get(ticker,('', ''))[1]; kind=security_kind(title)
-                      if kind=='EXCLUDED': STATS['excluded_securities']+=1; continue
-                      rows.append(dict(best,**company,cik=cik,security_class=title,security_verified=kind=='COMMON',followup_complete=cik in followup_ok,market_price=None,market_time=None,market_stale=True,price_status='MISSING',required_gain=None))
-              key=os.getenv('ALPACA_KEY',''); secret=os.getenv('ALPACA_SECRET',''); bars={}; feed='iex'; cal=xc.get_calendar('XNYS')
-              if key and secret:
-                  headers={'APCA-API-KEY-ID':key,'APCA-API-SECRET-KEY':secret}; symbols=sorted({r['ticker'] for r in rows})
-                  for i in range(0,len(symbols),100):
-                      try: bars.update(request('https://data.alpaca.markets/v2/stocks/bars/latest',dict(symbols=','.join(symbols[i:i+100]),feed=feed),headers,sec=False).json().get('bars',{}))
-                      except Exception as e: failure('price',i,e)
-              else: STATS['price_credentials_missing']=1
-              for r in rows:
-                  bar=bars.get(r['ticker'])
-                  if bar:
-                      try:
-                          p=float(bar['c']); stamp=isoparse(bar['t']); assert math.isfinite(p) and p>0
-                          status=freshness(stamp,dt.datetime.now(UTC),cal); r.update(market_price=p,market_time=bar['t'],market_source='Alpaca IEX',price_status=status,market_stale=status in {'STALE','INVALID_TIMESTAMP'},required_gain=round(max(0,(1-p)/p*100),2)); STATS['market_prices']+=1
-                      except Exception as e: failure('price_parse',r['ticker'],e)
-                  r['review_reasons']=[]
-                  if not r['security_verified']: r['review_reasons'].append('SECURITY_UNVERIFIED')
-                  if not r['followup_complete']: r['review_reasons'].append('FOLLOWUP_INCOMPLETE')
-                  if r['market_stale']: r['review_reasons'].append('PRICE_STALE_OR_MISSING')
-                  if any(f['cik']==r['cik'] and f['date']>=r['filing_date'] for f in PENDING.values()): r['review_reasons'].append('DOCUMENTS_INCOMPLETE')
-                  if len(DIRECTORY[r['cik']])>1 and any(security_kind(CLASSES[r['cik']].get(c['ticker'],('', ''))[1])!='EXCLUDED' for c in DIRECTORY[r['cik']] if c['ticker']!=r['ticker']): r['review_reasons'].append('MULTIPLE_SECURITY_CLASSES')
-                  r['eligible_for_priority_review']=r['classification']=='DEADLINE_CANDIDATE' and not r['review_reasons']; r['verified']=False
-                  ratio=r.get('split_ratio'); split_date=r.get('split_date'); r['theoretical_split_price']=None
-                  if ratio and split_date and r['market_price'] and not r['market_stale'] and r['reverse_split_status']=='SCHEDULED_REVIEW' and dt.date.fromisoformat(split_date)>TODAY and isoparse(r['market_time']).astimezone(NY).date()<dt.date.fromisoformat(split_date): r['theoretical_split_price']=round(r['market_price']*int(ratio.split(':')[1]),4)
-              rows.sort(key=lambda r:(not r['eligible_for_priority_review'],r['days_remaining'] if r['days_remaining'] is not None and r['days_remaining']>=0 else 99999,r['ticker']))
-              upcoming=[r for r in rows if r['classification']=='DEADLINE_CANDIDATE']; pending=[f for k,f in FILINGS.items() if k not in SCANNED]
-              STATS.update(dict(available_filings=len(FILINGS),compliance_candidates=len(rows),upcoming_deadlines=len(upcoming),priority_review=len([r for r in upcoming if r['eligible_for_priority_review']]),today_deadlines=sum(r['days_remaining']==0 for r in upcoming),tomorrow_deadlines=sum(r['days_remaining']==1 for r in upcoming),within_7_days=sum(0<=r['days_remaining']<=7 for r in upcoming),within_30_days=len(upcoming),pending_filings=len(pending),stale_prices=sum(r['market_stale'] for r in rows),security_verified=sum(r['security_verified'] for r in rows),reverse_split_mentions=sum(r['historical_split_mentioned'] for r in rows),reverse_split_effective_review=sum(r['reverse_split_status']=='EFFECTIVE_REVIEW' for r in rows),extension_mentions=sum(r['historical_extension_mentioned'] for r in rows)))
-              for field,status in [('later_deadlines','LATER_DEADLINE'),('expired_deadlines','EXPIRED_REVIEW'),('regained_review','REGAINED_REVIEW'),('delisting_review','DELISTING_REVIEW'),('manual_review','MANUAL_REVIEW')]: STATS[field]=sum(r['classification']==status for r in rows)
-              partial=bool(STATS['errors'] or pending or STATS['search_truncated'] or STATS['document_truncated'] or STATS['time_budget_hit'] or STATS['price_credentials_missing'] or len(followup_ok)<len(candidate_ciks))
-              output=dict(version=4,radar='compliance',updated=dt.datetime.now(UTC).isoformat(),coverage_partial=partial,manual_verification_required=True,statistics=dict(STATS),items=rows)
-              save('compliance-v4-test.json',output); save('compliance-v4-pending.json',pending); save('compliance-v4-history.json',list(FILINGS.values())); save('compliance-v4-errors.json',FAILURES)
-              for r in rows: print(r['ticker'],'| Price:',r['market_price'],'| Price status:',r['price_status'],'| Deadline:',r['deadline'],'| Days:',r['days_remaining'],'| Split:',r['reverse_split_status'],r.get('split_ratio'),r.get('split_date'),'| Status:',r['classification'],'| Review:',','.join(r['review_reasons']))
-              print('========== COMPLIANCE V4 SUMMARY =========='); print(json.dumps(dict(STATS),indent=2)); print('COVERAGE PARTIAL:',partial); print('MANUAL VERIFICATION REQUIRED'); print('PRODUCTION WEBSITE UNCHANGED')
-
-          if __name__=='__main__': main()
-          PY
+          base64 -d > /tmp/stocksabq-compliance-v4.py <<'ENGINE_B64'
+          aW1wb3J0IG9zLCByZSwganNvbiwgdGltZSwgbWF0aCwgZGF0ZXRpbWUgYXMgZHQKZnJvbSBjb2xs
+          ZWN0aW9ucyBpbXBvcnQgQ291bnRlciwgZGVmYXVsdGRpY3QKZnJvbSBwYXRobGliIGltcG9ydCBQ
+          YXRoCmZyb20gdXJsbGliLnBhcnNlIGltcG9ydCB1cmxqb2luLCB1cmxwYXJzZSwgcGFyc2VfcXMK
+          ZnJvbSB6b25laW5mbyBpbXBvcnQgWm9uZUluZm8KZnJvbSBkYXRldXRpbC5wYXJzZXIgaW1wb3J0
+          IHBhcnNlLCBpc29wYXJzZQpmcm9tIGJzNCBpbXBvcnQgQmVhdXRpZnVsU291cAppbXBvcnQgcmVx
+          dWVzdHMKaW1wb3J0IGV4Y2hhbmdlX2NhbGVuZGFycyBhcyB4YwoKVVRDPWR0LnRpbWV6b25lLnV0
+          YwpOWT1ab25lSW5mbygnQW1lcmljYS9OZXdfWW9yaycpCk5PVz1kdC5kYXRldGltZS5ub3coVVRD
+          KQpUT0RBWT1OT1cuYXN0aW1lem9uZShOWSkuZGF0ZSgpCkNVVE9GRj1UT0RBWS1kdC50aW1lZGVs
+          dGEoZGF5cz01NTApCkZPUk1TPXsnOC1LJywnNi1LJywnOC1LL0EnLCc2LUsvQScsJzEwLVEnLCcx
+          MC1LJywnMjAtRicsJzQwLUYnfQpFVkVOVF9GT1JNUz17JzgtSycsJzYtSycsJzgtSy9BJywnNi1L
+          L0EnfQpRVUVSSUVTPVsnbWluaW11bSBiaWQgcHJpY2UnLCdtaW5pbXVtIGNsb3NpbmcgYmlkIHBy
+          aWNlJywnYmlkIHByaWNlIHJlcXVpcmVtZW50JywncmVnYWluZWQgY29tcGxpYW5jZScsJ2FkZGl0
+          aW9uYWwgMTgwIGNhbGVuZGFyIGRheXMnLCdkZWxpc3RpbmcgZGV0ZXJtaW5hdGlvbicsJ21pbmlt
+          dW0gc2hhcmUgcHJpY2UnLCdtaW5pbXVtIHByaWNlIHJlcXVpcmVtZW50JywnNTU1MChhKSgyKScs
+          JzU0NTAoYSkoMSknLCdzZWNvbmQgY29tcGxpYW5jZSBwZXJpb2QnLCdyZXZlcnNlIHN0b2NrIHNw
+          bGl0J10KRVhDSEFOR0VTPXsnTkFTREFRJywnTllTRScsJ05ZU0UgQU1FUklDQU4nfQpTVEFUUz1D
+          b3VudGVyKCk7IEZBSUxVUkVTPVtdOyBQRU5ESU5HPXt9OyBGSUxJTkdTPXt9OyBTQ0FOTkVEPXNl
+          dCgpOyBFVkVOVFM9ZGVmYXVsdGRpY3QobGlzdCk7IERJUkVDVE9SWT1kZWZhdWx0ZGljdChsaXN0
+          KTsgQ0xBU1NFUz1kZWZhdWx0ZGljdChkaWN0KQpNT05USD1yJyg/Okphbig/OnVhcnkpP3xGZWIo
+          PzpydWFyeSk/fE1hcig/OmNoKT98QXByKD86aWwpP3xNYXl8SnVuKD86ZSk/fEp1bCg/OnkpP3xB
+          dWcoPzp1c3QpP3xTZXAoPzp0KD86ZW1iZXIpPyk/fE9jdCg/Om9iZXIpP3xOb3YoPzplbWJlcik/
+          fERlYyg/OmVtYmVyKT8pXC4/JwpEQVRFPXJmJ3tNT05USH1ccytcZHt7MSwyfX0oPzpzdHxuZHxy
+          ZHx0aCk/LD9ccysyMFxke3syfX0nCkJJRD1yJ21pbmltdW1ccysoPzpjbG9zaW5nXHMrKT8oPzpi
+          aWR8c2hhcmV8c3RvY2spXHMrcHJpY2V8YmlkXHMrcHJpY2VccytyZXF1aXJlbWVudHxtaW5pbXVt
+          XHMrcHJpY2VccytyZXF1aXJlbWVudHw1NTUwXHMqXChhXClccypcKDJcKXw1NDUwXHMqXChhXClc
+          cypcKDFcKScKRE9MTEFSPXInXCRccyoxKD86XC4wezEsMn0pPyg/IVtcZC5dXGR8XGQpfFxib25l
+          IGRvbGxhclxifFxiMSg/OlwuMDApP1xzKig/OlVTRHxkb2xsYXJzPylcYicKUlVMRT1yJzU1NTBc
+          cypcKGFcKVxzKlwoMlwpfDU0NTBccypcKGFcKVxzKlwoMVwpJwpHUkFOVD1yJyg/OmdyYW50ZWR8
+          cmVjZWl2ZWR8cHJvdmlkZWR8ZWxpZ2libGUgYW5kIGdyYW50ZWR8YXBwcm92ZWR8YWZmb3JkZWQp
+          XGIuezAsMTAwfVxiKD86ZXh0ZW5zaW9ufGFkZGl0aW9uYWx8c2Vjb25kfGNvbXBsaWFuY2UgcGVy
+          aW9kKXwoPzpleHRlbnNpb258YWRkaXRpb25hbCBjb21wbGlhbmNlIHBlcmlvZClcYi57MCw4MH1c
+          Yig/OmdyYW50ZWR8YXBwcm92ZWQpJwpVTkNFUlRBSU49cidcYig/Om1heXxtaWdodHxjb3VsZHxp
+          ZnxyZXF1ZXN0ZWR8c2Vla2luZ3xlbGlnaWJsZXxpbnRlbmRzfGV4cGVjdHN8c3ViamVjdCB0b3xu
+          b3QgeWV0KVxiJwpSRUdBSU49cidcYig/Omhhc3xoYXZlKVxzK3JlZ2FpbmVkXHMrKD86ZnVsbFxz
+          Kyk/Y29tcGxpYW5jZXwoPzpuYXNkYXF8ZXhjaGFuZ2UpXGIuezAsMTIwfVxiKD86Y29uZmlybWVk
+          fG5vdGlmaWVkfGRldGVybWluZWQpXGIuezAsMTAwfVxiKD86cmVnYWluZWR8aW4gY29tcGxpYW5j
+          ZSl8bWF0dGVyIGlzIG5vdyBjbG9zZWQnCkRFTElTVD1yJyg/OnJlY2VpdmVkfGlzc3VlZHxkZWxp
+          dmVyZWQpXGIuezAsMTMwfVxiKD86ZGVsaXN0aW5nIGRldGVybWluYXRpb258ZGV0ZXJtaW5hdGlv
+          biB0byBkZWxpc3R8ZGVsaXN0aW5nIG5vdGljZSl8c3RhZmYgKD86aGFzICk/ZGV0ZXJtaW5lZCB0
+          byBkZWxpc3QnClNQTElUPXIncmV2ZXJzZVxzKyg/OnN0b2NrfHNoYXJlKVxzK3NwbGl0fHNoYXJl
+          IGNvbnNvbGlkYXRpb24nCgpkZWYgbm9ybShzKTogcmV0dXJuIHJlLnN1YihyJ1xzKycsJyAnLHN0
+          cihzIG9yICcnKS5yZXBsYWNlKCdcdTAwYTAnLCcgJykpLnN0cmlwKCkKZGVmIHNlbnRlbmNlcyhz
+          KTogcmV0dXJuIHJlLnNwbGl0KHInKD88PVsuIT9dKVxzKyg/PVtBLVrigJxdKXxbXG47XSsnLHMp
+          CmRlZiBkYXRlX3ZhbHVlKHMpOgogICAgdHJ5OiByZXR1cm4gcGFyc2UocyxmdXp6eT1GYWxzZSku
+          ZGF0ZSgpCiAgICBleGNlcHQgKFZhbHVlRXJyb3IsT3ZlcmZsb3dFcnJvcik6IHJldHVybiBOb25l
+          CgpkZWYgc3BsaXRfZGV0YWlscyh0ZXh0KToKICAgIGNhbmRpZGF0ZXM9W10KICAgIHNzPXNlbnRl
+          bmNlcyh0ZXh0KQogICAgZm9yIGkscyBpbiBlbnVtZXJhdGUoc3MpOgogICAgICAgIGlmIG5vdCBy
+          ZS5zZWFyY2goU1BMSVQscyxyZS5JKTogY29udGludWUKICAgICAgICBjdHg9JyAnLmpvaW4oc3Nb
+          aTppKzJdKQogICAgICAgIHJhdGlvcz17aW50KHgpIGZvciB4IGluIHJlLmZpbmRhbGwocidcYjFc
+          cypbLSBdPyg/OmZvcnx0b3w6KVxzKlstIF0/KFxkezEsNX0pXGInLGN0eCxyZS5JKSBpZiBpbnQo
+          eCk+MX0KICAgICAgICByYXRpb3MudXBkYXRlKGludCh4KSBmb3IgeCBpbiByZS5maW5kYWxsKHIn
+          XGIoXGR7MSw1fSlccypbLSBdPyg/OmZvcnx0bylccypbLSBdPzFccysoPzpyZXZlcnNlfHNoYXJl
+          IGNvbnNvbGlkYXRpb24pJyxjdHgscmUuSSkgaWYgaW50KHgpPjEpCiAgICAgICAgZGF0ZXM9W10K
+          ICAgICAgICBmb3IgbSBpbiByZS5maW5kaXRlcihyZicoPzplZmZlY3RpdmUoPzpccysoPzpvbnxh
+          cyBvZnxhdCkpP3xzcGxpdC1hZGp1c3RlZCBiYXNpcyg/OlxzK29uKT98YmVnaW4gdHJhZGluZyg/
+          OlxzK29uKT98bWFya2V0IG9wZW4oPzpccytvbik/KVxzKi57ezAsNjV9fT8oe0RBVEV9KScsY3R4
+          LHJlLkkpOgogICAgICAgICAgICBkPWRhdGVfdmFsdWUobVsxXSk7IGRhdGVzLmFwcGVuZChkKSBp
+          ZiBkIGVsc2UgTm9uZQogICAgICAgIGRhdGVzPXNldChkYXRlcykKICAgICAgICBzdGF0dXM9J01F
+          TlRJT05FRF9SRVZJRVcnCiAgICAgICAgaWYgcmUuc2VhcmNoKHInYmVjYW1lIGVmZmVjdGl2ZXx3
+          YXMgZWZmZWN0ZWR8aGFzIGJlZW4gZWZmZWN0ZWR8Y29tcGxldGVkIHRoZSByZXZlcnNlfGJlZ2Fu
+          IHRyYWRpbmcgb24gYSBzcGxpdCcsY3R4LHJlLkkpOiBzdGF0dXM9J0VGRkVDVElWRV9SRVZJRVcn
+          CiAgICAgICAgZWxpZiByZS5zZWFyY2gocid3aWxsICg/OmJlY29tZSBlZmZlY3RpdmV8YmUgZWZm
+          ZWN0aXZlfGVmZmVjdHxiZWdpbiB0cmFkaW5nfGltcGxlbWVudCl8aXMgc2NoZWR1bGVkIHRvfGVm
+          ZmVjdGl2ZSBhdCcsY3R4LHJlLkkpOiBzdGF0dXM9J1NDSEVEVUxFRF9SRVZJRVcnCiAgICAgICAg
+          ZWxpZiByZS5zZWFyY2gocidhcHByb3ZlZHxhdXRob3JpemVkJyxjdHgscmUuSSk6IHN0YXR1cz0n
+          QVBQUk9WRURfUkVWSUVXJwogICAgICAgIGVsaWYgcmUuc2VhcmNoKHIncHJvcG9zZWR8bWF5IGlt
+          cGxlbWVudHxpbnRlbmRzIHRvIGltcGxlbWVudCcsY3R4LHJlLkkpOiBzdGF0dXM9J1BST1BPU0VE
+          X1JFVklFVycKICAgICAgICBpZiByZS5zZWFyY2gocidjYW5jZWxsZWR8Y2FuY2VsZWR8cG9zdHBv
+          bmVkfHdpbGwgbm90IGltcGxlbWVudCcsY3R4LHJlLkkpOiBzdGF0dXM9J0NBTkNFTExFRF9SRVZJ
+          RVcnCiAgICAgICAgaWYgcmUuc2VhcmNoKHInYmV0d2VlbnxyYW5naW5nIGZyb218cmFuZ2Ugb2Z8
+          dXAgdG8nLGN0eCxyZS5JKTogcmF0aW9zPXNldCgpCiAgICAgICAgY2FuZGlkYXRlcy5hcHBlbmQo
+          ZGljdChyZXZlcnNlX3NwbGl0X3N0YXR1cz1zdGF0dXMsc3BsaXRfcmF0aW89ZicxOntuZXh0KGl0
+          ZXIocmF0aW9zKSl9JyBpZiBsZW4ocmF0aW9zKT09MSBlbHNlIE5vbmUsc3BsaXRfZGF0ZT1uZXh0
+          KGl0ZXIoZGF0ZXMpKS5pc29mb3JtYXQoKSBpZiBsZW4oZGF0ZXMpPT0xIGVsc2UgTm9uZSxzcGxp
+          dF9ldmlkZW5jZT1jdHhbOjEwMDBdKSkKICAgIGlmIG5vdCBjYW5kaWRhdGVzOiByZXR1cm4gZGlj
+          dChyZXZlcnNlX3NwbGl0X21lbnRpb25lZD1GYWxzZSxyZXZlcnNlX3NwbGl0X3N0YXR1cz0nTk9U
+          X01FTlRJT05FRCcsc3BsaXRfcmF0aW89Tm9uZSxzcGxpdF9kYXRlPU5vbmUpCiAgICBjb25jcmV0
+          ZT1bYyBmb3IgYyBpbiBjYW5kaWRhdGVzIGlmIGNbJ3JldmVyc2Vfc3BsaXRfc3RhdHVzJ10gaW4g
+          eydFRkZFQ1RJVkVfUkVWSUVXJywnU0NIRURVTEVEX1JFVklFVycsJ0NBTkNFTExFRF9SRVZJRVcn
+          fV0KICAgIHBvb2w9Y29uY3JldGUgb3IgY2FuZGlkYXRlcwogICAga2V5cz17KGNbJ3JldmVyc2Vf
+          c3BsaXRfc3RhdHVzJ10sY1snc3BsaXRfcmF0aW8nXSxjWydzcGxpdF9kYXRlJ10pIGZvciBjIGlu
+          IHBvb2x9CiAgICBiZXN0PXBvb2xbMF0gaWYgbGVuKGtleXMpPT0xIGVsc2UgZGljdChyZXZlcnNl
+          X3NwbGl0X3N0YXR1cz0nQ09ORkxJQ1RfUkVWSUVXJyxzcGxpdF9yYXRpbz1Ob25lLHNwbGl0X2Rh
+          dGU9Tm9uZSxzcGxpdF9ldmlkZW5jZT0nTXVsdGlwbGUgc3BsaXQgZGVzY3JpcHRpb25zJykKICAg
+          IHJldHVybiBkaWN0KHJldmVyc2Vfc3BsaXRfbWVudGlvbmVkPVRydWUsKipiZXN0KQoKZGVmIGFu
+          YWx5emUodGV4dCx0b2RheT1UT0RBWSk6CiAgICB0ZXh0PW5vcm0odGV4dCk7IHNzPXNlbnRlbmNl
+          cyh0ZXh0KTsgcmVsZXZhbnQ9W10KICAgIGZvciBpLHMgaW4gZW51bWVyYXRlKHNzKToKICAgICAg
+          ICBpZiByZS5zZWFyY2goQklELHMscmUuSSk6CiAgICAgICAgICAgIGN0eD0nICcuam9pbihzc1tt
+          YXgoMCxpLTEpOmkrM10pCiAgICAgICAgICAgIGlmIHJlLnNlYXJjaChET0xMQVIsY3R4LHJlLkkp
+          IG9yIHJlLnNlYXJjaChSVUxFLGN0eCxyZS5JKTogcmVsZXZhbnQuYXBwZW5kKGkpCiAgICBpZiBu
+          b3QgcmVsZXZhbnQ6IHJldHVybiBOb25lCiAgICBpbmRpY2VzPXNvcnRlZCh7aiBmb3IgaSBpbiBy
+          ZWxldmFudCBmb3IgaiBpbiByYW5nZShtYXgoMCxpLTEpLG1pbihsZW4oc3MpLGkrNCkpfSkKICAg
+          IGRhdGVzPVtdOyB0ZXJtaW5hbD1bXTsgcGVuZGluZ19leHRlbnNpb249RmFsc2UKICAgIGZvciBp
+          IGluIGluZGljZXM6CiAgICAgICAgcz1zc1tpXTsgY3R4PScgJy5qb2luKHNzW21heCgwLGktMSk6
+          aSsyXSk7IGdyYW50ZWQ9Ym9vbChyZS5zZWFyY2goR1JBTlQscyxyZS5JKSkgYW5kIG5vdCBib29s
+          KHJlLnNlYXJjaChyJ25vdCAoPzpiZWVuICk/Z3JhbnRlZHxpZiBncmFudGVkfG1heSBiZSBncmFu
+          dGVkfHJlcXVlc3RlZCBhbiBleHRlbnNpb258c3ViamVjdCB0byBhcHByb3ZhbCcscyxyZS5JKSkK
+          ICAgICAgICBpZiByZS5zZWFyY2gocidleHRlbnNpb258YWRkaXRpb25hbCAxODB8c2Vjb25kIGNv
+          bXBsaWFuY2UgcGVyaW9kJyxzLHJlLkkpIGFuZCBub3QgZ3JhbnRlZDogcGVuZGluZ19leHRlbnNp
+          b249VHJ1ZQogICAgICAgIGZvciBtIGluIHJlLmZpbmRpdGVyKHJmJyg/OnVudGlsfHRocm91Z2h8
+          bm8gbGF0ZXIgdGhhbnxkZWFkbGluZSAoPzpvZnxpcyl8ZXhwaXJlcz8gb258ZW5kaW5nIG9ufGVu
+          ZHMgb258Y29tcGxpYW5jZSBkYXRlIG9mfGJ5fG9uIG9yIGJlZm9yZSlccysoe0RBVEV9KScscyxy
+          ZS5JKToKICAgICAgICAgICAgZD1kYXRlX3ZhbHVlKG1bMV0pOyBiZWZvcmU9c1ttYXgoMCxtLnN0
+          YXJ0KCktMTgwKTptLnN0YXJ0KCldOyBhZnRlcj1zW20uZW5kKCk6bS5lbmQoKSsxODBdCiAgICAg
+          ICAgICAgIGlmIG5vdCBkIG9yIG5vdCB0b2RheS1kdC50aW1lZGVsdGEoZGF5cz03MzApPD1kPD10
+          b2RheStkdC50aW1lZGVsdGEoZGF5cz03MzApOiBjb250aW51ZQogICAgICAgICAgICBpZiBub3Qg
+          cmUuc2VhcmNoKHInY29tcGxpYW5jZXxncmFjZSBwZXJpb2R8MTgwLmNhbGVuZGFyLmRheXxtaW5p
+          bXVtIGJpZCcscyxyZS5JKTogY29udGludWUKICAgICAgICAgICAgaWYgcmUuc2VhcmNoKHInYXBw
+          ZWFsfGhlYXJpbmcgcmVxdWVzdHxzdWJtaXQgKD86YXxpdHMpIHBsYW58cmV2ZXJzZSBzcGxpdCBl
+          ZmZlY3RpdmUnLGJlZm9yZVstODA6XSsnICcrYWZ0ZXJbOjUwXSxyZS5JKTogY29udGludWUKICAg
+          ICAgICAgICAgaHlwb3RoZXRpY2FsPWJvb2wocmUuc2VhcmNoKHInaWYgKD86Z3JhbnRlZHxhcHBy
+          b3ZlZCl8bWF5ICg/OmJlfHJlY2VpdmV8aGF2ZSl8d291bGQgaGF2ZXxyZXF1ZXN0ZWR8cHJvcG9z
+          ZWR8c3ViamVjdCB0bycsYmVmb3JlLHJlLkkpKQogICAgICAgICAgICBvbGQ9Ym9vbChyZS5zZWFy
+          Y2gocidvcmlnaW5hbCg/Omx5KT98aW5pdGlhbCg/Omx5KT98cHJldmlvdXMoPzpseSk/fHByaW9y
+          IGRlYWRsaW5lJyxiZWZvcmUscmUuSSkpCiAgICAgICAgICAgIHJhbms9MyBpZiBncmFudGVkIGFu
+          ZCBub3QgaHlwb3RoZXRpY2FsIGVsc2UgMCBpZiBoeXBvdGhldGljYWwgZWxzZSAxIGlmIG9sZCBl
+          bHNlIDIKICAgICAgICAgICAgZGF0ZXMuYXBwZW5kKGRpY3QoZGF0ZT1kLmlzb2Zvcm1hdCgpLHJh
+          bms9cmFuayxldmlkZW5jZT1zWzoxMjAwXSkpCiAgICAgICAgZm9yIHBhdHRlcm4sc3RhdHVzIGlu
+          IFsoUkVHQUlOLCdSRUdBSU5FRF9SRVZJRVcnKSwoREVMSVNULCdERUxJU1RJTkdfUkVWSUVXJyld
+          OgogICAgICAgICAgICBpZiByZS5zZWFyY2gocGF0dGVybixzLHJlLkkpIGFuZCBub3QgcmUuc2Vh
+          cmNoKHInXGIoPzppZnxtYXl8Y291bGR8bWlnaHR8d291bGR8bm90IHlldHxoYXMgbm90fGhhdmUg
+          bm90KVxiJyxzLHJlLkkpOiB0ZXJtaW5hbC5hcHBlbmQoKHN0YXR1cyxzKSkKICAgIGVsaWdpYmxl
+          PVt4IGZvciB4IGluIGRhdGVzIGlmIHhbJ3JhbmsnXT4wXTsgYmVzdF9yYW5rPW1heCgoeFsncmFu
+          ayddIGZvciB4IGluIGVsaWdpYmxlKSxkZWZhdWx0PTApCiAgICBiZXN0X2RhdGVzPXt4WydkYXRl
+          J10gZm9yIHggaW4gZWxpZ2libGUgaWYgeFsncmFuayddPT1iZXN0X3Jhbmt9OyBkZWFkbGluZT1u
+          ZXh0KGl0ZXIoYmVzdF9kYXRlcykpIGlmIGxlbihiZXN0X2RhdGVzKT09MSBlbHNlIE5vbmUKICAg
+          IGRheXM9KGR0LmRhdGUuZnJvbWlzb2Zvcm1hdChkZWFkbGluZSktdG9kYXkpLmRheXMgaWYgZGVh
+          ZGxpbmUgZWxzZSBOb25lCiAgICBzdGF0ZXM9e3hbMF0gZm9yIHggaW4gdGVybWluYWx9CiAgICBz
+          dGF0dXM9J01BTlVBTF9SRVZJRVcnCiAgICBpZiBsZW4oc3RhdGVzKT09MSBhbmQgbm90IChkZWFk
+          bGluZSBhbmQgZGF5cz49MCk6IHN0YXR1cz1uZXh0KGl0ZXIoc3RhdGVzKSkKICAgIGVsaWYgc3Rh
+          dGVzOiBzdGF0dXM9J01BTlVBTF9SRVZJRVcnCiAgICBlbGlmIGRheXMgaXMgbm90IE5vbmU6IHN0
+          YXR1cz0nRVhQSVJFRF9SRVZJRVcnIGlmIGRheXM8MCBlbHNlICdERUFETElORV9DQU5ESURBVEUn
+          IGlmIGRheXM8PTMwIGVsc2UgJ0xBVEVSX0RFQURMSU5FJwogICAgcmV0dXJuIGRpY3QoY2xhc3Np
+          ZmljYXRpb249c3RhdHVzLGRlYWRsaW5lPWRlYWRsaW5lLGRheXNfcmVtYWluaW5nPWRheXMsY2Fu
+          ZGlkYXRlX2RhdGVzPXNvcnRlZCh7eFsnZGF0ZSddIGZvciB4IGluIGRhdGVzfSksZGF0ZV9ldmlk
+          ZW5jZT1kYXRlcyxleHRlbnNpb25fbWVudGlvbmVkPXBlbmRpbmdfZXh0ZW5zaW9uIG9yIGJlc3Rf
+          cmFuaz09MyxleHRlbnNpb25fZ3JhbnRlZD1iZXN0X3Jhbms9PTMscmVxdWlyZWRfcHJpY2U9MS4w
+          LHJlZ2FpbmVkX21lbnRpb25lZD0nUkVHQUlORURfUkVWSUVXJyBpbiBzdGF0ZXMsZGVsaXN0aW5n
+          X21lbnRpb25lZD0nREVMSVNUSU5HX1JFVklFVycgaW4gc3RhdGVzLGRlbGlzdGluZ193YXJuaW5n
+          PWJvb2wocmUuc2VhcmNoKHInbWF5IGJlIGRlbGlzdGVkfGNvdWxkIGJlIGRlbGlzdGVkfHN1Ympl
+          Y3QgdG8gZGVsaXN0aW5nJyx0ZXh0LHJlLkkpKSxpdGVtXzMwMT1ib29sKHJlLnNlYXJjaChyJ2l0
+          ZW1ccyszXC4wMVxiJyx0ZXh0LHJlLkkpKSxldmlkZW5jZT0obmV4dCgoeFsnZXZpZGVuY2UnXSBm
+          b3IgeCBpbiBkYXRlcyBpZiB4WydkYXRlJ109PWRlYWRsaW5lKSxOb25lKSBvciAodGVybWluYWxb
+          MF1bMV0gaWYgdGVybWluYWwgZWxzZSBzc1tyZWxldmFudFswXV0pKVs6MTUwMF0sdmVyaWZpZWQ9
+          RmFsc2UsKipzcGxpdF9kZXRhaWxzKHRleHQpKQoKZGVmIHNlY3VyaXR5X2NsYXNzZXMoc291cCk6
+          CiAgICBmb3VuZD17fQogICAgZm9yIHRhYmxlIGluIHNvdXAuZmluZF9hbGwoJ3RhYmxlJyk6CiAg
+          ICAgICAgaWYgbm90IHJlLnNlYXJjaChyJ3RyYWRpbmcgc3ltYm9sfHRpdGxlIG9mIGVhY2ggY2xh
+          c3MnLHRhYmxlLmdldF90ZXh0KCcgJyxzdHJpcD1UcnVlKSxyZS5JKTogY29udGludWUKICAgICAg
+          ICBmb3IgdHIgaW4gdGFibGUuZmluZF9hbGwoJ3RyJyk6CiAgICAgICAgICAgIGNlbGxzPVtub3Jt
+          KGMuZ2V0X3RleHQoJyAnLHN0cmlwPVRydWUpKSBmb3IgYyBpbiB0ci5maW5kX2FsbChbJ3RkJywn
+          dGgnXSxyZWN1cnNpdmU9RmFsc2UpXQogICAgICAgICAgICBjZWxscz1bYyBmb3IgYyBpbiBjZWxs
+          cyBpZiBjXQogICAgICAgICAgICBpZiBsZW4oY2VsbHMpPj0zIGFuZCByZS5mdWxsbWF0Y2gocidb
+          QS1aXVtBLVowLTkuXC1dezAsMTJ9JyxjZWxsc1sxXSk6IGZvdW5kW2NlbGxzWzFdXT1jZWxsc1sw
+          XQogICAgZm9yIHRhZyBpbiBzb3VwLmZpbmRfYWxsKGxhbWJkYSB0OiB0Lm5hbWUgYW5kIHQubmFt
+          ZS5sb3dlcigpLmVuZHN3aXRoKCdub25udW1lcmljJykpOgogICAgICAgIGlmIHN0cih0YWcuZ2V0
+          KCduYW1lJywnJykpLmxvd2VyKCkuZW5kc3dpdGgoJzp0cmFkaW5nc3ltYm9sJyk6CiAgICAgICAg
+          ICAgIHN5bWJvbD1ub3JtKHRhZy5nZXRfdGV4dCgpKTsgY29udGV4dD10YWcuZ2V0KCdjb250ZXh0
+          cmVmJyk7IHRpdGxlcz1bbm9ybSh4LmdldF90ZXh0KCkpIGZvciB4IGluIHNvdXAuZmluZF9hbGwo
+          bGFtYmRhIHQ6IHN0cih0LmdldCgnbmFtZScsJycpKS5sb3dlcigpLmVuZHN3aXRoKCc6c2VjdXJp
+          dHkxMmJ0aXRsZScpIGFuZCB0LmdldCgnY29udGV4dHJlZicpPT1jb250ZXh0KV0KICAgICAgICAg
+          ICAgaWYgbGVuKHNldCh0aXRsZXMpKT09MSBhbmQgc3ltYm9sOiBmb3VuZFtzeW1ib2xdPXRpdGxl
+          c1swXQogICAgcmV0dXJuIGZvdW5kCgpkZWYgc2VjdXJpdHlfa2luZCh0aXRsZSk6CiAgICBpZiBy
+          ZS5zZWFyY2gocidcYndhcnJhbnRzP1xifFxicmlnaHRzP1xifFxidW5pdHM/XGJ8XGJwcmVmZXJy
+          ZWRcYnxcYm5vdGVzP1xifFxiYm9uZHM/XGInLHRpdGxlLHJlLkkpOiByZXR1cm4gJ0VYQ0xVREVE
+          JwogICAgaWYgcmUuc2VhcmNoKHInY29tbW9uICg/OnN0b2NrfHNoYXJlcyl8b3JkaW5hcnkgc2hh
+          cmVzfGFtZXJpY2FuIGRlcG9zaXRhcnkgKD86c2hhcmVzfHJlY2VpcHRzKScsdGl0bGUscmUuSSk6
+          IHJldHVybiAnQ09NTU9OJwogICAgcmV0dXJuICdVTktOT1dOJwoKZGVmIGZyZXNobmVzcyhzdGFt
+          cCxub3csY2FsKToKICAgIGlmIHN0YW1wLnR6aW5mbyBpcyBOb25lIG9yIHN0YW1wPm5vdytkdC50
+          aW1lZGVsdGEoc2Vjb25kcz02MCk6IHJldHVybiAnSU5WQUxJRF9USU1FU1RBTVAnCiAgICBsb2Nh
+          bD1ub3cuYXN0aW1lem9uZShOWSk7IGRheT1sb2NhbC5kYXRlKCk7IHNkPXN0YW1wLmFzdGltZXpv
+          bmUoTlkpLmRhdGUoKQogICAgc2Vzc2lvbj1jYWwuZGF0ZV90b19zZXNzaW9uKHN0cihkYXkpLGRp
+          cmVjdGlvbj0ncHJldmlvdXMnKQogICAgb3A9Y2FsLnNlc3Npb25fb3BlbihzZXNzaW9uKS50b19w
+          eWRhdGV0aW1lKCk7IGNsb3NlPWNhbC5zZXNzaW9uX2Nsb3NlKHNlc3Npb24pLnRvX3B5ZGF0ZXRp
+          bWUoKQogICAgaWYgb3A8PW5vdzxjbG9zZTogcmV0dXJuICdMSVZFX1JFQ0VOVCcgaWYgc3RhbXA+
+          PW9wIGFuZCBub3ctc3RhbXA8PWR0LnRpbWVkZWx0YShtaW51dGVzPTE1KSBlbHNlICdTVEFMRScK
+          ICAgIGlmIG5vdzxvcDoKICAgICAgICBzZXNzaW9uPWNhbC5wcmV2aW91c19zZXNzaW9uKHNlc3Np
+          b24pOyBjbG9zZT1jYWwuc2Vzc2lvbl9jbG9zZShzZXNzaW9uKS50b19weWRhdGV0aW1lKCkKICAg
+          IGlmIGNhbC5pc19zZXNzaW9uKHN0cihkYXkpKSBhbmQgc2Q9PWRheSBhbmQgZHQudGltZSg0KTw9
+          c3RhbXAuYXN0aW1lem9uZShOWSkudGltZSgpPGR0LnRpbWUoMjApIGFuZCBub3ctc3RhbXA8PWR0
+          LnRpbWVkZWx0YShtaW51dGVzPTE1KTogcmV0dXJuICdFWFRFTkRFRF9SRUNFTlQnCiAgICBpZiBj
+          bG9zZS1kdC50aW1lZGVsdGEobWludXRlcz0xNSk8PXN0YW1wPD1jbG9zZStkdC50aW1lZGVsdGEo
+          bWludXRlcz0xKTogcmV0dXJuICdMQVNUX1NFU1NJT05fQ0xPU0UnCiAgICByZXR1cm4gJ1NUQUxF
+          JwoKU0VTU0lPTj1yZXF1ZXN0cy5TZXNzaW9uKCkKZGVmIHNlY191cmwodXJsKToKICAgIHA9dXJs
+          cGFyc2UodXJsKTsgcmV0dXJuIHAuc2NoZW1lPT0naHR0cHMnIGFuZCBwLmhvc3RuYW1lIGluIHsn
+          d3d3LnNlYy5nb3YnLCdzZWMuZ292JywnZGF0YS5zZWMuZ292JywnZWZ0cy5zZWMuZ292J30KZGVm
+          IHJlcXVlc3QodXJsLHBhcmFtcz1Ob25lLGhlYWRlcnM9Tm9uZSxzZWM9VHJ1ZSk6CiAgICBpZiBz
+          ZWMgYW5kIG5vdCBzZWNfdXJsKHVybCk6IHJhaXNlIFZhbHVlRXJyb3IoJ0ludmFsaWQgU0VDIFVS
+          TCcpCiAgICBpZiBub3Qgc2VjIGFuZCB1cmxwYXJzZSh1cmwpLmhvc3RuYW1lIG5vdCBpbiB7J2Rh
+          dGEuYWxwYWNhLm1hcmtldHMnLCdwYXBlci1hcGkuYWxwYWNhLm1hcmtldHMnfTogcmFpc2UgVmFs
+          dWVFcnJvcignSW52YWxpZCBBbHBhY2EgVVJMJykKICAgIGxhc3Q9J3Vua25vd24nCiAgICBmb3Ig
+          YXR0ZW1wdCBpbiByYW5nZSg0KToKICAgICAgICBpZiBzZWM6IHRpbWUuc2xlZXAoLjI1KQogICAg
+          ICAgIHRyeToKICAgICAgICAgICAgcj1TRVNTSU9OLmdldCh1cmwscGFyYW1zPXBhcmFtcyxoZWFk
+          ZXJzPWhlYWRlcnMsdGltZW91dD0oMTAsMzUpLGFsbG93X3JlZGlyZWN0cz1GYWxzZSkKICAgICAg
+          ICAgICAgaWYgci5zdGF0dXNfY29kZT09MjAwOiByZXR1cm4gcgogICAgICAgICAgICBsYXN0PWYn
+          SFRUUCB7ci5zdGF0dXNfY29kZX0nCiAgICAgICAgICAgIGlmIHIuc3RhdHVzX2NvZGUgbm90IGlu
+          IHs0MjksNTAwLDUwMiw1MDMsNTA0LDQwOH06IGJyZWFrCiAgICAgICAgICAgIGRlbGF5PXIuaGVh
+          ZGVycy5nZXQoJ1JldHJ5LUFmdGVyJywnJyk7IGRlbGF5PW1pbig2MCxpbnQoZGVsYXkpKSBpZiBk
+          ZWxheS5pc2RpZ2l0KCkgZWxzZSAyKiphdHRlbXB0CiAgICAgICAgZXhjZXB0IHJlcXVlc3RzLlJl
+          cXVlc3RFeGNlcHRpb24gYXMgZTogbGFzdD10eXBlKGUpLl9fbmFtZV9fOyBkZWxheT0yKiphdHRl
+          bXB0CiAgICAgICAgaWYgYXR0ZW1wdDwzOiBTVEFUU1snaHR0cF9yZXRyaWVzJ10rPTE7IHRpbWUu
+          c2xlZXAoZGVsYXkpCiAgICByYWlzZSBSdW50aW1lRXJyb3IobGFzdCkKZGVmIGZhaWx1cmUoc3Rh
+          Z2Usa2V5LGVycm9yKToKICAgIFNUQVRTWydlcnJvcnMnXSs9MTsgRkFJTFVSRVMuYXBwZW5kKGRp
+          Y3Qoc3RhZ2U9c3RhZ2Usa2V5PXN0cihrZXkpLGVycm9yPXN0cihlcnJvcilbOjI1MF0pKTsgcHJp
+          bnQoJ0VSUk9SJyxzdGFnZSxrZXksc3RyKGVycm9yKVs6MTIwXSxmbHVzaD1UcnVlKQpkZWYgYWRk
+          X2ZpbGluZyhjaWssYWNjLGRhdGUsZm9ybSxzb3VyY2UscHJpbWFyeT1Ob25lKToKICAgIGNpaz1z
+          dHIoY2lrKS5sc3RyaXAoJzAnKTsgYWNjPXN0cihhY2MpCiAgICBpZiBjaWsgbm90IGluIERJUkVD
+          VE9SWSBvciBmb3JtIG5vdCBpbiBGT1JNUyBvciBub3QgcmUuZnVsbG1hdGNoKHInXGR7MTB9LVxk
+          ezJ9LVxkezZ9JyxhY2MpOiByZXR1cm4KICAgIHRyeTogZD1kdC5kYXRlLmZyb21pc29mb3JtYXQo
+          ZGF0ZSkKICAgIGV4Y2VwdCAoVmFsdWVFcnJvcixUeXBlRXJyb3IpOiByZXR1cm4KICAgIGlmIG5v
+          dCBDVVRPRkY8PWQ8PVRPREFZOiByZXR1cm4KICAgIGtleT1jaWsrJzonK2FjYzsgYmFzZT1mJ2h0
+          dHBzOi8vd3d3LnNlYy5nb3YvQXJjaGl2ZXMvZWRnYXIvZGF0YS97Y2lrfS97YWNjLnJlcGxhY2Uo
+          Ii0iLCIiKX0vJwogICAgaWYga2V5IG5vdCBpbiBGSUxJTkdTOiBGSUxJTkdTW2tleV09ZGljdChr
+          ZXk9a2V5LGNpaz1jaWssYWNjZXNzaW9uPWFjYyxkYXRlPWRhdGUsdHlwZT1mb3JtLHNvdXJjZT1z
+          b3VyY2UsdXJsPWJhc2UrYWNjKyctaW5kZXguaHRtJyxwcmltYXJ5PXByaW1hcnkpCiAgICBlbGlm
+          IHByaW1hcnk6IEZJTElOR1Nba2V5XVsncHJpbWFyeSddPXByaW1hcnkKCmRlZiBzZWFyY2hfd2lu
+          ZG93KHF1ZXJ5LHN0YXJ0LGVuZCk6CiAgICBTVEFUU1snaGlzdG9yaWNhbF9xdWVyaWVzJ10rPTEK
+          ICAgIGZvciBvZmZzZXQgaW4gcmFuZ2UoMCwxMDAwLDEwMCk6CiAgICAgICAgdHJ5OgogICAgICAg
+          ICAgICBkYXRhPXJlcXVlc3QoJ2h0dHBzOi8vZWZ0cy5zZWMuZ292L0xBVEVTVC9zZWFyY2gtaW5k
+          ZXgnLGRpY3QocT0nIicrcXVlcnkrJyInLGRhdGVSYW5nZT0nY3VzdG9tJyxzdGFydGR0PXN0YXJ0
+          Lmlzb2Zvcm1hdCgpLGVuZGR0PWVuZC5pc29mb3JtYXQoKSxmb3Jtcz0nLCcuam9pbihzb3J0ZWQo
+          Rk9STVMpKSwqKnsnZnJvbSc6b2Zmc2V0LCdzaXplJzoxMDB9KSkuanNvbigpWydoaXRzJ107IGhp
+          dHM9ZGF0YVsnaGl0cyddOyBTVEFUU1snc2VhcmNoX3BhZ2VzJ10rPTE7IFNUQVRTWydyYXdfc2Vh
+          cmNoX2hpdHMnXSs9bGVuKGhpdHMpCiAgICAgICAgICAgIGZvciBoaXQgaW4gaGl0czoKICAgICAg
+          ICAgICAgICAgIHNyYz1oaXQuZ2V0KCdfc291cmNlJyx7fSk7IGZvcm1zPXNyYy5nZXQoJ3Jvb3Rf
+          Zm9ybXMnKSBvciBzcmMuZ2V0KCdmb3JtJykgb3IgW107IGZvcm1zPVtmb3Jtc10gaWYgaXNpbnN0
+          YW5jZShmb3JtcyxzdHIpIGVsc2UgZm9ybXM7IGZvcm09bmV4dCgoZiBmb3IgZiBpbiBmb3JtcyBp
+          ZiBmIGluIEZPUk1TKSxOb25lKQogICAgICAgICAgICAgICAgYWNjPXNyYy5nZXQoJ2Fkc2gnKSBv
+          ciBoaXQuZ2V0KCdfaWQnLCcnKS5zcGxpdCgnOicpWzBdCiAgICAgICAgICAgICAgICBmb3IgY2lr
+          IGluIHNyYy5nZXQoJ2Npa3MnKSBvciBbXTogYWRkX2ZpbGluZyhjaWssYWNjLHNyYy5nZXQoJ2Zp
+          bGVfZGF0ZScpLGZvcm0sJ0hJU1RPUklDQUwnKQogICAgICAgICAgICBpZiBsZW4oaGl0cyk8MTAw
+          OiByZXR1cm4KICAgICAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6IGZhaWx1cmUoJ3NlYXJjaCcs
+          Zid7cXVlcnl9OntzdGFydH06e2VuZH06e29mZnNldH0nLGUpOyByZXR1cm4KICAgIGlmIHN0YXJ0
+          PGVuZDoKICAgICAgICBtaWQ9c3RhcnQrKGVuZC1zdGFydCkvLzI7IHNlYXJjaF93aW5kb3cocXVl
+          cnksc3RhcnQsbWlkKTsgc2VhcmNoX3dpbmRvdyhxdWVyeSxtaWQrZHQudGltZWRlbHRhKGRheXM9
+          MSksZW5kKQogICAgZWxzZTogU1RBVFNbJ3NlYXJjaF90cnVuY2F0ZWQnXSs9MQoKZGVmIGdldF9k
+          b2N1bWVudHMoZik6CiAgICBwYWdlPUJlYXV0aWZ1bFNvdXAocmVxdWVzdChmWyd1cmwnXSkudGV4
+          dCwnaHRtbC5wYXJzZXInKTsgZm91bmQ9W10KICAgIGZvciB0ciBpbiBwYWdlLmZpbmRfYWxsKCd0
+          cicpOgogICAgICAgIGNlbGxzPXRyLmZpbmRfYWxsKCd0ZCcpCiAgICAgICAgaWYgbGVuKGNlbGxz
+          KTw0OiBjb250aW51ZQogICAgICAgIGZvcm09Y2VsbHNbM10uZ2V0X3RleHQoc3RyaXA9VHJ1ZSk7
+          IGE9Y2VsbHNbMl0uZmluZCgnYScpCiAgICAgICAgaWYgbm90IGEgb3Igbm90IChmb3JtIGluIEZP
+          Uk1TIG9yIGZvcm0uc3RhcnRzd2l0aCgoJ0VYLTk5JywnRVgtMycpKSk6IGNvbnRpbnVlCiAgICAg
+          ICAgaHJlZj1hLmdldCgnaHJlZicsJycpOyBocmVmPXBhcnNlX3FzKHVybHBhcnNlKGhyZWYpLnF1
+          ZXJ5KS5nZXQoJ2RvYycsW2hyZWZdKVswXTsgdXJsPXVybGpvaW4oZlsndXJsJ10saHJlZikKICAg
+          ICAgICBpZiBzZWNfdXJsKHVybCk6IGZvdW5kLmFwcGVuZCgoMCBpZiBmb3JtIGluIEZPUk1TIGVs
+          c2UgMSBpZiBmb3JtLnN0YXJ0c3dpdGgoJ0VYLTk5JykgZWxzZSAyLHVybCkpCiAgICBpZiBmLmdl
+          dCgncHJpbWFyeScpOgogICAgICAgIHVybD11cmxqb2luKGZbJ3VybCddLGZbJ3ByaW1hcnknXSkK
+          ICAgICAgICBpZiBzZWNfdXJsKHVybCk6IGZvdW5kLmFwcGVuZCgoMCx1cmwpKQogICAgdXJscz1s
+          aXN0KGRpY3QuZnJvbWtleXModSBmb3IgXyx1IGluIHNvcnRlZChmb3VuZCkpKQogICAgaWYgbGVu
+          KHVybHMpPjEyOiBTVEFUU1snZG9jdW1lbnRfdHJ1bmNhdGVkJ10rPTEKICAgIHJldHVybiB1cmxz
+          WzoxMl0KCmRlZiBzY2FuKGYpOgogICAga2V5PWZbJ2tleSddOyBjaWs9ZlsnY2lrJ10KICAgIGlm
+          IGtleSBpbiBTQ0FOTkVEOiByZXR1cm4KICAgIFNUQVRTWydzY2FubmVkJ10rPTE7IGNoZWNrcz1b
+          XTsgaW5jb21wbGV0ZT1GYWxzZQogICAgdHJ5OiB1cmxzPWdldF9kb2N1bWVudHMoZikKICAgIGV4
+          Y2VwdCBFeGNlcHRpb24gYXMgZTogZmFpbHVyZSgnaW5kZXgnLGtleSxlKTsgUEVORElOR1trZXld
+          PWY7IHJldHVybgogICAgaWYgbm90IHVybHM6IGZhaWx1cmUoJ2RvY3VtZW50cycsa2V5LCdObyBz
+          dXBwb3J0ZWQgZG9jdW1lbnRzJyk7IFBFTkRJTkdba2V5XT1mOyByZXR1cm4KICAgIGZvciB1cmwg
+          aW4gdXJsczoKICAgICAgICB0cnk6CiAgICAgICAgICAgIHNvdXA9QmVhdXRpZnVsU291cChyZXF1
+          ZXN0KHVybCkudGV4dCwnaHRtbC5wYXJzZXInKTsgU1RBVFNbJ2RvY3VtZW50c19yZWFkJ10rPTEK
+          ICAgICAgICAgICAgZm9yIHRpY2tlcix0aXRsZSBpbiBzZWN1cml0eV9jbGFzc2VzKHNvdXApLml0
+          ZW1zKCk6CiAgICAgICAgICAgICAgICBpZiB0aWNrZXIgbm90IGluIENMQVNTRVNbY2lrXSBvciBm
+          WydkYXRlJ10+PUNMQVNTRVNbY2lrXVt0aWNrZXJdWzBdOiBDTEFTU0VTW2Npa11bdGlja2VyXT0o
+          ZlsnZGF0ZSddLHRpdGxlKQogICAgICAgICAgICB0eHQ9c291cC5nZXRfdGV4dCgnICcsc3RyaXA9
+          VHJ1ZSk7IHJlc3VsdD1hbmFseXplKHR4dCkKICAgICAgICAgICAgaWYgcmVzdWx0OiBjaGVja3Mu
+          YXBwZW5kKGRpY3QocmVzdWx0LGV2aWRlbmNlX3VybD11cmwpKQogICAgICAgICAgICBlbGlmIHJl
+          LnNlYXJjaChTUExJVCx0eHQscmUuSSk6CiAgICAgICAgICAgICAgICBzcGxpdD1zcGxpdF9kZXRh
+          aWxzKG5vcm0odHh0KSkKICAgICAgICAgICAgICAgIGlmIHNwbGl0WydyZXZlcnNlX3NwbGl0X3N0
+          YXR1cyddIGluIHsnU0NIRURVTEVEX1JFVklFVycsJ0VGRkVDVElWRV9SRVZJRVcnLCdDQU5DRUxM
+          RURfUkVWSUVXJ306IGNoZWNrcy5hcHBlbmQoZGljdChzcGxpdCxjbGFzc2lmaWNhdGlvbj0nU1BM
+          SVRfT05MWScsZGVhZGxpbmU9Tm9uZSxkYXlzX3JlbWFpbmluZz1Ob25lLGV2aWRlbmNlX3VybD11
+          cmwpKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZTogaW5jb21wbGV0ZT1UcnVlOyBmYWls
+          dXJlKCdkb2N1bWVudCcsdXJsLGUpCiAgICBpZiBpbmNvbXBsZXRlOiBQRU5ESU5HW2tleV09Zgog
+          ICAgZWxzZTogU0NBTk5FRC5hZGQoa2V5KTsgUEVORElORy5wb3Aoa2V5LE5vbmUpCiAgICBpZiBj
+          aGVja3M6CiAgICAgICAgRVZFTlRTW2Npa10uYXBwZW5kKGRpY3QoZixjaGVja3M9Y2hlY2tzLGlu
+          Y29tcGxldGU9aW5jb21wbGV0ZSkpOyBTVEFUU1snbWF0Y2hlZF9maWxpbmdzJ10rPTEKCmRlZiBt
+          ZXJnZV9ldmVudHMoZXZlbnRzLHRvZGF5PVRPREFZKToKICAgIG9yZGVyZWQ9c29ydGVkKGV2ZW50
+          cyxrZXk9bGFtYmRhIGY6KGZbJ2RhdGUnXSxmWydhY2Nlc3Npb24nXSkscmV2ZXJzZT1UcnVlKQog
+          ICAgYnlfZGF5PWRlZmF1bHRkaWN0KGxpc3QpOyBzcGxpdHM9W10KICAgIGZvciBmIGluIG9yZGVy
+          ZWQ6CiAgICAgICAgZm9yIGMgaW4gZlsnY2hlY2tzJ106CiAgICAgICAgICAgIHJvdz1kaWN0KGMs
+          ZmlsaW5nX2RhdGU9ZlsnZGF0ZSddLGFjY2Vzc2lvbj1mWydhY2Nlc3Npb24nXSx1cmw9ZlsndXJs
+          J10sZm9ybT1mWyd0eXBlJ10pCiAgICAgICAgICAgIGlmIGMuZ2V0KCdyZXZlcnNlX3NwbGl0X21l
+          bnRpb25lZCcpOiBzcGxpdHMuYXBwZW5kKHJvdykKICAgICAgICAgICAgaWYgY1snY2xhc3NpZmlj
+          YXRpb24nXSE9J1NQTElUX09OTFknOiBieV9kYXlbZlsnZGF0ZSddXS5hcHBlbmQocm93KQogICAg
+          aWYgbm90IGJ5X2RheTogcmV0dXJuIE5vbmUKICAgIGJlc3Q9Tm9uZTsgbmV3ZXJfdW5jZXJ0YWlu
+          PUZhbHNlCiAgICBmb3IgZGF5LHJvd3MgaW4gc29ydGVkKGJ5X2RheS5pdGVtcygpLHJldmVyc2U9
+          VHJ1ZSk6CiAgICAgICAgZGVjaXNpdmU9W3IgZm9yIHIgaW4gcm93cyBpZiByWydjbGFzc2lmaWNh
+          dGlvbiddIT0nTUFOVUFMX1JFVklFVyddCiAgICAgICAgaWYgbm90IGRlY2lzaXZlOiBuZXdlcl91
+          bmNlcnRhaW49VHJ1ZTsgY29udGludWUKICAgICAgICBrZXlzPXsoclsnY2xhc3NpZmljYXRpb24n
+          XSxyWydkZWFkbGluZSddKSBmb3IgciBpbiBkZWNpc2l2ZX0KICAgICAgICBpZiBsZW4oa2V5cyk+
+          MSBvciBhbnkoci5nZXQoJ3JlZ2FpbmVkX21lbnRpb25lZCcpIG9yIHIuZ2V0KCdkZWxpc3Rpbmdf
+          bWVudGlvbmVkJykgZm9yIHIgaW4gcm93cyBpZiByWydjbGFzc2lmaWNhdGlvbiddPT0nTUFOVUFM
+          X1JFVklFVycpOgogICAgICAgICAgICBiZXN0PWRpY3QoZGVjaXNpdmVbMF0sY2xhc3NpZmljYXRp
+          b249J01BTlVBTF9SRVZJRVcnLGRlYWRsaW5lPU5vbmUsZGF5c19yZW1haW5pbmc9Tm9uZSxjb25m
+          bGljdD1UcnVlKTsgYnJlYWsKICAgICAgICBiZXN0PWRpY3QoZGVjaXNpdmVbMF0pOyBicmVhawog
+          ICAgaWYgYmVzdCBpcyBOb25lOiBiZXN0PWRpY3QobmV4dChpdGVyKGJ5X2RheS52YWx1ZXMoKSkp
+          WzBdKQogICAgYmVzdFsnbmV3ZXJfdW5jZXJ0YWluX2ZpbGluZyddPW5ld2VyX3VuY2VydGFpbgog
+          ICAgaWYgbmV3ZXJfdW5jZXJ0YWluOiBiZXN0WydjbGFzc2lmaWNhdGlvbiddPSdNQU5VQUxfUkVW
+          SUVXJwogICAgYmVzdFsncmVsYXRlZF9maWxpbmdzJ109W2RpY3QoZGF0ZT1mWydkYXRlJ10sdXJs
+          PWZbJ3VybCddLGNsYXNzaWZpY2F0aW9ucz1zb3J0ZWQoe2NbJ2NsYXNzaWZpY2F0aW9uJ10gZm9y
+          IGMgaW4gZlsnY2hlY2tzJ119KSkgZm9yIGYgaW4gb3JkZXJlZFs6MjVdXQogICAgaWYgc3BsaXRz
+          OgogICAgICAgIGxhdGVzdF9kYXk9c3BsaXRzWzBdWydmaWxpbmdfZGF0ZSddOyBzYW1lPVtzIGZv
+          ciBzIGluIHNwbGl0cyBpZiBzWydmaWxpbmdfZGF0ZSddPT1sYXRlc3RfZGF5XTsgY29uY3JldGU9
+          W3MgZm9yIHMgaW4gc2FtZSBpZiBzWydyZXZlcnNlX3NwbGl0X3N0YXR1cyddIGluIHsnU0NIRURV
+          TEVEX1JFVklFVycsJ0VGRkVDVElWRV9SRVZJRVcnLCdDQU5DRUxMRURfUkVWSUVXJ31dIG9yIHNh
+          bWUKICAgICAgICBrZXlzPXsoc1sncmV2ZXJzZV9zcGxpdF9zdGF0dXMnXSxzLmdldCgnc3BsaXRf
+          cmF0aW8nKSxzLmdldCgnc3BsaXRfZGF0ZScpKSBmb3IgcyBpbiBjb25jcmV0ZX0KICAgICAgICBp
+          ZiBsZW4oa2V5cyk9PTE6CiAgICAgICAgICAgIGZvciBrIGluICgncmV2ZXJzZV9zcGxpdF9zdGF0
+          dXMnLCdzcGxpdF9yYXRpbycsJ3NwbGl0X2RhdGUnLCdzcGxpdF9ldmlkZW5jZScpOiBiZXN0W2td
+          PWNvbmNyZXRlWzBdLmdldChrKQogICAgICAgICAgICBiZXN0WydzcGxpdF9zb3VyY2VfdXJsJ109
+          Y29uY3JldGVbMF1bJ2V2aWRlbmNlX3VybCddCiAgICAgICAgZWxzZTogYmVzdC51cGRhdGUocmV2
+          ZXJzZV9zcGxpdF9zdGF0dXM9J0NPTkZMSUNUX1JFVklFVycsc3BsaXRfcmF0aW89Tm9uZSxzcGxp
+          dF9kYXRlPU5vbmUpCiAgICBiZXN0WydoaXN0b3JpY2FsX3NwbGl0X21lbnRpb25lZCddPWJvb2wo
+          c3BsaXRzKTsgYmVzdFsnaGlzdG9yaWNhbF9leHRlbnNpb25fbWVudGlvbmVkJ109YW55KGMuZ2V0
+          KCdleHRlbnNpb25fbWVudGlvbmVkJykgZm9yIGYgaW4gb3JkZXJlZCBmb3IgYyBpbiBmWydjaGVj
+          a3MnXSk7IHJldHVybiBiZXN0CgpkZWYgc2VsZl90ZXN0cygpOgogICAgdG9kYXk9ZHQuZGF0ZSgy
+          MDI2LDEyLDIpOyBwcmVmaXg9J01pbmltdW0gYmlkIHByaWNlIG9mICQxLjAwLiAnCiAgICBjYXNl
+          cz1bKCdkZWFkbGluZScscHJlZml4KydUaGUgY29tcGFueSBoYXMgdW50aWwgRGVjZW1iZXIgNywg
+          MjAyNiB0byByZWdhaW4gY29tcGxpYW5jZS4nLCdERUFETElORV9DQU5ESURBVEUnLCcyMDI2LTEy
+          LTA3JyksKCd3YXJuaW5nJyxwcmVmaXgrJ1RoZSBjb21wYW55IGhhcyB1bnRpbCBEZWNlbWJlciA3
+          LCAyMDI2IHRvIHJlZ2FpbiBjb21wbGlhbmNlLiBJZiBpdCBmYWlscywgaXQgbWF5IGJlIGRlbGlz
+          dGVkLicsJ0RFQURMSU5FX0NBTkRJREFURScsJzIwMjYtMTItMDcnKSwoJ3JlZ2FpbmVkJywnVGhl
+          IGNvbXBhbnkgaGFzIHJlZ2FpbmVkIGNvbXBsaWFuY2Ugd2l0aCB0aGUgbWluaW11bSBiaWQgcHJp
+          Y2Ugb2YgJDEuMDAuJywnUkVHQUlORURfUkVWSUVXJyxOb25lKSwoJ2RlbGlzdGluZycsJ1RoZSBj
+          b21wYW55IHJlY2VpdmVkIGEgZGVsaXN0aW5nIGRldGVybWluYXRpb24gcmVnYXJkaW5nIHRoZSBt
+          aW5pbXVtIGJpZCBwcmljZSBvZiAkMS4wMC4nLCdERUxJU1RJTkdfUkVWSUVXJyxOb25lKSwoJ3dy
+          b25nIHByaWNlJywnTWluaW11bSBiaWQgcHJpY2Ugb2YgJDEuNTAuJyxOb25lLE5vbmUpLCgnaXJy
+          ZWxldmFudCcsJ1F1YXJ0ZXJseSBlYXJuaW5ncyBpbmNyZWFzZWQuJyxOb25lLE5vbmUpLCgnZXh0
+          ZW5zaW9uJyxwcmVmaXgrJ1RoZSBjb21wYW55IG9yaWdpbmFsbHkgaGFkIHVudGlsIERlY2VtYmVy
+          IDcsIDIwMjYgdG8gcmVnYWluIGNvbXBsaWFuY2UuIE5hc2RhcSBncmFudGVkIGFuIGFkZGl0aW9u
+          YWwgY29tcGxpYW5jZSBwZXJpb2QgdW50aWwgSnVuZSA1LCAyMDI3LicsJ0xBVEVSX0RFQURMSU5F
+          JywnMjAyNy0wNi0wNScpLCgncmVxdWVzdGVkJyxwcmVmaXgrJ1RoZSBjb21wYW55IGhhcyB1bnRp
+          bCBEZWNlbWJlciA3LCAyMDI2IHRvIHJlZ2FpbiBjb21wbGlhbmNlLiBUaGUgY29tcGFueSByZXF1
+          ZXN0ZWQgYW4gZXh0ZW5zaW9uIHVudGlsIEp1bmUgNSwgMjAyNy4nLCdERUFETElORV9DQU5ESURB
+          VEUnLCcyMDI2LTEyLTA3JyksKCdjb25mbGljdCcscHJlZml4KydUaGUgY29tcGFueSBoYXMgdW50
+          aWwgRGVjZW1iZXIgNywgMjAyNiB0byByZWdhaW4gY29tcGxpYW5jZS4gVGhlIGNvbXBhbnkgaGFz
+          IHVudGlsIERlY2VtYmVyIDgsIDIwMjYgdG8gcmVnYWluIGNvbXBsaWFuY2UuJywnTUFOVUFMX1JF
+          VklFVycsTm9uZSksKCdleHBpcmVkJyxwcmVmaXgrJ1RoZSBjb21wYW55IGhhZCB1bnRpbCBOb3Zl
+          bWJlciAzMCwgMjAyNiB0byByZWdhaW4gY29tcGxpYW5jZS4nLCdFWFBJUkVEX1JFVklFVycsJzIw
+          MjYtMTEtMzAnKSwoJ2FwcGVhbCcscHJlZml4KydUaGUgY29tcGFueSBtYXkgYXBwZWFsIGJ5IERl
+          Y2VtYmVyIDcsIDIwMjYuJywnTUFOVUFMX1JFVklFVycsTm9uZSksKCd3cm9uZyBwcmljZSAxMCcs
+          J01pbmltdW0gYmlkIHByaWNlIG9mICQxMC4wMC4nLE5vbmUsTm9uZSldCiAgICBjb3VudD0wCiAg
+          ICBkZWYgY2hlY2sobmFtZSxhY3R1YWwsZXhwZWN0ZWQpOgogICAgICAgIG5vbmxvY2FsIGNvdW50
+          CiAgICAgICAgYXNzZXJ0IGFjdHVhbD09ZXhwZWN0ZWQsKG5hbWUsYWN0dWFsLGV4cGVjdGVkKQog
+          ICAgICAgIGNvdW50Kz0xOyBwcmludCgnU0VMRiBURVNUIFBBU1M6JyxuYW1lKQogICAgZm9yIG5h
+          bWUsdHh0LHN0YXR1cyxkZWFkbGluZSBpbiBjYXNlczoKICAgICAgICByPWFuYWx5emUodHh0LHRv
+          ZGF5KTsgY2hlY2sobmFtZSwoclsnY2xhc3NpZmljYXRpb24nXSxyWydkZWFkbGluZSddKSBpZiBy
+          IGVsc2UgKE5vbmUsTm9uZSksKHN0YXR1cyxkZWFkbGluZSkpCiAgICBmb3IgbmFtZSx0eHQsc3Rh
+          dHVzLHJhdGlvLGRhdGUgaW4gWygnc2NoZWR1bGVkJywnVGhlIDEtZm9yLTIwIHJldmVyc2Ugc3Rv
+          Y2sgc3BsaXQgd2lsbCBiZWNvbWUgZWZmZWN0aXZlIGF0IDEyOjAxIGEubS4gb24gRGVjZW1iZXIg
+          NywgMjAyNi4nLCdTQ0hFRFVMRURfUkVWSUVXJywnMToyMCcsJzIwMjYtMTItMDcnKSwoJ2VmZmVj
+          dGl2ZScsJ1RoZSAxLWZvci0xMCByZXZlcnNlIHN0b2NrIHNwbGl0IGJlY2FtZSBlZmZlY3RpdmUg
+          b24gTm92ZW1iZXIgMzAsIDIwMjYuJywnRUZGRUNUSVZFX1JFVklFVycsJzE6MTAnLCcyMDI2LTEx
+          LTMwJyksKCdyYW5nZScsJ1NoYXJlaG9sZGVycyBhcHByb3ZlZCBhIHJldmVyc2Ugc3RvY2sgc3Bs
+          aXQgYXQgYSByYXRpbyByYW5naW5nIGZyb20gMS1mb3ItNSB0byAxLWZvci0yMC4nLCdBUFBST1ZF
+          RF9SRVZJRVcnLE5vbmUsTm9uZSksKCdjYW5jZWxsZWQnLCdUaGUgMS1mb3ItMjAgcmV2ZXJzZSBz
+          dG9jayBzcGxpdCB3YXMgcG9zdHBvbmVkLicsJ0NBTkNFTExFRF9SRVZJRVcnLCcxOjIwJyxOb25l
+          KV06CiAgICAgICAgcj1zcGxpdF9kZXRhaWxzKHR4dCk7IGNoZWNrKG5hbWUsKHJbJ3JldmVyc2Vf
+          c3BsaXRfc3RhdHVzJ10sclsnc3BsaXRfcmF0aW8nXSxyWydzcGxpdF9kYXRlJ10pLChzdGF0dXMs
+          cmF0aW8sZGF0ZSkpCiAgICBjaGVjaygnY29tbW9uJyxzZWN1cml0eV9raW5kKCdDbGFzcyBBIE9y
+          ZGluYXJ5IFNoYXJlcycpLCdDT01NT04nKTsgY2hlY2soJ3JpZ2h0cycsc2VjdXJpdHlfa2luZCgn
+          UmlnaHRzIHRvIGFjcXVpcmUgY29tbW9uIHN0b2NrJyksJ0VYQ0xVREVEJyk7IGNoZWNrKCd1bmtu
+          b3duJyxzZWN1cml0eV9raW5kKCdFcXVpdHknKSwnVU5LTk9XTicpCiAgICBzb3VwPUJlYXV0aWZ1
+          bFNvdXAoJzx0YWJsZT48dHI+PHRoPlRpdGxlIG9mIGVhY2ggY2xhc3M8L3RoPjx0aD5UcmFkaW5n
+          IFN5bWJvbDwvdGg+PHRoPkV4Y2hhbmdlPC90aD48L3RyPjx0cj48dGQ+Q29tbW9uIFN0b2NrPC90
+          ZD48dGQ+QUJDPC90ZD48dGQ+TkFTREFRPC90ZD48L3RyPjwvdGFibGU+JywnaHRtbC5wYXJzZXIn
+          KTsgY2hlY2soJ2NvdmVyIHRhYmxlJyxzZWN1cml0eV9jbGFzc2VzKHNvdXApLHsnQUJDJzonQ29t
+          bW9uIFN0b2NrJ30pCiAgICBjYWw9eGMuZ2V0X2NhbGVuZGFyKCdYTllTJyk7IHN0YW1wPWxhbWJk
+          YSB4Omlzb3BhcnNlKHgpCiAgICBmb3IgbmFtZSx0LG4sZXhwZWN0ZWQgaW4gWygnbGl2ZScsJzIw
+          MjYtMTItMDJUMTU6MDA6MDBaJywnMjAyNi0xMi0wMlQxNTowNTowMFonLCdMSVZFX1JFQ0VOVCcp
+          LCgnc3RhbGUgbGl2ZScsJzIwMjYtMTItMDJUMTQ6MzA6MDBaJywnMjAyNi0xMi0wMlQxNTowNTow
+          MFonLCdTVEFMRScpLCgnb3Zlcm5pZ2h0JywnMjAyNi0xMi0wMVQyMDo1OTowMFonLCcyMDI2LTEy
+          LTAyVDA4OjAwOjAwWicsJ0xBU1RfU0VTU0lPTl9DTE9TRScpLCgnd2Vla2VuZCcsJzIwMjYtMTIt
+          MDRUMjA6NTk6MDBaJywnMjAyNi0xMi0wNlQxMjowMDowMFonLCdMQVNUX1NFU1NJT05fQ0xPU0Un
+          KSwoJ2hvbGlkYXknLCcyMDI2LTExLTI1VDIwOjU5OjAwWicsJzIwMjYtMTEtMjZUMTU6MDA6MDBa
+          JywnTEFTVF9TRVNTSU9OX0NMT1NFJyksKCdlYXJseSBjbG9zZScsJzIwMjYtMTEtMjdUMTc6NTk6
+          MDBaJywnMjAyNi0xMS0yN1QyMDowMDowMFonLCdMQVNUX1NFU1NJT05fQ0xPU0UnKSwoJ2V4dGVu
+          ZGVkJywnMjAyNi0xMi0wMlQxMzowMDowMFonLCcyMDI2LTEyLTAyVDEzOjA1OjAwWicsJ0VYVEVO
+          REVEX1JFQ0VOVCcpXTogY2hlY2sobmFtZSxmcmVzaG5lc3Moc3RhbXAodCksc3RhbXAobiksY2Fs
+          KSxleHBlY3RlZCkKICAgIGRlZiBldihkYXRlLHR4dCxhY2MpOiByZXR1cm4gZGljdChkYXRlPWRh
+          dGUsYWNjZXNzaW9uPWFjYyx1cmw9J2h0dHBzOi8vd3d3LnNlYy5nb3YvdGVzdCcsdHlwZT0nOC1L
+          JyxjaGVja3M9W2FuYWx5emUodHh0LHRvZGF5KV0pCiAgICBvbGQ9ZXYoJzIwMjYtMTEtMDEnLHBy
+          ZWZpeCsnVGhlIGNvbXBhbnkgaGFzIHVudGlsIERlY2VtYmVyIDcsIDIwMjYgdG8gcmVnYWluIGNv
+          bXBsaWFuY2UuJywnMScpOyBuZXc9ZXYoJzIwMjYtMTItMDEnLCdUaGUgY29tcGFueSBoYXMgcmVn
+          YWluZWQgY29tcGxpYW5jZSB3aXRoIHRoZSBtaW5pbXVtIGJpZCBwcmljZSBvZiAkMS4wMC4nLCcy
+          JykKICAgIGNoZWNrKCduZXdlciByZWdhaW5lZCBvdmVycmlkZXMnLG1lcmdlX2V2ZW50cyhbb2xk
+          LG5ld10sdG9kYXkpWydjbGFzc2lmaWNhdGlvbiddLCdSRUdBSU5FRF9SRVZJRVcnKQogICAgY2hl
+          Y2soJ25ld2VyIGFtYmlndW91cyByZXZpZXcnLG1lcmdlX2V2ZW50cyhbb2xkLGV2KCcyMDI2LTEy
+          LTAxJyxwcmVmaXgrJ1RoZSBjb21wYW55IHJlcXVlc3RlZCBhbiBleHRlbnNpb24uJywnMycpXSx0
+          b2RheSlbJ2NsYXNzaWZpY2F0aW9uJ10sJ01BTlVBTF9SRVZJRVcnKQogICAgcHJpbnQoZidBTEwg
+          e2NvdW50fSBTWU5USEVUSUMgVEVTVFMgUEFTU0VEJyk7IHJldHVybiBjb3VudAoKZGVmIHNhdmUo
+          bmFtZSxvYmopOiBQYXRoKG5hbWUpLndyaXRlX3RleHQoanNvbi5kdW1wcyhvYmosZW5zdXJlX2Fz
+          Y2lpPUZhbHNlLGluZGVudD0yLGFsbG93X25hbj1GYWxzZSksZW5jb2Rpbmc9J3V0Zi04JykKZGVm
+          IG1haW4oKToKICAgIFNUQVRTWydzeW50aGV0aWNfdGVzdHMnXT1zZWxmX3Rlc3RzKCkKICAgIGlm
+          IG9zLmdldGVudignU0VMRl9URVNUX09OTFknKT09JzEnOiByZXR1cm4KICAgIGNvbnRhY3Q9b3Mu
+          Z2V0ZW52KCdTRUNfQ09OVEFDVCcsJycpLnN0cmlwKCkKICAgIGlmIG5vdCBjb250YWN0OiByYWlz
+          ZSBSdW50aW1lRXJyb3IoJ1NFQ19DT05UQUNUIG1pc3NpbmcnKQogICAgU0VTU0lPTi5oZWFkZXJz
+          LnVwZGF0ZSh7J1VzZXItQWdlbnQnOidTdG9ja1NhYnEgUmVzZWFyY2ggJytjb250YWN0LCdBY2Nl
+          cHQtRW5jb2RpbmcnOidnemlwLCBkZWZsYXRlJ30pCiAgICBkaXJlY3Rvcnk9cmVxdWVzdCgnaHR0
+          cHM6Ly93d3cuc2VjLmdvdi9maWxlcy9jb21wYW55X3RpY2tlcnNfZXhjaGFuZ2UuanNvbicpLmpz
+          b24oKQogICAgZm9yIHZhbHVlcyBpbiBkaXJlY3RvcnlbJ2RhdGEnXToKICAgICAgICByPWRpY3Qo
+          emlwKGRpcmVjdG9yeVsnZmllbGRzJ10sdmFsdWVzKSk7IGV4Y2hhbmdlPXN0cihyLmdldCgnZXhj
+          aGFuZ2UnLCcnKSkudXBwZXIoKQogICAgICAgIGlmIGV4Y2hhbmdlIGluIEVYQ0hBTkdFUzogRElS
+          RUNUT1JZW3N0cihyWydjaWsnXSkubHN0cmlwKCcwJyldLmFwcGVuZChkaWN0KHRpY2tlcj1yWyd0
+          aWNrZXInXSxjb21wYW55PXJbJ25hbWUnXSxleGNoYW5nZT1leGNoYW5nZSkpCiAgICBTVEFUU1sn
+          bGlzdGVkX2NvbXBhbmllcyddPWxlbihESVJFQ1RPUlkpOyBwcmludCgnTGlzdGVkIGNvbXBhbmll
+          czonLGxlbihESVJFQ1RPUlkpLGZsdXNoPVRydWUpCiAgICBkaXNjb3Zlcnlfc3RhcnRlZD10aW1l
+          Lm1vbm90b25pYygpCiAgICBmb3IgcXVlcnkgaW4gUVVFUklFUzoKICAgICAgICBzdGFydD1DVVRP
+          RkYKICAgICAgICB3aGlsZSBzdGFydDw9VE9EQVk6CiAgICAgICAgICAgIGlmIHRpbWUubW9ub3Rv
+          bmljKCktZGlzY292ZXJ5X3N0YXJ0ZWQ+MTUqNjA6IFNUQVRTWyd0aW1lX2J1ZGdldF9oaXQnXT0x
+          OyBicmVhawogICAgICAgICAgICBlbmQ9bWluKHN0YXJ0K2R0LnRpbWVkZWx0YShkYXlzPTU5KSxU
+          T0RBWSk7IHNlYXJjaF93aW5kb3cocXVlcnksc3RhcnQsZW5kKTsgc3RhcnQ9ZW5kK2R0LnRpbWVk
+          ZWx0YShkYXlzPTEpCiAgICBTVEFUU1snaGlzdG9yaWNhbF9maWxpbmdzJ109bGVuKEZJTElOR1Mp
+          CiAgICBmb3IgZm9ybSBpbiAoJzgtSycsJzYtSycpOgogICAgICAgIHRyeToKICAgICAgICAgICAg
+          ZmVlZD1CZWF1dGlmdWxTb3VwKHJlcXVlc3QoJ2h0dHBzOi8vd3d3LnNlYy5nb3YvY2dpLWJpbi9i
+          cm93c2UtZWRnYXInLGRpY3QoYWN0aW9uPSdnZXRjdXJyZW50Jyx0eXBlPWZvcm0sb3duZXI9J2V4
+          Y2x1ZGUnLGNvdW50PTEwMCxvdXRwdXQ9J2F0b20nKSkudGV4dCwneG1sJykKICAgICAgICAgICAg
+          Zm9yIGVudHJ5IGluIGZlZWQuZmluZF9hbGwoJ2VudHJ5Jyk6CiAgICAgICAgICAgICAgICB0aXRs
+          ZT1lbnRyeS5maW5kKCd0aXRsZScpOyBsaW5rPWVudHJ5LmZpbmQoJ2xpbmsnKTsgdXBkYXRlZD1l
+          bnRyeS5maW5kKCd1cGRhdGVkJykKICAgICAgICAgICAgICAgIGlmIG5vdCBhbGwoKHRpdGxlLGxp
+          bmssdXBkYXRlZCkpOiBjb250aW51ZQogICAgICAgICAgICAgICAgY2lrPXJlLnNlYXJjaChyJ1wo
+          KFxkezUsMTB9KVwpJyx0aXRsZS5nZXRfdGV4dCgpKTsgYWNjPXJlLnNlYXJjaChyJ1xkezEwfS1c
+          ZHsyfS1cZHs2fScsbGluay5nZXQoJ2hyZWYnLCcnKSkKICAgICAgICAgICAgICAgIGlmIGNpayBh
+          bmQgYWNjOiBhZGRfZmlsaW5nKGNpa1sxXSxhY2NbMF0scGFyc2UodXBkYXRlZC5nZXRfdGV4dCgp
+          KS5hc3RpbWV6b25lKE5ZKS5kYXRlKCkuaXNvZm9ybWF0KCksZm9ybSwnUkVDRU5UJykKICAgICAg
+          ICAgICAgU1RBVFNbJ3JlY2VudF9mZWVkcyddKz0xCiAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbiBh
+          cyBlOiBmYWlsdXJlKCdmZWVkJyxmb3JtLGUpCiAgICBpZiBub3QgU1RBVFNbJ3NlYXJjaF9wYWdl
+          cyddIGFuZCBub3QgU1RBVFNbJ3JlY2VudF9mZWVkcyddOiByYWlzZSBSdW50aW1lRXJyb3IoJ0Fs
+          bCBkaXNjb3Zlcnkgc291cmNlcyB1bmF2YWlsYWJsZScpCiAgICBmb3IgZmlsZW5hbWUgaW4gKCdj
+          b21wbGlhbmNlLXYzLWhpc3RvcnkuanNvbicsJ2NvbXBsaWFuY2UtdjMtcGVuZGluZy5qc29uJywn
+          Y29tcGxpYW5jZS12NC1oaXN0b3J5Lmpzb24nLCdjb21wbGlhbmNlLXY0LXBlbmRpbmcuanNvbicp
+          OgogICAgICAgIGlmIFBhdGgoZmlsZW5hbWUpLmV4aXN0cygpOgogICAgICAgICAgICB0cnk6CiAg
+          ICAgICAgICAgICAgICBmb3IgciBpbiBqc29uLmxvYWRzKFBhdGgoZmlsZW5hbWUpLnJlYWRfdGV4
+          dCgpKTogYWRkX2ZpbGluZyhyWydjaWsnXSxyWydhY2Nlc3Npb24nXSxyWydkYXRlJ10sclsndHlw
+          ZSddLCdBUkNISVZFJyxyLmdldCgncHJpbWFyeScpKQogICAgICAgICAgICBleGNlcHQgRXhjZXB0
+          aW9uIGFzIGU6IGZhaWx1cmUoJ2FyY2hpdmUnLGZpbGVuYW1lLGUpCiAgICBkZWYgcHJpb3JpdHko
+          Zik6CiAgICAgICAgYWdlPShUT0RBWS1kdC5kYXRlLmZyb21pc29mb3JtYXQoZlsnZGF0ZSddKSku
+          ZGF5cwogICAgICAgIHJldHVybiAoMCBpZiBmWydzb3VyY2UnXT09J1JFQ0VOVCcgZWxzZSAxIGlm
+          IDEzMDw9YWdlPD0yMTAgb3IgMzAwPD1hZ2U8PTM5MCBlbHNlIDIgaWYgYWdlPD00NSBlbHNlIDMs
+          YWJzKGFnZS0xODApKQogICAgc3RhcnRlZD10aW1lLm1vbm90b25pYygpOyBidWRnZXQ9MzUqNjAK
+          ICAgIGZvciBmIGluIHNvcnRlZChGSUxJTkdTLnZhbHVlcygpLGtleT1wcmlvcml0eSlbOjY1MF06
+          CiAgICAgICAgaWYgdGltZS5tb25vdG9uaWMoKS1zdGFydGVkPmJ1ZGdldDogU1RBVFNbJ3RpbWVf
+          YnVkZ2V0X2hpdCddPTE7IGJyZWFrCiAgICAgICAgc2NhbihmKQogICAgY2FuZGlkYXRlX2Npa3M9
+          c29ydGVkKGNpayBmb3IgY2lrLGV2ZW50cyBpbiBFVkVOVFMuaXRlbXMoKSBpZiBhbnkoY1snY2xh
+          c3NpZmljYXRpb24nXSE9J1NQTElUX09OTFknIGZvciBmIGluIGV2ZW50cyBmb3IgYyBpbiBmWydj
+          aGVja3MnXSkpCiAgICBmb2xsb3d1cF9vaz1zZXQoKTsgZm9sbG93dXBfaW5jb21wbGV0ZT1zZXQo
+          KQogICAgZm9yIGNpayBpbiBjYW5kaWRhdGVfY2lrc1s6MTUwXToKICAgICAgICBpZiB0aW1lLm1v
+          bm90b25pYygpLXN0YXJ0ZWQ+YnVkZ2V0OiBTVEFUU1sndGltZV9idWRnZXRfaGl0J109MTsgYnJl
+          YWsKICAgICAgICB0cnk6CiAgICAgICAgICAgIGRhdGE9cmVxdWVzdCgnaHR0cHM6Ly9kYXRhLnNl
+          Yy5nb3Yvc3VibWlzc2lvbnMvQ0lLJytjaWsuemZpbGwoMTApKycuanNvbicpLmpzb24oKTsgU1RB
+          VFNbJ2NvbXBhbmllc19jaGVja2VkJ10rPTEKICAgICAgICAgICAgcmVjZW50PWRhdGEuZ2V0KCdm
+          aWxpbmdzJyx7fSkuZ2V0KCdyZWNlbnQnLHt9KTsgZWFybGllc3Q9bWluKGZbJ2RhdGUnXSBmb3Ig
+          ZiBpbiBFVkVOVFNbY2lrXSk7IHNlbGVjdGVkPTAKICAgICAgICAgICAgZm9yIGksZm9ybSBpbiBl
+          bnVtZXJhdGUocmVjZW50LmdldCgnZm9ybScsW10pKToKICAgICAgICAgICAgICAgIGlmIGZvcm0g
+          bm90IGluIEZPUk1TOiBjb250aW51ZQogICAgICAgICAgICAgICAgZGF0ZT1yZWNlbnRbJ2ZpbGlu
+          Z0RhdGUnXVtpXTsgYWNjPXJlY2VudFsnYWNjZXNzaW9uTnVtYmVyJ11baV0KICAgICAgICAgICAg
+          ICAgIGlmIGRhdGU8ZWFybGllc3Q6IGNvbnRpbnVlCiAgICAgICAgICAgICAgICBpdGVtcz1yZWNl
+          bnQuZ2V0KCdpdGVtcycsW10pOyBpdGVtPXN0cihpdGVtc1tpXSkgaWYgaTxsZW4oaXRlbXMpIGVs
+          c2UgJycKICAgICAgICAgICAgICAgIGlmIGZvcm0gbm90IGluIHsnNi1LJywnNi1LL0EnfSBhbmQg
+          bm90IGFueSh4IGluIGl0ZW0gZm9yIHggaW4gKCczLjAxJywnNS4wMycsJzguMDEnLCc3LjAxJykp
+          IGFuZCBkYXRlPChUT0RBWS1kdC50aW1lZGVsdGEoZGF5cz02MCkpLmlzb2Zvcm1hdCgpIGFuZCBm
+          b3JtIGluIEVWRU5UX0ZPUk1TOiBjb250aW51ZQogICAgICAgICAgICAgICAgcHJpbWFyeT1yZWNl
+          bnQuZ2V0KCdwcmltYXJ5RG9jdW1lbnQnLFtdKTsgYWRkX2ZpbGluZyhjaWssYWNjLGRhdGUsZm9y
+          bSwnRk9MTE9XVVAnLHByaW1hcnlbaV0gaWYgaTxsZW4ocHJpbWFyeSkgZWxzZSBOb25lKQogICAg
+          ICAgICAgICAgICAga2V5PWNpaysnOicrYWNjCiAgICAgICAgICAgICAgICBpZiBrZXkgaW4gRklM
+          SU5HUyBhbmQga2V5IG5vdCBpbiBTQ0FOTkVEOgogICAgICAgICAgICAgICAgICAgIGlmIHNlbGVj
+          dGVkPj0zMCBvciB0aW1lLm1vbm90b25pYygpLXN0YXJ0ZWQ+YnVkZ2V0OiBmb2xsb3d1cF9pbmNv
+          bXBsZXRlLmFkZChjaWspOyBicmVhawogICAgICAgICAgICAgICAgICAgIHNjYW4oRklMSU5HU1tr
+          ZXldKTsgc2VsZWN0ZWQrPTE7IFNUQVRTWydmb2xsb3d1cF9maWxpbmdzJ10rPTEKICAgICAgICAg
+          ICAgICAgICAgICBpZiBrZXkgbm90IGluIFNDQU5ORUQ6IGZvbGxvd3VwX2luY29tcGxldGUuYWRk
+          KGNpaykKICAgICAgICAgICAgaWYgY2lrIG5vdCBpbiBmb2xsb3d1cF9pbmNvbXBsZXRlOiBmb2xs
+          b3d1cF9vay5hZGQoY2lrKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZTogZmFpbHVyZSgn
+          Zm9sbG93dXAnLGNpayxlKQogICAgcm93cz1bXQogICAgZm9yIGNpayBpbiBjYW5kaWRhdGVfY2lr
+          czoKICAgICAgICBiZXN0PW1lcmdlX2V2ZW50cyhFVkVOVFNbY2lrXSk7CiAgICAgICAgaWYgbm90
+          IGJlc3Q6IGNvbnRpbnVlCiAgICAgICAgZm9yIGNvbXBhbnkgaW4gRElSRUNUT1JZW2Npa106CiAg
+          ICAgICAgICAgIHRpY2tlcj1jb21wYW55Wyd0aWNrZXInXTsgdGl0bGU9Q0xBU1NFU1tjaWtdLmdl
+          dCh0aWNrZXIsKCcnLCAnJykpWzFdOyBraW5kPXNlY3VyaXR5X2tpbmQodGl0bGUpCiAgICAgICAg
+          ICAgIGlmIGtpbmQ9PSdFWENMVURFRCc6IFNUQVRTWydleGNsdWRlZF9zZWN1cml0aWVzJ10rPTE7
+          IGNvbnRpbnVlCiAgICAgICAgICAgIHJvd3MuYXBwZW5kKGRpY3QoYmVzdCwqKmNvbXBhbnksY2lr
+          PWNpayxzZWN1cml0eV9jbGFzcz10aXRsZSxzZWN1cml0eV92ZXJpZmllZD1raW5kPT0nQ09NTU9O
+          Jyxmb2xsb3d1cF9jb21wbGV0ZT1jaWsgaW4gZm9sbG93dXBfb2ssbWFya2V0X3ByaWNlPU5vbmUs
+          bWFya2V0X3RpbWU9Tm9uZSxtYXJrZXRfc3RhbGU9VHJ1ZSxwcmljZV9zdGF0dXM9J01JU1NJTkcn
+          LHJlcXVpcmVkX2dhaW49Tm9uZSkpCiAgICBrZXk9b3MuZ2V0ZW52KCdBTFBBQ0FfS0VZJywnJyk7
+          IHNlY3JldD1vcy5nZXRlbnYoJ0FMUEFDQV9TRUNSRVQnLCcnKTsgYmFycz17fTsgZmVlZD0naWV4
+          JzsgY2FsPXhjLmdldF9jYWxlbmRhcignWE5ZUycpCiAgICBpZiBrZXkgYW5kIHNlY3JldDoKICAg
+          ICAgICBoZWFkZXJzPXsnQVBDQS1BUEktS0VZLUlEJzprZXksJ0FQQ0EtQVBJLVNFQ1JFVC1LRVkn
+          OnNlY3JldH07IHN5bWJvbHM9c29ydGVkKHtyWyd0aWNrZXInXSBmb3IgciBpbiByb3dzfSkKICAg
+          ICAgICBmb3IgaSBpbiByYW5nZSgwLGxlbihzeW1ib2xzKSwxMDApOgogICAgICAgICAgICB0cnk6
+          IGJhcnMudXBkYXRlKHJlcXVlc3QoJ2h0dHBzOi8vZGF0YS5hbHBhY2EubWFya2V0cy92Mi9zdG9j
+          a3MvYmFycy9sYXRlc3QnLGRpY3Qoc3ltYm9scz0nLCcuam9pbihzeW1ib2xzW2k6aSsxMDBdKSxm
+          ZWVkPWZlZWQpLGhlYWRlcnMsc2VjPUZhbHNlKS5qc29uKCkuZ2V0KCdiYXJzJyx7fSkpCiAgICAg
+          ICAgICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZTogZmFpbHVyZSgncHJpY2UnLGksZSkKICAgIGVs
+          c2U6IFNUQVRTWydwcmljZV9jcmVkZW50aWFsc19taXNzaW5nJ109MQogICAgZm9yIHIgaW4gcm93
+          czoKICAgICAgICBiYXI9YmFycy5nZXQoclsndGlja2VyJ10pCiAgICAgICAgaWYgYmFyOgogICAg
+          ICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBwPWZsb2F0KGJhclsnYyddKTsgc3RhbXA9aXNv
+          cGFyc2UoYmFyWyd0J10pOyBhc3NlcnQgbWF0aC5pc2Zpbml0ZShwKSBhbmQgcD4wCiAgICAgICAg
+          ICAgICAgICBzdGF0dXM9ZnJlc2huZXNzKHN0YW1wLGR0LmRhdGV0aW1lLm5vdyhVVEMpLGNhbCk7
+          IHIudXBkYXRlKG1hcmtldF9wcmljZT1wLG1hcmtldF90aW1lPWJhclsndCddLG1hcmtldF9zb3Vy
+          Y2U9J0FscGFjYSBJRVgnLHByaWNlX3N0YXR1cz1zdGF0dXMsbWFya2V0X3N0YWxlPXN0YXR1cyBp
+          biB7J1NUQUxFJywnSU5WQUxJRF9USU1FU1RBTVAnfSxyZXF1aXJlZF9nYWluPXJvdW5kKG1heCgw
+          LCgxLXApL3AqMTAwKSwyKSk7IFNUQVRTWydtYXJrZXRfcHJpY2VzJ10rPTEKICAgICAgICAgICAg
+          ZXhjZXB0IEV4Y2VwdGlvbiBhcyBlOiBmYWlsdXJlKCdwcmljZV9wYXJzZScsclsndGlja2VyJ10s
+          ZSkKICAgICAgICByWydyZXZpZXdfcmVhc29ucyddPVtdCiAgICAgICAgaWYgbm90IHJbJ3NlY3Vy
+          aXR5X3ZlcmlmaWVkJ106IHJbJ3Jldmlld19yZWFzb25zJ10uYXBwZW5kKCdTRUNVUklUWV9VTlZF
+          UklGSUVEJykKICAgICAgICBpZiBub3QgclsnZm9sbG93dXBfY29tcGxldGUnXTogclsncmV2aWV3
+          X3JlYXNvbnMnXS5hcHBlbmQoJ0ZPTExPV1VQX0lOQ09NUExFVEUnKQogICAgICAgIGlmIHJbJ21h
+          cmtldF9zdGFsZSddOiByWydyZXZpZXdfcmVhc29ucyddLmFwcGVuZCgnUFJJQ0VfU1RBTEVfT1Jf
+          TUlTU0lORycpCiAgICAgICAgaWYgYW55KGZbJ2NpayddPT1yWydjaWsnXSBhbmQgZlsnZGF0ZSdd
+          Pj1yWydmaWxpbmdfZGF0ZSddIGZvciBmIGluIFBFTkRJTkcudmFsdWVzKCkpOiByWydyZXZpZXdf
+          cmVhc29ucyddLmFwcGVuZCgnRE9DVU1FTlRTX0lOQ09NUExFVEUnKQogICAgICAgIGlmIGxlbihE
+          SVJFQ1RPUllbclsnY2lrJ11dKT4xIGFuZCBhbnkoc2VjdXJpdHlfa2luZChDTEFTU0VTW3JbJ2Np
+          ayddXS5nZXQoY1sndGlja2VyJ10sKCcnLCAnJykpWzFdKSE9J0VYQ0xVREVEJyBmb3IgYyBpbiBE
+          SVJFQ1RPUllbclsnY2lrJ11dIGlmIGNbJ3RpY2tlciddIT1yWyd0aWNrZXInXSk6IHJbJ3Jldmll
+          d19yZWFzb25zJ10uYXBwZW5kKCdNVUxUSVBMRV9TRUNVUklUWV9DTEFTU0VTJykKICAgICAgICBy
+          WydlbGlnaWJsZV9mb3JfcHJpb3JpdHlfcmV2aWV3J109clsnY2xhc3NpZmljYXRpb24nXT09J0RF
+          QURMSU5FX0NBTkRJREFURScgYW5kIG5vdCByWydyZXZpZXdfcmVhc29ucyddOyByWyd2ZXJpZmll
+          ZCddPUZhbHNlCiAgICAgICAgcmF0aW89ci5nZXQoJ3NwbGl0X3JhdGlvJyk7IHNwbGl0X2RhdGU9
+          ci5nZXQoJ3NwbGl0X2RhdGUnKTsgclsndGhlb3JldGljYWxfc3BsaXRfcHJpY2UnXT1Ob25lCiAg
+          ICAgICAgaWYgcmF0aW8gYW5kIHNwbGl0X2RhdGUgYW5kIHJbJ21hcmtldF9wcmljZSddIGFuZCBu
+          b3QgclsnbWFya2V0X3N0YWxlJ10gYW5kIHJbJ3JldmVyc2Vfc3BsaXRfc3RhdHVzJ109PSdTQ0hF
+          RFVMRURfUkVWSUVXJyBhbmQgZHQuZGF0ZS5mcm9taXNvZm9ybWF0KHNwbGl0X2RhdGUpPlRPREFZ
+          IGFuZCBpc29wYXJzZShyWydtYXJrZXRfdGltZSddKS5hc3RpbWV6b25lKE5ZKS5kYXRlKCk8ZHQu
+          ZGF0ZS5mcm9taXNvZm9ybWF0KHNwbGl0X2RhdGUpOiByWyd0aGVvcmV0aWNhbF9zcGxpdF9wcmlj
+          ZSddPXJvdW5kKHJbJ21hcmtldF9wcmljZSddKmludChyYXRpby5zcGxpdCgnOicpWzFdKSw0KQog
+          ICAgcm93cy5zb3J0KGtleT1sYW1iZGEgcjoobm90IHJbJ2VsaWdpYmxlX2Zvcl9wcmlvcml0eV9y
+          ZXZpZXcnXSxyWydkYXlzX3JlbWFpbmluZyddIGlmIHJbJ2RheXNfcmVtYWluaW5nJ10gaXMgbm90
+          IE5vbmUgYW5kIHJbJ2RheXNfcmVtYWluaW5nJ10+PTAgZWxzZSA5OTk5OSxyWyd0aWNrZXInXSkp
+          CiAgICB1cGNvbWluZz1bciBmb3IgciBpbiByb3dzIGlmIHJbJ2NsYXNzaWZpY2F0aW9uJ109PSdE
+          RUFETElORV9DQU5ESURBVEUnXTsgcGVuZGluZz1bZiBmb3IgayxmIGluIEZJTElOR1MuaXRlbXMo
+          KSBpZiBrIG5vdCBpbiBTQ0FOTkVEXQogICAgU1RBVFMudXBkYXRlKGRpY3QoYXZhaWxhYmxlX2Zp
+          bGluZ3M9bGVuKEZJTElOR1MpLGNvbXBsaWFuY2VfY2FuZGlkYXRlcz1sZW4ocm93cyksdXBjb21p
+          bmdfZGVhZGxpbmVzPWxlbih1cGNvbWluZykscHJpb3JpdHlfcmV2aWV3PWxlbihbciBmb3IgciBp
+          biB1cGNvbWluZyBpZiByWydlbGlnaWJsZV9mb3JfcHJpb3JpdHlfcmV2aWV3J11dKSx0b2RheV9k
+          ZWFkbGluZXM9c3VtKHJbJ2RheXNfcmVtYWluaW5nJ109PTAgZm9yIHIgaW4gdXBjb21pbmcpLHRv
+          bW9ycm93X2RlYWRsaW5lcz1zdW0oclsnZGF5c19yZW1haW5pbmcnXT09MSBmb3IgciBpbiB1cGNv
+          bWluZyksd2l0aGluXzdfZGF5cz1zdW0oMDw9clsnZGF5c19yZW1haW5pbmcnXTw9NyBmb3IgciBp
+          biB1cGNvbWluZyksd2l0aGluXzMwX2RheXM9bGVuKHVwY29taW5nKSxwZW5kaW5nX2ZpbGluZ3M9
+          bGVuKHBlbmRpbmcpLHN0YWxlX3ByaWNlcz1zdW0oclsnbWFya2V0X3N0YWxlJ10gZm9yIHIgaW4g
+          cm93cyksc2VjdXJpdHlfdmVyaWZpZWQ9c3VtKHJbJ3NlY3VyaXR5X3ZlcmlmaWVkJ10gZm9yIHIg
+          aW4gcm93cykscmV2ZXJzZV9zcGxpdF9tZW50aW9ucz1zdW0oclsnaGlzdG9yaWNhbF9zcGxpdF9t
+          ZW50aW9uZWQnXSBmb3IgciBpbiByb3dzKSxyZXZlcnNlX3NwbGl0X2VmZmVjdGl2ZV9yZXZpZXc9
+          c3VtKHJbJ3JldmVyc2Vfc3BsaXRfc3RhdHVzJ109PSdFRkZFQ1RJVkVfUkVWSUVXJyBmb3IgciBp
+          biByb3dzKSxleHRlbnNpb25fbWVudGlvbnM9c3VtKHJbJ2hpc3RvcmljYWxfZXh0ZW5zaW9uX21l
+          bnRpb25lZCddIGZvciByIGluIHJvd3MpKSkKICAgIGZvciBmaWVsZCxzdGF0dXMgaW4gWygnbGF0
+          ZXJfZGVhZGxpbmVzJywnTEFURVJfREVBRExJTkUnKSwoJ2V4cGlyZWRfZGVhZGxpbmVzJywnRVhQ
+          SVJFRF9SRVZJRVcnKSwoJ3JlZ2FpbmVkX3JldmlldycsJ1JFR0FJTkVEX1JFVklFVycpLCgnZGVs
+          aXN0aW5nX3JldmlldycsJ0RFTElTVElOR19SRVZJRVcnKSwoJ21hbnVhbF9yZXZpZXcnLCdNQU5V
+          QUxfUkVWSUVXJyldOiBTVEFUU1tmaWVsZF09c3VtKHJbJ2NsYXNzaWZpY2F0aW9uJ109PXN0YXR1
+          cyBmb3IgciBpbiByb3dzKQogICAgcGFydGlhbD1ib29sKFNUQVRTWydlcnJvcnMnXSBvciBwZW5k
+          aW5nIG9yIFNUQVRTWydzZWFyY2hfdHJ1bmNhdGVkJ10gb3IgU1RBVFNbJ2RvY3VtZW50X3RydW5j
+          YXRlZCddIG9yIFNUQVRTWyd0aW1lX2J1ZGdldF9oaXQnXSBvciBTVEFUU1sncHJpY2VfY3JlZGVu
+          dGlhbHNfbWlzc2luZyddIG9yIGxlbihmb2xsb3d1cF9vayk8bGVuKGNhbmRpZGF0ZV9jaWtzKSkK
+          ICAgIG91dHB1dD1kaWN0KHZlcnNpb249NCxyYWRhcj0nY29tcGxpYW5jZScsdXBkYXRlZD1kdC5k
+          YXRldGltZS5ub3coVVRDKS5pc29mb3JtYXQoKSxjb3ZlcmFnZV9wYXJ0aWFsPXBhcnRpYWwsbWFu
+          dWFsX3ZlcmlmaWNhdGlvbl9yZXF1aXJlZD1UcnVlLHN0YXRpc3RpY3M9ZGljdChTVEFUUyksaXRl
+          bXM9cm93cykKICAgIHNhdmUoJ2NvbXBsaWFuY2UtdjQtdGVzdC5qc29uJyxvdXRwdXQpOyBzYXZl
+          KCdjb21wbGlhbmNlLXY0LXBlbmRpbmcuanNvbicscGVuZGluZyk7IHNhdmUoJ2NvbXBsaWFuY2Ut
+          djQtaGlzdG9yeS5qc29uJyxsaXN0KEZJTElOR1MudmFsdWVzKCkpKTsgc2F2ZSgnY29tcGxpYW5j
+          ZS12NC1lcnJvcnMuanNvbicsRkFJTFVSRVMpCiAgICBmb3IgciBpbiByb3dzOiBwcmludChyWyd0
+          aWNrZXInXSwnfCBQcmljZTonLHJbJ21hcmtldF9wcmljZSddLCd8IFByaWNlIHN0YXR1czonLHJb
+          J3ByaWNlX3N0YXR1cyddLCd8IERlYWRsaW5lOicsclsnZGVhZGxpbmUnXSwnfCBEYXlzOicsclsn
+          ZGF5c19yZW1haW5pbmcnXSwnfCBTcGxpdDonLHJbJ3JldmVyc2Vfc3BsaXRfc3RhdHVzJ10sci5n
+          ZXQoJ3NwbGl0X3JhdGlvJyksci5nZXQoJ3NwbGl0X2RhdGUnKSwnfCBTdGF0dXM6JyxyWydjbGFz
+          c2lmaWNhdGlvbiddLCd8IFJldmlldzonLCcsJy5qb2luKHJbJ3Jldmlld19yZWFzb25zJ10pKQog
+          ICAgcHJpbnQoJz09PT09PT09PT0gQ09NUExJQU5DRSBWNCBTVU1NQVJZID09PT09PT09PT0nKTsg
+          cHJpbnQoanNvbi5kdW1wcyhkaWN0KFNUQVRTKSxpbmRlbnQ9MikpOyBwcmludCgnQ09WRVJBR0Ug
+          UEFSVElBTDonLHBhcnRpYWwpOyBwcmludCgnTUFOVUFMIFZFUklGSUNBVElPTiBSRVFVSVJFRCcp
+          OyBwcmludCgnUFJPRFVDVElPTiBXRUJTSVRFIFVOQ0hBTkdFRCcpCgppZiBfX25hbWVfXz09J19f
+          bWFpbl9fJzogbWFpbigpCg==
+          ENGINE_B64
+          python3 /tmp/stocksabq-compliance-v4.py
       - name: Upload Compliance V4 results
         if: ${{ always() && !inputs.self_test_only }}
         uses: actions/upload-artifact@v6
