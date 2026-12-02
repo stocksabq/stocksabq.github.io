@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Install tools
-        run: pip install requests beautifulsoup4 python-dateutil
+        run: pip install requests beautifulsoup4 python-dateutil lxml
 
       - name: StockSabq Compliance V1 engine
         env:
@@ -32,6 +32,7 @@ jobs:
           import time
           import datetime
           import requests
+          import math
 
           from pathlib import Path
           from urllib.parse import urlparse
@@ -230,11 +231,18 @@ jobs:
                           "type": form
                       }
 
+                  print("FEED OK:", form)
+
               except Exception as e:
                   stats["errors"] += 1
                   print("FEED ERROR:", form, str(e))
 
           stats["available_filings"] = len(filings)
+
+          print(
+              "Available filings:",
+              stats["available_filings"]
+          )
 
           if stats["feeds"] == 0:
               raise RuntimeError("SEC feeds unavailable")
@@ -444,7 +452,9 @@ jobs:
                   if not check:
                       continue
 
-                  listed = companies[filing["cik"]]
+                  listed = companies.get(
+                      filing["cik"], []
+                  )
 
                   for company in listed:
 
@@ -520,13 +530,13 @@ jobs:
               try:
                   price = float(bar["c"])
 
-                  if price <= 0:
+                  if not math.isfinite(price) or price <= 0:
                       continue
 
                   stamp = parser.isoparse(bar["t"])
 
                   age = (
-                      now - stamp
+                      datetime.datetime.now(UTC) - stamp
                   ).total_seconds()
 
                   row["market_price"] = price
@@ -579,7 +589,7 @@ jobs:
           output = {
               "version": 1,
               "radar": "compliance",
-              "updated": now.isoformat(),
+              "updated": datetime.datetime.now(UTC).isoformat(),
               "statistics": stats,
               "items": results
           }
