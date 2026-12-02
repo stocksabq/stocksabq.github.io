@@ -1,117 +1,439 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ستوك سبق | STOCKSABQ</title>
+<title>ستوك سبق | StockSabq - رادار الأسهم الأمريكية</title>
+
+<meta name="description" content="ستوك سبق منصة عربية لمتابعة الاندماجات والاستحواذات ومهل الامتثال وحقوق SPAC ومحفزات FDA في السوق الأمريكي.">
+
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://stocksabq.github.io/">
+<meta name="theme-color" content="#080f1c">
+
+<meta property="og:title" content="ستوك سبق | StockSabq">
+<meta property="og:description" content="فرص السوق تبدأ بالمعلومة">
+<meta property="og:url" content="https://stocksabq.github.io/">
+<meta property="og:type" content="website">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080f1c;color:#eef2f7;font-family:Arial,sans-serif}
-header{padding:25px;background:#101c30;border-bottom:1px solid #26354a}
-.logo{font-size:30px;font-weight:bold;color:#34d399}
-small{color:#94a3b8;letter-spacing:3px}
-main{max-width:1000px;margin:auto;padding:18px}
-.hero{padding:22px;background:linear-gradient(135deg,#123b39,#142238);border-radius:18px}
-h1{font-size:25px}
-h2{font-size:19px}
-p{line-height:1.8;color:#b8c5d6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:#111e30;border:1px solid #26354a;border-radius:14px;padding:17px;margin-bottom:12px}
-a{color:#34d399;text-decoration:none}
-input,button{width:100%;padding:13px;border-radius:9px;margin:7px 0;font-size:16px}
-input{background:#080f1c;color:white;border:1px solid #34445b}
-button{background:#34d399;color:#08251b;border:0;font-weight:bold;cursor:pointer}
-.result{font-size:25px;color:#34d399;padding:12px}
-footer{text-align:center;padding:25px;color:#94a3b8;font-size:12px}
-.tag{color:#34d399;font-size:12px}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:#080f1c;
+color:#eef2f7;
+font-family:Arial,sans-serif
+}
+header{
+padding:22px;
+background:#101c30;
+border-bottom:1px solid #26354a
+}
+.logo{
+font-size:32px;
+font-weight:bold;
+color:#34d399
+}
+small{
+color:#94a3b8;
+letter-spacing:3px
+}
+main{
+max-width:1050px;
+margin:auto;
+padding:18px
+}
+.hero{
+padding:25px;
+background:linear-gradient(135deg,#123b39,#142238);
+border:1px solid #28514e;
+border-radius:18px
+}
+h1{font-size:26px}
+h2{font-size:20px}
+p{
+line-height:1.8;
+color:#b8c5d6
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px
+}
+.card{
+background:#111e30;
+border:1px solid #26354a;
+border-radius:14px;
+padding:17px;
+margin-bottom:12px
+}
+.radar-card{
+display:block;
+color:#eef2f7;
+transition:.2s
+}
+.radar-card:hover{
+border-color:#34d399;
+background:#16283a
+}
+a{
+color:#34d399;
+text-decoration:none
+}
+input,button{
+width:100%;
+padding:13px;
+border-radius:9px;
+margin:7px 0;
+font-size:16px
+}
+input{
+background:#080f1c;
+color:white;
+border:1px solid #34445b
+}
+button{
+background:#34d399;
+color:#08251b;
+border:0;
+font-weight:bold;
+cursor:pointer
+}
+.result{
+font-size:19px;
+color:#34d399;
+padding:12px;
+line-height:1.8
+}
+footer{
+text-align:center;
+padding:25px;
+color:#94a3b8;
+font-size:12px
+}
+.tag{
+color:#34d399;
+font-size:12px
+}
+.badge{
+display:inline-block;
+padding:5px 10px;
+border-radius:20px;
+background:#173a32;
+color:#34d399;
+font-size:11px
+}
+.pending{
+background:#392e1b;
+color:#fbbf24
+}
+.icon{
+font-size:30px;
+margin-bottom:10px
+}
+.panel{
+display:none;
+scroll-margin-top:20px
+}
+.panel:target{
+display:block
+}
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+padding:15px 0;
+font-size:13px
+}
+nav a{
+color:#b8c5d6
+}
+.source{
+font-size:13px;
+color:#94a3b8
+}
+.stock-row{
+padding:12px;
+border-bottom:1px solid #26354a
+}
+@media(min-width:800px){
+.grid{
+grid-template-columns:repeat(4,minmax(0,1fr))
+}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">ستوك سبق ↗</div>
 <small>STOCKSABQ</small>
 </header>
+
 <main>
+
+<nav>
+<a href="./">الرئيسية</a>
+<a href="radar.html">الاندماجات</a>
+<a href="#compliance">الامتثال</a>
+<a href="#rights">الحقوق</a>
+<a href="#fda">FDA</a>
+</nav>
+
 <section class="hero">
-<span class="tag">النسخة التجريبية</span>
+<span class="badge">النسخة التجريبية</span>
 <h1>فرص السوق تبدأ بالمعلومة</h1>
-<p>منصتك العربية لمتابعة محفزات الأسهم الأمريكية والأخبار المؤثرة.</p>
+<p>منصتك العربية لرصد محفزات الأسهم الأمريكية ومتابعة الإفصاحات الرسمية وفرص السوق.</p>
 </section>
 
-<h2>رادار السوق</h2>
+<h2>رادار السوق الأمريكي</h2>
+
 <div class="grid">
-<div class="card">
-<h2>🤝 الاندماجات</h2>
-<p>متابعة صفقات الاستحواذ والاندماج.
- <a href="radar.html">فتح رادار الاندماجات</a>
+
+<a class="card radar-card" href="radar.html">
+<div class="icon">🤝</div>
+<h2>الاندماجات</h2>
+<span class="badge">متاح الآن</span>
+<p>رصد صفقات الاندماج والاستحواذ والفجوات السعرية المحتملة.</p>
+<span class="tag">فتح الرادار ←</span>
+</a>
+
+<a class="card radar-card" href="#compliance">
+<div class="icon">📊</div>
+<h2>الامتثال</h2>
+<span class="badge pending">قيد التطوير</span>
+<p>متابعة مهل الامتثال ومتطلبات استمرار الإدراج.</p>
+<span class="tag">فتح القسم ←</span>
+</a>
+
+<a class="card radar-card" href="#rights">
+<div class="icon">🎯</div>
+<h2>حقوق SPAC</h2>
+<span class="badge pending">قيد التطوير</span>
+<p>متابعة الحقوق ومواعيد التصويت وإغلاق الاندماجات.</p>
+<span class="tag">فتح القسم ←</span>
+</a>
+
+<a class="card radar-card" href="#fda">
+<div class="icon">💊</div>
+<h2>محفزات FDA</h2>
+<span class="badge pending">قيد التطوير</span>
+<p>متابعة الموافقات الدوائية والمواعيد التنظيمية.</p>
+<span class="tag">فتح القسم ←</span>
+</a>
+
 </div>
-<div class="card">
-<h2>📊 الامتثال</h2>
-<p>متابعة الشركات المهددة بفقدان الإدراج.</p>
-<a href="https://listingcenter.nasdaq.com/">ناسداك</a>
-</div>
-<div class="card">
-<h2>🎯 حقوق SPAC</h2>
-<p>متابعة الحقوق وصفقات الاندماج.</p>
-<a href="https://www.sec.gov/edgar/search/">البحث في SEC</a>
-</div>
-<div class="card">
-<h2>💊 محفزات FDA</h2>
-<p>متابعة أخبار الأدوية والموافقات.</p>
-<a href="https://www.fda.gov/drugs">المصدر الرسمي</a>
-</div>
-</div>
+
+<section class="card panel" id="compliance">
+<h2>📊 رادار مهل الامتثال</h2>
+<span class="badge pending">قيد التطوير</span>
+<p>نعمل على تطوير نظام لرصد مهل الامتثال للشركات المدرجة في السوق الأمريكي.</p>
+<p>البيانات التي سيعرضها الرادار:</p>
+<p>
+• رمز السهم<br>
+• سعر التداول<br>
+• الموعد النهائي للامتثال<br>
+• الأيام المتبقية<br>
+• حالة الامتثال<br>
+• التجميع العكسي<br>
+• مصدر الإفصاح الرسمي
+</p>
+<p class="source">
+المصدر المرجعي:
+<a href="https://listingcenter.nasdaq.com/" target="_blank" rel="noopener noreferrer">Nasdaq</a>
+</p>
+<a href="#">العودة للرئيسية ↑</a>
+</section>
+
+<section class="card panel" id="rights">
+<h2>🎯 رادار حقوق SPAC</h2>
+<span class="badge pending">قيد التطوير</span>
+<p>نعمل على تطوير رادار مستقل للحقوق المدرجة في السوق الأمريكي.</p>
+<p>
+• رمز الحقوق<br>
+• سعر الحقوق<br>
+• نسبة التحويل إلى أسهم<br>
+• موعد التصويت<br>
+• موعد إغلاق الاندماج<br>
+• القيمة النظرية للحقوق<br>
+• حالة الصفقة
+</p>
+<p class="source">
+المصدر المرجعي:
+<a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer">SEC</a>
+</p>
+<a href="#">العودة للرئيسية ↑</a>
+</section>
+
+<section class="card panel" id="fda">
+<h2>💊 رادار محفزات FDA</h2>
+<span class="badge pending">قيد التطوير</span>
+<p>نعمل على تطوير نظام لمتابعة المحفزات التنظيمية لشركات الأدوية والتقنية الحيوية.</p>
+<p>
+• رمز السهم<br>
+• اسم الدواء<br>
+• موعد PDUFA<br>
+• نوع المحفز<br>
+• حالة الطلب<br>
+• الأيام المتبقية<br>
+• المصدر الرسمي
+</p>
+<p class="source">
+المصدر المرجعي:
+<a href="https://www.fda.gov/drugs" target="_blank" rel="noopener noreferrer">FDA</a>
+</p>
+<a href="#">العودة للرئيسية ↑</a>
+</section>
 
 <section class="card">
 <h2>🔍 البحث عن سهم</h2>
-<input id="symbol" placeholder="رمز السهم مثل AAPL">
-<button onclick="searchStock()">عرض السهم والأخبار</button>
+<p>ابحث عن السهم في بيانات رادار ستوك سبق.</p>
+<input id="symbol" placeholder="رمز السهم مثل BRZE" autocapitalize="characters">
+<button onclick="searchStock()">البحث داخل ستوك سبق</button>
+<div id="stockResult" aria-live="polite"></div>
 </section>
 
 <section class="card">
 <h2>💰 حاسبة فجوة الاستحواذ</h2>
-<label>سعر السهم الحالي بالدولار</label>
+
+<label for="price">سعر السهم الحالي بالدولار</label>
 <input id="price" type="number" min="0" step="any" placeholder="2.50">
-<label>سعر الاستحواذ المقترح</label>
+
+<label for="target">سعر الاستحواذ المقترح</label>
 <input id="target" type="number" min="0" step="any" placeholder="4.00">
-<label>رأس المال بالدولار</label>
+
+<label for="capital">رأس المال بالدولار</label>
 <input id="capital" type="number" min="0" step="any" placeholder="1000">
+
 <button onclick="calculate()">احسب العائد المحتمل</button>
-<div id="result" class="result"></div>
+
+<div id="result" class="result" aria-live="polite"></div>
+
 <p>العائد افتراضي ويعتمد على إتمام الصفقة بالسعر المحدد، قبل الرسوم والضرائب.</p>
 </section>
 
 <section class="card">
-<h2>📰 مصادر الأخبار</h2>
-<p><a href="https://www.businesswire.com/">Business Wire</a></p>
-<p><a href="https://www.prnewswire.com/">PR Newswire</a></p>
-<p><a href="https://finance.yahoo.com/">Yahoo Finance</a></p>
-<p><a href="https://finviz.com/">Finviz</a></p>
+<h2>📰 المصادر الرسمية والإخبارية</h2>
+<p>روابط خارجية للاطلاع على الأخبار والمصادر الأصلية.</p>
+<p><a href="https://www.sec.gov/" target="_blank" rel="noopener noreferrer">SEC</a></p>
+<p><a href="https://www.businesswire.com/" target="_blank" rel="noopener noreferrer">Business Wire</a></p>
+<p><a href="https://www.prnewswire.com/" target="_blank" rel="noopener noreferrer">PR Newswire</a></p>
+<p><a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a></p>
+<p><a href="https://finviz.com/" target="_blank" rel="noopener noreferrer">Finviz</a></p>
 </section>
+
 </main>
 
 <footer>
-STOCKSABQ © 2026<br>
-ستوك سبق — المعلومات ليست توصيات استثمارية.
+STOCKSABQ © 2026<br><br>
+ستوك سبق — منصة عربية لرصد محفزات السوق الأمريكي.<br><br>
+المعلومات ليست توصيات استثمارية، وقد تكون الأسعار متأخرة.
 </footer>
 
 <script>
-function searchStock(){
-const s=document.getElementById('symbol').value.trim().toUpperCase();
-if(s) window.location.href='https://finance.yahoo.com/quote/'+encodeURIComponent(s)+'/';
+
+async function searchStock(){
+
+const symbol=document.getElementById('symbol').value.trim().toUpperCase();
+const result=document.getElementById('stockResult');
+
+result.replaceChildren();
+
+if(!/^[A-Z0-9.-]{1,15}$/.test(symbol)){
+result.textContent='أدخل رمز السهم الصحيح.';
+return;
 }
+
+result.textContent='جاري البحث...';
+
+try{
+
+const response=await fetch('radar.json?t='+Date.now());
+
+if(!response.ok){
+throw new Error('Data unavailable');
+}
+
+const data=await response.json();
+
+const matches=(data.items||[]).filter(
+item=>String(item.ticker||'').toUpperCase()===symbol
+);
+
+result.replaceChildren();
+
+if(!matches.length){
+result.textContent='السهم غير موجود في بيانات رادار الاندماجات الحالية.';
+return;
+}
+
+matches.forEach(item=>{
+
+const card=document.createElement('div');
+card.className='stock-row';
+
+const title=document.createElement('h2');
+title.textContent=item.ticker+' — '+(item.company||'');
+card.appendChild(title);
+
+function addLine(label,value){
+const p=document.createElement('p');
+p.textContent=label+value;
+card.appendChild(p);
+}
+
+addLine('سعر السوق: $',item.market_price??'غير متاح');
+
+addLine('سعر العرض المرشح: ',item.candidate_offer==null?'غير متاح':'$'+item.candidate_offer);
+
+addLine('الفجوة المحتملة: ',item.gap==null?'غير متاحة':item.gap+'%');
+
+addLine('درجة الدليل: ',item.confidence_score==null?'غير متاحة':item.confidence_score+'/100');
+
+addLine('حالة السعر: ',item.market_stale===false?'حديث وفق معيار الرادار':'قديم أو غير مؤكد');
+
+addLine('التحقق: ','تحتاج الصفقة إلى مراجعة');
+
+const link=document.createElement('a');
+link.href='radar.html';
+link.textContent='عرض رادار الاندماجات';
+card.appendChild(link);
+
+result.appendChild(card);
+
+});
+
+}catch(error){
+result.textContent='تعذر تحميل بيانات الرادار. حاول مرة أخرى.';
+}
+
+}
+
 function calculate(){
+
 const p=Number(document.getElementById('price').value);
 const t=Number(document.getElementById('target').value);
 const c=Number(document.getElementById('capital').value);
 const r=document.getElementById('result');
-if(p<=0||t<=0||c<=0){
+
+if(![p,t,c].every(v=>Number.isFinite(v)&&v>0)){
 r.textContent='أدخل القيم الصحيحة أولاً';
 return;
 }
+
 const gap=(t-p)/p;
-r.textContent='العائد المحتمل: '+(gap*100).toFixed(2)+'% | الربح أو الخسارة: $'+(c*gap).toFixed(2);
+
+r.textContent=
+'العائد المحتمل: '+(gap*100).toFixed(2)+'%'+
+' | الربح أو الخسارة: $'+(c*gap).toFixed(2)+
+' | القيمة النهائية: $'+(c*(1+gap)).toFixed(2);
+
 }
+
 </script>
+
 </body>
 </html>
