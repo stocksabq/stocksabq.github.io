@@ -1,0 +1,729 @@
+name: Test StockSabq V11
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install tools
+        run: pip install beautifulsoup4 pyyaml pandas-market-calendars
+
+      - name: StockSabq V11 verification engine
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import yaml
+          import math
+          import time
+          import datetime
+          import urllib.request
+          import urllib.parse
+          import urllib.error
+          import pandas_market_calendars as mcal
+          from pathlib import Path
+
+          UTC = datetime.timezone.utc
+
+          print("========== STOCKSABQ V11 ==========")
+
+          diagnostics = {
+              "market_requests": 0,
+              "market_http_errors": {},
+              "market_network_errors": 0,
+              "market_failed_batches": 0,
+              "market_missing_symbols": [],
+              "market_recovered_batches": 0,
+              "market_symbols_requested": 0,
+              "market_symbols_received": 0,
+              "market_credentials_missing": False
+          }
+
+          calendar = mcal.get_calendar("NYSE")
+
+          def parse_time(value):
+              stamp = datetime.datetime.fromisoformat(
+                  value.replace("Z", "+00:00")
+              )
+              if stamp.tzinfo is None:
+                  raise ValueError("Missing timezone")
+              return stamp.astimezone(UTC)
+
+          def price_state(stamp, now, schedule):
+              age = (now - stamp).total_seconds()
+
+              if age < -60:
+                  return "INVALID_TIMESTAMP"
+
+              if schedule.empty:
+                  return "CALENDAR_UNAVAILABLE"
+
+              opened = schedule[
+                  schedule["market_open"] <= now
+              ]
+
+              if opened.empty:
+                  return "CALENDAR_UNAVAILABLE"
+
+              session = opened.iloc[-1]
+              start = session["market_open"].to_pydatetime()
+              end = session["market_close"].to_pydatetime()
+
+              if start <= now < end:
+                  if stamp >= start and age <= 900:
+                      return "FRESH"
+                  return "STALE"
+
+              if (
+                  end - datetime.timedelta(minutes=15)
+                  <= stamp <= end
+              ):
+                  return "LAST_SESSION_CLOSE"
+
+              if stamp > end and age <= 900:
+                  return "EXTENDED_SESSION_REVIEW"
+
+              return "STALE"
+
+          def schedule_for(now):
+              return calendar.schedule(
+                  start_date=(
+                      now - datetime.timedelta(days=14)
+                  ).date(),
+                  end_date=(
+                      now + datetime.timedelta(days=1)
+                  ).date()
+              )
+
+          def valid_price(price):
+              return (
+                  isinstance(price, (int, float))
+                  and not isinstance(price, bool)
+                  and math.isfinite(price)
+                  and price > 0
+              )
+
+          assert valid_price(11.23)
+          assert not valid_price(None)
+          assert not valid_price(float("nan"))
+          assert not valid_price(0)
+
+          test_now = datetime.datetime(
+              2026, 12, 4, 16, 0, tzinfo=UTC
+          )
+
+          test_schedule = schedule_for(test_now)
+
+          assert price_state(
+              test_now - datetime.timedelta(minutes=5),
+              test_now,
+              test_schedule
+          ) == "FRESH"
+
+          assert price_state(
+              test_now - datetime.timedelta(minutes=40),
+              test_now,
+              test_schedule
+          ) == "STALE"
+
+          assert price_state(
+              test_now + datetime.timedelta(minutes=5),
+              test_now,
+              test_schedule
+          ) == "INVALID_TIMESTAMP"
+
+          weekend = datetime.datetime(
+              2026, 12, 5, 12, 0, tzinfo=UTC
+          )
+
+          assert price_state(
+              datetime.datetime(
+                  2026, 12, 4, 20, 59, tzinfo=UTC
+              ),
+              weekend,
+              schedule_for(weekend)
+          ) == "LAST_SESSION_CLOSE"
+
+          print("V11 PRICE TESTS PASSED")
+
+          def request_prices(symbols, headers):
+              params = urllib.parse.urlencode({
+                  "symbols": ",".join(symbols),
+                  "feed": "iex"
+              })
+
+              url = (
+                  "https://data.alpaca.markets"
+                  "/v2/stocks/bars/latest?" + params
+              )
+
+              for attempt in range(3):
+                  diagnostics["market_requests"] += 1
+
+                  try:
+                      time.sleep(0.4)
+
+                      request = urllib.request.Request(
+                          url,
+                          headers=headers
+                      )
+
+                      with urllib.request.urlopen(
+                          request, timeout=20
+                      ) as response:
+                          data = json.loads(response.read())
+
+                      bars = data.get("bars", {})
+
+                      if not isinstance(bars, dict):
+                          raise ValueError("Invalid bars")
+
+                      return bars, None
+
+                  except urllib.error.HTTPError as exc:
+                      code = exc.code
+                      label = str(code)
+
+                      diagnostics["market_http_errors"][label] = (
+                          diagnostics["market_http_errors"].get(
+                              label, 0
+                          ) + 1
+                      )
+
+                      print(
+                          "ALPACA HTTP ERROR:",
+                          code,
+                          "| Batch:", len(symbols),
+                          "| Attempt:", attempt + 1
+                      )
+
+                      if code in (400, 401, 403, 404, 422):
+                          return {}, code
+
+                      if attempt == 2:
+                          return {}, code
+
+                      delay = 2 ** attempt
+
+                      if code == 429:
+                          try:
+                              delay = max(
+                                  delay,
+                                  min(
+                                      30,
+                                      int(
+                                          exc.headers.get(
+                                              "Retry-After", "5"
+                                          )
+                                      )
+                                  )
+                              )
+                          except ValueError:
+                              delay = 5
+
+                      time.sleep(delay)
+
+                  except Exception as exc:
+                      diagnostics["market_network_errors"] += 1
+
+                      print(
+                          "ALPACA NETWORK ERROR:",
+                          type(exc).__name__
+                      )
+
+                      if attempt == 2:
+                          return {}, "NETWORK"
+
+                      time.sleep(2 ** attempt)
+
+              return {}, "UNKNOWN"
+
+          def load_market(symbols, headers):
+              market = {}
+              blocked = False
+              started = time.monotonic()
+
+              diagnostics["market_symbols_requested"] = len(symbols)
+
+              def recover(batch):
+                  nonlocal blocked
+
+                  if not batch or blocked:
+                      return
+
+                  if (
+                      diagnostics["market_requests"] >= 120
+                      or time.monotonic() - started > 180
+                  ):
+                      blocked = True
+                      print("MARKET REQUEST BUDGET REACHED")
+                      return
+
+                  bars, error = request_prices(batch, headers)
+
+                  if error is None:
+                      market.update({
+                          symbol: bar
+                          for symbol, bar in bars.items()
+                          if symbol in batch
+                          and isinstance(bar, dict)
+                      })
+                      return
+
+                  diagnostics["market_failed_batches"] += 1
+
+                  if error in (401, 403, 429):
+                      blocked = True
+                      print("MARKET CIRCUIT BREAKER:", error)
+                      return
+
+                  if (
+                      error in (400, 404, 422)
+                      and len(batch) > 1
+                  ):
+                      before = len(market)
+                      middle = len(batch) // 2
+
+                      recover(batch[:middle])
+                      recover(batch[middle:])
+
+                      if len(market) > before:
+                          diagnostics[
+                              "market_recovered_batches"
+                          ] += 1
+
+              for start in range(0, len(symbols), 25):
+                  if blocked:
+                      break
+                  recover(symbols[start:start + 25])
+
+              diagnostics["market_symbols_received"] = len(market)
+
+              diagnostics["market_missing_symbols"] = sorted(
+                  set(symbols) - set(market)
+              )
+
+              return market
+
+          def market_info_v11(market, ticker):
+              bar = market.get(ticker)
+
+              if not bar:
+                  return None, True, None
+
+              try:
+                  price = float(bar["c"])
+                  stamp = parse_time(bar["t"])
+                  now = datetime.datetime.now(UTC)
+
+                  if not valid_price(price):
+                      return None, True, None
+
+                  state = price_state(
+                      stamp, now, schedule_for(now)
+                  )
+
+                  if state == "INVALID_TIMESTAMP":
+                      return None, True, None
+
+                  return price, state != "FRESH", bar["t"]
+
+              except Exception:
+                  return None, True, None
+
+          def get_script(path, step_name):
+              workflow = yaml.safe_load(
+                  Path(path).read_text(encoding="utf-8")
+              )
+
+              source = next(
+                  step["run"]
+                  for step in workflow["jobs"]["test"]["steps"]
+                  if step.get("name") == step_name
+              )
+
+              return source.split("\n", 1)[1].rsplit(
+                  "\nPY", 1
+              )[0]
+
+          v7 = get_script(
+              ".github/workflows/test-radar-v7.yml",
+              "StockSabq V7 unified radar"
+          )
+
+          v10 = get_script(
+              ".github/workflows/test-radar-v10.yml",
+              "StockSabq V10 verification engine"
+          )
+
+          start_marker = "market = {}"
+          end_marker = "def read_documents(item):"
+
+          if v7.count(start_marker) != 1:
+              raise RuntimeError("V7 market marker changed")
+
+          if v7.count(end_marker) != 1:
+              raise RuntimeError("V7 document marker changed")
+
+          start = v7.index(start_marker)
+          end = v7.index(end_marker, start)
+
+          replacement = '''
+          market = {}
+
+          symbols = sorted({
+              item["ticker"]
+              for item in filings.values()
+          })
+
+          if key and secret:
+              alpaca_headers = {
+                  "APCA-API-KEY-ID": key,
+                  "APCA-API-SECRET-KEY": secret
+              }
+
+              market = v11_load_market(
+                  symbols,
+                  alpaca_headers
+              )
+          else:
+              v11_diagnostics["market_credentials_missing"] = True
+              print("ALPACA CREDENTIALS MISSING")
+
+          def market_info(ticker):
+              return v11_market_info(market, ticker)
+
+          '''
+
+          v7 = v7[:start] + replacement + v7[end:]
+
+          marker = 'ns = {"scanned_urls": set()}'
+
+          if v10.count(marker) != 1:
+              raise RuntimeError("V10 namespace changed")
+
+          v10 = v10.replace(
+              marker,
+              '''
+          ns = {
+              "scanned_urls": set(),
+              "v11_load_market": v11_load_market,
+              "v11_market_info": v11_market_info,
+              "v11_diagnostics": v11_diagnostics
+          }
+          '''
+          )
+
+          start_marker = "workflow = yaml.safe_load("
+          end_marker = 'marker = "in eligible[:60]:"'
+
+          if v10.count(start_marker) != 1:
+              raise RuntimeError("V10 source marker changed")
+
+          if v10.count(end_marker) != 1:
+              raise RuntimeError("V10 scan marker changed")
+
+          start = v10.index(start_marker)
+          end = v10.index(end_marker, start)
+
+          v10 = (
+              v10[:start]
+              + "script = v11_v7_source\n\n"
+              + v10[end:]
+          )
+
+          compile(v7, "stocksabq_v11_v7", "exec")
+          compile(v10, "stocksabq_v11_v10", "exec")
+
+          print("V11 SOURCE COMPILATION PASSED")
+
+          namespace = {
+              "v11_v7_source": v7,
+              "v11_load_market": load_market,
+              "v11_market_info": market_info_v11,
+              "v11_diagnostics": diagnostics
+          }
+
+          exec(
+              compile(v10, "stocksabq_v11", "exec"),
+              namespace
+          )
+
+          output = json.loads(
+              Path("radar-v10-test.json").read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          pending = json.loads(
+              Path("radar-v10-pending.json").read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          engine = namespace["ns"]
+          now = datetime.datetime.now(UTC)
+          schedule = schedule_for(now)
+
+          review = {}
+          clean = []
+
+          for row in output["items"]:
+              row = dict(row)
+              ticker = row.get("ticker")
+
+              price, stale, stamp = engine["market_info"](
+                  ticker
+              )
+
+              state = "UNKNOWN"
+
+              if price is not None and stamp:
+                  try:
+                      state = price_state(
+                          parse_time(stamp),
+                          now,
+                          schedule
+                      )
+                  except Exception:
+                      state = "UNKNOWN"
+
+              row["price_state"] = state
+              row["market_stale"] = state != "FRESH"
+              row["verified"] = False
+              row["target_verified"] = False
+              row["premium"] = None
+
+              if state != "FRESH":
+                  row["gap"] = None
+                  row["indicative_premium"] = None
+
+                  if row.get("classification") in (
+                      "POTENTIAL_GAP",
+                      "NO_POSITIVE_GAP"
+                  ):
+                      row["classification"] = (
+                          "STALE_OR_UNKNOWN_PRICE"
+                      )
+
+                      row["verification_reason"] = (
+                          "PRICE_NOT_FRESH"
+                      )
+
+              if price is None:
+                  row["market_price"] = None
+                  row["market_time"] = None
+                  row["gap"] = None
+                  row["indicative_premium"] = None
+                  review[row["url"]] = row
+                  continue
+
+              if not valid_price(price):
+                  continue
+
+              if not 1 <= price <= 50:
+                  continue
+
+              row["market_price"] = price
+              row["market_time"] = stamp
+
+              if (
+                  row.get("classification") == "POTENTIAL_GAP"
+                  and row.get("confidence_score", 0) < 95
+              ):
+                  row["classification"] = "OFFER_REVIEW"
+                  row["gap"] = None
+                  row["indicative_premium"] = None
+
+              clean.append(row)
+
+          for row in engine["results"]:
+              ticker = row.get("ticker")
+
+              if not ticker:
+                  continue
+
+              price, stale, stamp = engine["market_info"](
+                  ticker
+              )
+
+              if price is not None:
+                  continue
+
+              item = dict(row)
+
+              original = engine["filings"].get(
+                  item["url"], {}
+              )
+
+              item["date"] = original.get("date", "")
+              item["type"] = original.get("type", "")
+              item["market_price"] = None
+              item["market_time"] = None
+              item["market_stale"] = True
+              item["price_state"] = "UNKNOWN"
+              item["gap"] = None
+              item["premium"] = None
+              item["indicative_premium"] = None
+              item["verified"] = False
+              item["target_verified"] = False
+              item["review_reason"] = "MARKET_PRICE_MISSING"
+
+              review[item["url"]] = item
+
+          clean.sort(
+              key=lambda row: (
+                  row.get("classification") == "POTENTIAL_GAP",
+                  row.get("market_stale") is False,
+                  row.get("confidence_score", 0),
+                  row.get("gap") or 0
+              ),
+              reverse=True
+          )
+
+          stats = output["statistics"]
+
+          stats["total"] = len(clean)
+
+          stats["potential_opportunities"] = sum(
+              row.get("classification") == "POTENTIAL_GAP"
+              for row in clean
+          )
+
+          stats["fresh_potential_opportunities"] = sum(
+              row.get("classification") == "POTENTIAL_GAP"
+              and row.get("market_stale") is False
+              for row in clean
+          )
+
+          stats["confirmed_opportunities"] = 0
+
+          stats["stale_prices"] = sum(
+              row.get("market_stale") is True
+              for row in clean
+          )
+
+          stats["fresh_prices"] = sum(
+              row.get("price_state") == "FRESH"
+              for row in clean
+          )
+
+          stats["last_session_prices"] = sum(
+              row.get("price_state") == "LAST_SESSION_CLOSE"
+              for row in clean
+          )
+
+          stats["unknown_price_review"] = len(review)
+
+          stats["sec_and_evidence_errors"] = stats.get(
+              "errors", 0
+          )
+
+          stats["market_diagnostics"] = diagnostics
+
+          requested = diagnostics["market_symbols_requested"]
+          received = diagnostics["market_symbols_received"]
+
+          stats["market_coverage_pct"] = (
+              round(received / requested * 100, 2)
+              if requested else 0
+          )
+
+          blockers = []
+
+          if stats.get("feeds", 0) != 10:
+              blockers.append("SEC_FEED_COVERAGE_INCOMPLETE")
+
+          if stats.get("scanned", 0) <= 0:
+              blockers.append("NO_FILINGS_SCANNED")
+
+          if stats["sec_and_evidence_errors"] > 0:
+              blockers.append("SEC_OR_EVIDENCE_ERRORS")
+
+          if diagnostics["market_credentials_missing"]:
+              blockers.append("MARKET_CREDENTIALS_MISSING")
+
+          if stats["market_coverage_pct"] < 80:
+              blockers.append("MARKET_COVERAGE_BELOW_80_PERCENT")
+
+          if diagnostics["market_failed_batches"] > 0:
+              blockers.append("MARKET_BATCH_ERRORS_REQUIRE_REVIEW")
+
+          if not clean:
+              blockers.append("EMPTY_RADAR")
+
+          stats["publication_blockers"] = blockers
+          stats["publication_ready"] = False
+
+          for row in clean:
+              assert valid_price(row["market_price"])
+              assert 1 <= row["market_price"] <= 50
+
+              assert (
+                  row.get("exchange") or ""
+              ).upper() in engine["allowed"]
+
+              if row.get("market_stale"):
+                  assert row.get("gap") is None
+
+              if row.get("classification") == "POTENTIAL_GAP":
+                  assert row.get("confidence_score", 0) >= 95
+                  assert row.get("market_stale") is False
+                  assert row.get("gap", 0) > 0
+
+              assert row["verified"] is False
+
+          output["version"] = 11
+          output["updated"] = now.isoformat()
+          output["items"] = clean
+          output["test_only"] = True
+
+          files = {
+              "radar-v11-test.json": output,
+              "radar-v11-pending.json": pending,
+              "radar-v11-review.json": list(review.values()),
+              "radar-v11-diagnostics.json": diagnostics
+          }
+
+          for filename, content in files.items():
+              Path(filename).write_text(
+                  json.dumps(
+                      content,
+                      ensure_ascii=False,
+                      indent=2,
+                      allow_nan=False
+                  ),
+                  encoding="utf-8"
+              )
+
+          print("========== V11 SUMMARY ==========")
+          print(json.dumps(stats, indent=2))
+          print("V11 OUTPUT VALIDATION PASSED")
+          print("V11 TEST JSON READY")
+          print("PRODUCTION WEBSITE UNCHANGED")
+          print("========== END V11 ==========")
+          PY
+
+      - name: Upload V11 results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stocksabq-v11-test
+          if-no-files-found: warn
+          path: |
+            radar-v11-test.json
+            radar-v11-pending.json
+            radar-v11-review.json
+            radar-v11-diagnostics.json
