@@ -1,11 +1,11 @@
 {
   "version": 11,
-  "updated": "2026-12-04T22:13:45.227360+00:00",
+  "updated": "2026-12-04T23:17:33.340642+00:00",
   "statistics": {
     "feeds": 10,
-    "available_filings": 202,
+    "available_filings": 199,
     "scanned": 120,
-    "documents_read": 216,
+    "documents_read": 221,
     "evidence_documents": 5,
     "strong_target_evidence": 1,
     "rejected_offer_candidates": 4,
@@ -13,7 +13,7 @@
     "fresh_potential_opportunities": 0,
     "confirmed_opportunities": 0,
     "stale_prices": 72,
-    "pending_filings": 82,
+    "pending_filings": 79,
     "total": 72,
     "errors": 0,
     "fresh_prices": 0,
@@ -30,8 +30,8 @@
       "market_failed_batches": 0,
       "market_recovered_batches": 0,
       "market_missing_symbols": [],
-      "market_symbols_requested": 185,
-      "market_symbols_received": 185,
+      "market_symbols_requested": 183,
+      "market_symbols_received": 183,
       "market_credentials_missing": false,
       "isolated_symbols": {},
       "unresolved_symbols": [],
@@ -694,7 +694,7 @@
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
-      "status": "Offer requires review",
+      "status": "AGREEMENT_MENTION",
       "vote_date": null,
       "closing_date": null,
       "target_verified": false,
@@ -714,7 +714,6 @@
       "confidence_score": 0,
       "deal_price": null,
       "verification_reason": "NO_UNIQUE_OFFER",
-      "summary_ar": "Offer requires review",
       "reference_gap": null,
       "price_state": "LAST_SESSION_CLOSE"
     },
@@ -1156,7 +1155,7 @@
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
-      "status": "Offer requires review",
+      "status": "STATUS_UNCONFIRMED",
       "vote_date": null,
       "closing_date": null,
       "target_verified": false,
@@ -1176,7 +1175,6 @@
       "confidence_score": 0,
       "deal_price": null,
       "verification_reason": "NO_UNIQUE_OFFER",
-      "summary_ar": "Offer requires review",
       "reference_gap": null,
       "price_state": "LAST_SESSION_CLOSE"
     },
@@ -2073,7 +2071,7 @@
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
-      "status": "Offer requires review",
+      "status": "AGREEMENT_MENTION",
       "vote_date": null,
       "closing_date": null,
       "target_verified": false,
@@ -2093,7 +2091,6 @@
       "confidence_score": 0,
       "deal_price": null,
       "verification_reason": "NO_UNIQUE_OFFER",
-      "summary_ar": "Offer requires review",
       "reference_gap": null,
       "price_state": "STALE"
     },
@@ -2421,5 +2418,5 @@
   "engine_version": "11.1",
   "test_only": false,
   "publication_mode": "production",
-  "published_at": "2026-12-04T22:13:45.940475+00:00"
+  "published_at": "2026-12-04T23:17:33.972062+00:00"
 }
