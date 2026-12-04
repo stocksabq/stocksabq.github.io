@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#081410">
+<title>ستوك سبق | StockSabq V12</title>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#081410;
+  --panel:#101f1b;
+  --green:#32d19b;
+  --red:#ff626d;
+  --gold:#f5c451;
+  --muted:#9baea6;
+  --border:#263d34;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  padding-bottom:90px;
+}
+button,input{font:inherit}
+button{
+  cursor:pointer;
+  background:var(--panel);
+  color:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#081410;
+  border-bottom:1px solid var(--border);
+  padding:14px;
+}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.brand{
+  font-size:23px;
+  font-weight:900;
+  direction:ltr;
+}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.search{
+  width:100%;
+  margin-top:14px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--panel);
+  color:white;
+  font-size:16px;
+}
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:16px;
+}
+.hero{
+  text-align:center;
+  padding:28px 12px;
+  border:1px solid #245541;
+  border-radius:22px;
+  background:linear-gradient(145deg,#10372a,#081410);
+}
+.hero h1{font-size:30px;margin:10px}
+.hero p{color:var(--green);font-size:22px}
+.logo{
+  width:110px;
+  height:110px;
+  object-fit:contain;
+  border-radius:24px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:16px 0;
+}
+.tile,.stock{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:15px;
+}
+.tile{
+  text-align:center;
+  min-height:95px;
+}
+.tile strong{
+  display:block;
+  font-size:25px;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.stock{
+  margin-bottom:10px;
+}
+.stock-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.symbol{
+  font-size:22px;
+  font-weight:900;
+  direction:ltr;
+}
+.star{
+  color:var(--gold);
+  font-size:24px;
+  padding:5px 12px;
+}
+.price{
+  font-size:20px;
+  direction:ltr;
+}
+.details{
+  border-top:1px solid var(--border);
+  margin-top:12px;
+  padding-top:12px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+a{color:var(--green)}
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:15;
+  background:#0b1c16;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:8px 4px;
+  padding-bottom:calc(8px + env(safe-area-inset-bottom));
+}
+nav button{
+  border:0;
+  background:none;
+  font-size:12px;
+  padding:6px;
+}
+nav span{
+  display:block;
+  font-size:23px;
+  margin-bottom:4px;
+}
+aside{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  width:min(85%,340px);
+  background:#0c1e17;
+  border-left:1px solid var(--border);
+  padding:16px;
+  overflow:auto;
+  z-index:30;
+}
+aside[hidden]{display:none}
+.side-item{
+  width:100%;
+  text-align:right;
+  margin-bottom:6px;
+}
+#status{
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+  padding:12px 0;
+}
+.note{
+  color:var(--gold);
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <button id="menu">☰</button>
+    <div class="brand">
+      STOCK<span class="green">SABQ</span>
+    </div>
+    <button id="fav" class="gold">★</button>
+  </div>
+
+  <input id="search" class="search"
+    placeholder="🔍 ابحث عن رمز السهم أو اسم الشركة"
+    autocomplete="off">
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <img class="logo" src="logo.png"
+      alt="شعار ستوك سبق"
+      onerror="this.hidden=true">
+    <h1>ستوك <span class="green">سبق</span></h1>
+    <p>من سبق لبق</p>
+    <div class="muted">المعلومة • التحليل • التوقيت</div>
+    <small class="note">V12 — نسخة تجريبية</small>
+  </section>
+
+  <section class="grid">
+    <button class="tile" id="allTile">
+      <strong id="count">—</strong>
+      الأسهم المرصودة
+    </button>
+    <button class="tile" id="favTile">
+      <strong id="favCount">0</strong>
+      الأسهم المفضلة
+    </button>
+    <div class="tile">
+      <strong>SEC</strong>
+      الإفصاحات الرسمية
+    </div>
+    <button class="tile" id="refresh">
+      <strong>↻</strong>
+      تحديث البيانات
+    </button>
+  </section>
+
+  <div id="status">جاري تحميل البيانات...</div>
+
+  <h2 id="heading">سبق السوق</h2>
+  <div id="results"></div>
+</main>
+
+<aside id="sidebar" hidden>
+  <div class="top">
+    <h3>دليل الأسهم المرصودة</h3>
+    <button id="close">✕</button>
+  </div>
+  <div id="sideList"></div>
+</aside>
+
+<nav>
+  <button id="home">
+    <span>⌂</span>الرئيسية
+  </button>
+  <button id="opportunities">
+    <span class="green">◉</span>سبق السوق
+  </button>
+  <button id="searchNav">
+    <span>⌕</span>البحث
+  </button>
+  <button id="favNav">
+    <span class="gold">★</span>المفضلة
+  </button>
+  <button id="menuNav">
+    <span>☰</span>القائمة
+  </button>
+</nav>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let rows = [];
+let mode = "all";
+let selected = "";
+
+let favorites = [];
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("stocksabq-favorites") || "[]"
+  );
+  if(Array.isArray(saved)){
+    favorites = saved.filter(x => typeof x === "string");
+  }
+} catch(e){}
+
+function element(tag,text,cls){
+  const el = document.createElement(tag);
+  if(text !== undefined) el.textContent = text;
+  if(cls) el.className = cls;
+  return el;
+}
+
+function ticker(row){
+  return String(
+    row.ticker || row.symbol || ""
+  ).trim().toUpperCase();
+}
+
+function company(row){
+  return String(
+    row.company || row.company_name || row.name || ""
+  );
+}
+
+function number(value){
+  if(value === null || value === undefined || value === ""){
+    return null;
+  }
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function money(value){
+  const n = number(value);
+  return n === null ? "غير متاح" :
+    "$" + n.toFixed(n < 1 ? 4 : 2);
+}
+
+function uniqueStocks(){
+  return [...new Set(
+    rows.map(ticker).filter(Boolean)
+  )].sort();
+}
+
+function toggleFavorite(symbol){
+  if(favorites.includes(symbol)){
+    favorites = favorites.filter(x => x !== symbol);
+  }else{
+    favorites.push(symbol);
+  }
+
+  try{
+    localStorage.setItem(
+      "stocksabq-favorites",
+      JSON.stringify(favorites)
+    );
+  }catch(e){
+    $("status").textContent =
+      "تعذر حفظ المفضلة على هذا الجهاز.";
+  }
+
+  render();
+}
+
+function showAll(){
+  mode = "all";
+  selected = "";
+  $("search").value = "";
+  render();
+}
+
+function showFavorites(){
+  mode = "favorites";
+  selected = "";
+  $("search").value = "";
+  render();
+}
+
+function showStock(symbol){
+  selected = symbol;
+  mode = "stock";
+  $("search").value = symbol;
+  $("sidebar").hidden = true;
+  render();
+  window.scrollTo(0,0);
+}
+
+function renderSidebar(){
+  const list = $("sideList");
+  list.replaceChildren();
+
+  uniqueStocks().forEach(symbol => {
+    const btn = element(
+      "button",
+      symbol + (favorites.includes(symbol) ? " ★" : ""),
+      "side-item"
+    );
+    btn.onclick = () => showStock(symbol);
+    list.append(btn);
+  });
+}
+
+function render(){
+  const results = $("results");
+  results.replaceChildren();
+
+  const query = $("search").value.trim().toUpperCase();
+
+  $("count").textContent = uniqueStocks().length;
+  $("favCount").textContent = favorites.length;
+
+  $("heading").textContent =
+    mode === "favorites" ? "الأسهم المفضلة" :
+    mode === "stock" ? selected :
+    query ? "نتائج البحث" : "سبق السوق";
+
+  let filtered = rows.filter(row => {
+    const symbol = ticker(row);
+
+    if(mode === "favorites" &&
+       !favorites.includes(symbol)) return false;
+
+    if(mode === "stock" &&
+       symbol !== selected) return false;
+
+    return !query ||
+      symbol.includes(query) ||
+      company(row).toUpperCase().includes(query);
+  });
+
+  if(!filtered.length){
+    results.append(element(
+      "p",
+      "لا توجد بيانات مطابقة ضمن الرادار الحالي.",
+      "muted"
+    ));
+  }
+
+  filtered.forEach(row => {
+    const symbol = ticker(row);
+    const card = element("article",undefined,"stock");
+    const head = element("div",undefined,"stock-head");
+    const info = element("div");
+
+    const name = element("button",symbol,"symbol green");
+    name.onclick = () => showStock(symbol);
+
+    info.append(name);
+    info.append(element("p",company(row),"muted"));
+
+    const star = element(
+      "button",
+      favorites.includes(symbol) ? "★" : "☆",
+      "star"
+    );
+    star.onclick = () => toggleFavorite(symbol);
+
+    head.append(info,star);
+    card.append(head);
+
+    const price = row.price ?? row.current_price;
+    const offer = row.offer_price ?? row.target_price;
+
+    card.append(element(
+      "div","السعر: " + money(price),"price"
+    ));
+
+    const change = number(
+      row.change_pct ?? row.change_percent
+    );
+
+    if(change !== null){
+      card.append(element(
+        "p",
+        (change > 0 ? "+" : "") +
+        change.toFixed(2) + "%",
+        change > 0 ? "green" :
+        change < 0 ? "red" : "muted"
+      ));
+    }else{
+      card.append(element(
+        "p","نسبة التغير غير متاحة","muted"
+      ));
+    }
+
+    const details = element("div",undefined,"details");
+
+    if(number(offer) !== null){
+      details.append(element(
+        "div","سعر الصفقة المرصود: " + money(offer)
+      ));
+    }
+
+    const state = String(
+      row.price_state || row.price_status || ""
+    );
+
+    const states = {
+      FRESH:"حديث وقت الفحص",
+      STALE:"سعر قديم",
+      LAST_SESSION_CLOSE:"إغلاق الجلسة السابقة",
+      EXTENDED_SESSION_REVIEW:"تداول ممتد — للمراجعة"
+    };
+
+    details.append(element(
+      "div",
+      "حالة السعر: " +
+      (states[state] || "غير مؤكدة"),
+      "note"
+    ));
+
+    const form = row.form || row.form_type;
+
+    if(form){
+      const line = element("div","نوع الإفصاح: ");
+      const code = element("bdi",String(form));
+      line.append(code);
+      details.append(line);
+    }
+
+    details.append(element(
+      "div","إشارة مرصودة — تحتاج إلى التحقق","muted"
+    ));
+
+    const url = row.url || row.sec_url || row.filing_url;
+
+    if(url){
+      try{
+        const u = new URL(url);
+
+        if(u.protocol === "https:" &&
+          (u.hostname === "sec.gov" ||
+           u.hostname.endsWith(".sec.gov"))){
+
+          const link = element("a","عرض الإفصاح الرسمي");
+          link.href = u.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          details.append(link);
+        }
+      }catch(e){}
+    }
+
+    card.append(details);
+    results.append(card);
+  });
+
+  renderSidebar();
+}
+
+async function load(){
+  $("status").textContent = "جاري تحديث البيانات...";
+
+  try{
+    const response = await fetch(
+      "../radar.json?t=" + Date.now(),
+      {cache:"no-store"}
+    );
+
+    if(!response.ok){
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    const list = Array.isArray(data) ? data :
+      [data.results,data.items,data.radar,
+       data.stocks,data.data,data.filings]
+       .find(Array.isArray);
+
+    if(!Array.isArray(list)){
+      throw new Error("بنية بيانات غير معروفة");
+    }
+
+    rows = list.filter(
+      row => row && typeof row === "object" && ticker(row)
+    );
+
+    const stamp = data.updated || data.published_at || "";
+    const date = new Date(stamp);
+
+    $("status").textContent =
+      "المصدر: رادار ستوك سبق | " +
+      (Number.isFinite(date.getTime()) ?
+        date.toLocaleString("ar-SA",{
+          timeZone:"Asia/Riyadh"
+        }) : "وقت التحديث غير متاح");
+
+    render();
+
+  }catch(error){
+    $("status").textContent =
+      "تعذر تحميل البيانات: " + error.message;
+    render();
+  }
+}
+
+$("search").addEventListener("input",()=>{
+  mode = "all";
+  selected = "";
+  render();
+});
+
+$("menu").onclick =
+$("menuNav").onclick = ()=>{
+  $("sidebar").hidden = false;
+};
+
+$("close").onclick = ()=>{
+  $("sidebar").hidden = true;
+};
+
+$("fav").onclick =
+$("favTile").onclick =
+$("favNav").onclick = showFavorites;
+
+$("home").onclick =
+$("allTile").onclick =
+$("opportunities").onclick = showAll;
+
+$("searchNav").onclick = ()=>{
+  $("search").focus();
+};
+
+$("refresh").onclick = load;
+
+load();
+</script>
+
+</body>
+</html>
