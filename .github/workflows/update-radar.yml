@@ -1,5 +1,4 @@
-
-name: Update SEC radar V10
+name: Update SEC radar
 
 on:
   workflow_dispatch:
@@ -16,15 +15,19 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
-      - uses: actions/checkout@v5
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Install tools
-        run: pip install beautifulsoup4 pyyaml
+        run: |
+          python3 -m pip install beautifulsoup4 pyyaml pandas-market-calendars
 
-      - name: StockSabq V10 production radar
+      - name: Run StockSabq V11.1 engine
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
@@ -32,238 +35,511 @@ jobs:
         run: |
           python3 - <<'PY'
           import yaml
-          import json
-          import math
+          import subprocess
           import os
           from pathlib import Path
 
-          print('========== STOCKSABQ V10 PRODUCTION ==========')
-
-          engine = Path(
-              '.github/workflows/test-radar-v10.yml'
+          path = Path(
+              ".github/workflows/test-radar-v11.yml"
           )
-
-          if not engine.exists():
-              raise RuntimeError('V10 engine missing')
 
           workflow = yaml.safe_load(
-              engine.read_text(encoding='utf-8')
+              path.read_text(encoding="utf-8")
           )
 
-          source = next(
-              s['run']
-              for s in workflow['jobs']['test']['steps']
-              if s.get('name') ==
-              'StockSabq V10 verification engine'
-          )
+          steps = workflow["jobs"]["test"]["steps"]
 
-          script = source.split('\n', 1)[1]
-          script = script.rsplit('\nPY', 1)[0]
+          matches = [
+              step["run"]
+              for step in steps
+              if step.get("name") ==
+              "StockSabq V11.1 verification engine"
+          ]
 
-          namespace = {}
-
-          exec(
-              compile(script, 'stocksabq_v10', 'exec'),
-              namespace
-          )
-
-          output = json.loads(
-              Path('radar-v10-test.json').read_text(
-                  encoding='utf-8'
-              )
-          )
-
-          pending = json.loads(
-              Path('radar-v10-pending.json').read_text(
-                  encoding='utf-8'
-              )
-          )
-
-          stats = output['statistics']
-          items = output['items']
-
-          if stats.get('feeds', 0) <= 0:
-              raise RuntimeError('SEC unavailable')
-
-          if stats.get('scanned', 0) <= 0:
-              raise RuntimeError('No filings scanned')
-
-          if stats.get('errors', 0) > 0:
+          if len(matches) != 1:
               raise RuntimeError(
-                  'Engine errors detected. Publication stopped.'
+                  "V11.1 engine not found"
               )
 
-          if not items:
-              raise RuntimeError('Empty radar output')
-
-          if not isinstance(pending, list):
-              raise RuntimeError('Invalid pending data')
-
-          allowed = {
-              'NASDAQ',
-              'NYSE',
-              'NYSE AMERICAN'
-          }
-
-          labels = {
-              'POTENTIAL_GAP':
-                  'Potential opportunity',
-              'OFFER_REVIEW':
-                  'Offer requires review',
-              'STATUS_REVIEW':
-                  'Deal status requires review',
-              'ARCHIVED_REVIEW':
-                  'Archived filing',
-              'STALE_OR_UNKNOWN_PRICE':
-                  'Market price requires update',
-              'NO_POSITIVE_GAP':
-                  'No positive gap'
-          }
-
-          clean = []
-
-          for row in items:
-
-              if (
-                  row.get('exchange') or ''
-              ).upper() not in allowed:
-                  continue
-
-              price = row.get('market_price')
-
-              if not isinstance(price, (int, float)):
-                  continue
-
-              if not math.isfinite(price):
-                  continue
-
-              if not 1 <= price <= 50:
-                  continue
-
-              row['verified'] = False
-              row['target_verified'] = False
-              row['premium'] = None
-
-              classification = row.get(
-                  'classification', ''
-              )
-
-              score = row.get(
-                  'confidence_score', 0
-              )
-
-              if (
-                  classification == 'POTENTIAL_GAP'
-                  and score < 95
-              ):
-                  classification = 'OFFER_REVIEW'
-                  row['classification'] = classification
-                  row['verification_reason'] = (
-                      'INSUFFICIENT_CONFIDENCE'
+          for key in (
+              "SEC_CONTACT",
+              "ALPACA_KEY",
+              "ALPACA_SECRET"
+          ):
+              if not os.environ.get(key):
+                  raise RuntimeError(
+                      "Missing credential: " + key
                   )
 
-              if classification != 'POTENTIAL_GAP':
-                  row['gap'] = None
-                  row['indicative_premium'] = None
+          for filename in (
+              "radar-v11-test.json",
+              "radar-v11-pending.json",
+              "radar-v11-review.json",
+              "radar-v11-diagnostics.json",
+              "radar-v11-excluded.json"
+          ):
+              Path(filename).unlink(missing_ok=True)
 
-              row['status'] = labels.get(
-                  classification,
-                  'Requires review'
+          subprocess.run(
+              ["bash", "-e", "-o", "pipefail",
+               "-c", matches[0]],
+              check=True
+          )
+
+          print("V11.1 ENGINE COMPLETED")
+          PY
+
+      - name: Validate and prepare publication
+        run: |
+          python3 - <<'PY'
+          import json
+          import math
+          import datetime
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          UTC = datetime.timezone.utc
+          now = datetime.datetime.now(UTC)
+
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+
+          def read_json(filename):
+              return json.loads(
+                  Path(filename).read_text(
+                      encoding="utf-8"
+                  )
               )
 
-              row['summary_ar'] = row['status']
-
-              row['market_stale'] = (
-                  row.get('market_stale') is not False
+          def valid_number(value):
+              return (
+                  isinstance(value, (int, float))
+                  and not isinstance(value, bool)
+                  and math.isfinite(value)
               )
 
-              clean.append(row)
+          def parse_time(value):
+              stamp = datetime.datetime.fromisoformat(
+                  value.replace("Z", "+00:00")
+              )
+              require(
+                  stamp.tzinfo is not None,
+                  "Missing timezone"
+              )
+              return stamp.astimezone(UTC)
 
-          if not clean:
-              raise RuntimeError('No valid radar items')
+          def sec_url(value):
+              try:
+                  url = urlparse(value)
+                  return (
+                      url.scheme == "https"
+                      and url.hostname in (
+                          "www.sec.gov",
+                          "sec.gov"
+                      )
+                      and url.path.startswith(
+                          "/Archives/"
+                      )
+                  )
+              except Exception:
+                  return False
 
-          clean.sort(
-              key=lambda r: (
-                  r.get('classification') ==
-                  'POTENTIAL_GAP',
-                  r.get('market_stale') is False,
-                  r.get('confidence_score') or 0,
-                  r.get('gap') or 0
+          data = read_json(
+              "radar-v11-test.json"
+          )
+
+          pending = read_json(
+              "radar-v11-pending.json"
+          )
+
+          review = read_json(
+              "radar-v11-review.json"
+          )
+
+          diagnostics = read_json(
+              "radar-v11-diagnostics.json"
+          )
+
+          stats = data["statistics"]
+          items = data["items"]
+
+          require(
+              data.get("version") == 11,
+              "Unexpected radar version"
+          )
+
+          require(
+              data.get("engine_version") == "11.1",
+              "Unexpected engine version"
+          )
+
+          require(
+              data.get("test_only") is True,
+              "Unexpected source output"
+          )
+
+          require(
+              stats.get("validation_ready") is True,
+              "Engine validation failed"
+          )
+
+          require(
+              stats.get("market_review_ready") is True,
+              "Market review failed"
+          )
+
+          require(
+              stats.get("publication_blockers") == [],
+              "Publication blockers detected"
+          )
+
+          require(
+              stats.get("feeds") == 10,
+              "Incomplete SEC feeds"
+          )
+
+          require(
+              stats.get("scanned", 0) > 0,
+              "No filings scanned"
+          )
+
+          require(
+              stats.get("errors") == 0,
+              "Engine errors detected"
+          )
+
+          require(
+              stats.get("sec_and_evidence_errors") == 0,
+              "SEC evidence errors detected"
+          )
+
+          require(
+              stats.get("market_coverage_pct", 0) >= 95,
+              "Insufficient market coverage"
+          )
+
+          require(
+              not diagnostics.get("unresolved_symbols"),
+              "Unresolved market symbols"
+          )
+
+          require(
+              not diagnostics.get("invalid_bars"),
+              "Invalid market prices"
+          )
+
+          require(
+              not diagnostics.get("circuit_breaker"),
+              "Market circuit breaker active"
+          )
+
+          require(
+              not diagnostics.get("budget_exhausted"),
+              "Market request budget exhausted"
+          )
+
+          require(
+              not diagnostics.get(
+                  "market_credentials_missing"
+              ),
+              "Market credentials missing"
+          )
+
+          requested = diagnostics[
+              "market_symbols_requested"
+          ]
+
+          received = diagnostics[
+              "market_symbols_received"
+          ]
+
+          require(
+              requested > 0
+              and 0 < received <= requested,
+              "Invalid market coverage counts"
+          )
+
+          require(
+              received / requested >= 0.95,
+              "Market coverage check failed"
+          )
+
+          require(
+              len(diagnostics["isolated_symbols"])
+              <= max(1, int(requested * 0.01)),
+              "Too many isolated symbols"
+          )
+
+          require(
+              isinstance(items, list) and bool(items),
+              "Empty radar output"
+          )
+
+          require(
+              isinstance(pending, list),
+              "Invalid pending output"
+          )
+
+          require(
+              isinstance(review, list),
+              "Invalid review output"
+          )
+
+          require(
+              stats.get("total") == len(items),
+              "Radar count mismatch"
+          )
+
+          updated = parse_time(data["updated"])
+
+          require(
+              -60 <= (now - updated).total_seconds()
+              <= 900,
+              "Engine output is not recent"
+          )
+
+          allowed = {
+              "NASDAQ",
+              "NYSE",
+              "NYSE AMERICAN"
+          }
+
+          seen = set()
+
+          for row in items:
+              ticker = row.get("ticker")
+              exchange = (
+                  row.get("exchange") or ""
+              ).upper()
+
+              price = row.get("market_price")
+              url = row.get("url")
+              gap = row.get("gap")
+              state = row.get("price_state")
+
+              require(
+                  isinstance(ticker, str)
+                  and bool(ticker.strip()),
+                  "Missing ticker"
+              )
+
+              require(
+                  exchange in allowed,
+                  "Unsupported exchange: " + exchange
+              )
+
+              require(
+                  valid_number(price)
+                  and 1 <= price <= 50,
+                  "Price outside allowed range"
+              )
+
+              require(
+                  sec_url(url),
+                  "Invalid SEC source URL"
+              )
+
+              require(
+                  url not in seen,
+                  "Duplicate filing URL"
+              )
+
+              seen.add(url)
+
+              require(
+                  row.get("verified") is False
+                  and row.get("target_verified") is False,
+                  "Unexpected verified opportunity"
+              )
+
+              if state == "FRESH":
+                  stamp = parse_time(
+                      row["market_time"]
+                  )
+
+                  age = (now - stamp).total_seconds()
+
+                  if age > 900 or age < 0:
+                      row["price_state"] = "STALE"
+                      row["market_stale"] = True
+                      row["gap"] = None
+                      row["premium"] = None
+                      row["indicative_premium"] = None
+
+                      if row.get("classification") == \
+                              "POTENTIAL_GAP":
+                          row["classification"] = (
+                              "STALE_OR_UNKNOWN_PRICE"
+                          )
+
+              if row.get("market_stale") is True:
+                  require(
+                      row.get("gap") is None,
+                      "Stale price has active gap"
+                  )
+
+              if row.get("classification") == \
+                      "POTENTIAL_GAP":
+
+                  offer = row.get("candidate_offer")
+                  gap = row.get("gap")
+
+                  require(
+                      row.get("price_state") == "FRESH"
+                      and row.get("market_stale") is False,
+                      "Potential gap price not fresh"
+                  )
+
+                  require(
+                      row.get("confidence_score", 0) >= 95,
+                      "Insufficient evidence score"
+                  )
+
+                  require(
+                      row.get("verification_reason") ==
+                      "STRONG_TARGET_EVIDENCE",
+                      "Missing strong target evidence"
+                  )
+
+                  require(
+                      bool(row.get("verification_evidence")),
+                      "Missing verification evidence"
+                  )
+
+                  require(
+                      valid_number(offer)
+                      and offer > price,
+                      "Invalid candidate offer"
+                  )
+
+                  expected = round(
+                      (offer - price) / price * 100,
+                      2
+                  )
+
+                  require(
+                      valid_number(gap)
+                      and gap > 0
+                      and abs(gap - expected) <= 0.02,
+                      "Gap calculation mismatch"
+                  )
+
+              if row.get("reference_gap") is not None:
+                  require(
+                      row.get("price_state") ==
+                      "LAST_SESSION_CLOSE"
+                      and row.get("gap") is None,
+                      "Invalid historical reference"
+                  )
+
+          for row in review:
+              require(
+                  row.get("gap") is None
+                  and row.get("market_price") is None
+                  and row.get("verified") is False,
+                  "Unsafe review item"
+              )
+
+          stats["fresh_prices"] = sum(
+              row.get("price_state") == "FRESH"
+              for row in items
+          )
+
+          stats["stale_prices"] = sum(
+              row.get("market_stale") is True
+              for row in items
+          )
+
+          stats["potential_opportunities"] = sum(
+              row.get("classification") ==
+              "POTENTIAL_GAP"
+              for row in items
+          )
+
+          stats["fresh_potential_opportunities"] = (
+              stats["potential_opportunities"]
+          )
+
+          stats["confirmed_opportunities"] = 0
+
+          stats["publication_ready"] = True
+          stats["manual_approval_required"] = False
+          stats["opportunity_verification_required"] = True
+
+          data["test_only"] = False
+          data["publication_mode"] = "production"
+          data["published_at"] = now.isoformat()
+
+          data["items"].sort(
+              key=lambda row: (
+                  row.get("classification") ==
+                  "POTENTIAL_GAP",
+                  row.get("market_stale") is False,
+                  row.get("confidence_score") or 0,
+                  row.get("gap") or 0
               ),
               reverse=True
           )
 
-          stats['total'] = len(clean)
+          outputs = {
+              "radar.json": data,
+              "radar-pending.json": pending,
+              "radar-review.json": review,
+              "radar-diagnostics.json": diagnostics
+          }
 
-          stats['potential_opportunities'] = sum(
-              r.get('classification') ==
-              'POTENTIAL_GAP'
-              for r in clean
-          )
-
-          stats['fresh_potential_opportunities'] = sum(
-              r.get('classification') ==
-              'POTENTIAL_GAP'
-              and r.get('market_stale') is False
-              for r in clean
-          )
-
-          stats['stale_prices'] = sum(
-              r.get('market_stale') is True
-              for r in clean
-          )
-
-          stats['confirmed_opportunities'] = 0
-          stats['pending_filings'] = len(pending)
-
-          output['version'] = 10
-          output['items'] = clean
-
-          Path('radar.json.tmp').write_text(
-              json.dumps(
-                  output,
+          prepared = {
+              filename: json.dumps(
+                  content,
                   ensure_ascii=False,
                   indent=2,
                   allow_nan=False
-              ),
-              encoding='utf-8'
-          )
+              ) + "\n"
+              for filename, content in outputs.items()
+          }
 
-          Path('radar-pending.json.tmp').write_text(
-              json.dumps(
-                  pending,
-                  ensure_ascii=False,
-                  indent=2,
-                  allow_nan=False
-              ),
-              encoding='utf-8'
-          )
+          for filename, content in prepared.items():
+              Path(filename).write_text(
+                  content,
+                  encoding="utf-8"
+              )
 
-          os.replace(
-              'radar.json.tmp',
-              'radar.json'
-          )
-
-          os.replace(
-              'radar-pending.json.tmp',
-              'radar-pending.json'
-          )
-
-          print('========== STOCKSABQ V10 ==========')
+          print("========== PRODUCTION SUMMARY ==========")
           print(json.dumps(stats, indent=2))
-          print('RADAR JSON READY')
-          print('MANUAL VERIFICATION STILL REQUIRED')
-          print('========== END V10 ==========')
+          print("PRODUCTION VALIDATION PASSED")
+          print("PUBLICATION READY")
           PY
 
-      - name: Publish StockSabq V10
+      - name: Publish validated radar
         run: |
-          git config user.name "StockSabq Bot"
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add radar.json radar-pending.json
+
+          git add -- radar.json radar-pending.json radar-review.json radar-diagnostics.json
+
           if git diff --cached --quiet; then
-            echo "No changes"
-          else
-            git commit -m "Update StockSabq radar V10"
-            git push
+            echo "No changes to publish"
+            exit 0
           fi
+
+          git commit -m "Update StockSabq radar V11.1"
+          git push origin HEAD:main
+
+          echo "STOCKSABQ V11.1 PUBLISHED"
+
+      - name: Upload diagnostic results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stocksabq-production-diagnostics
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            radar-v11-test.json
+            radar-v11-pending.json
+            radar-v11-review.json
+            radar-v11-diagnostics.json
+            radar-v11-excluded.json
