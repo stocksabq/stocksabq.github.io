@@ -1,0 +1,22 @@
+{
+  "market_requests": 18,
+  "market_http_errors": {
+    "400": 6
+  },
+  "market_network_errors": 0,
+  "market_failed_batches": 6,
+  "market_recovered_batches": 5,
+  "market_missing_symbols": [
+    "BIPF-PA"
+  ],
+  "market_symbols_requested": 181,
+  "market_symbols_received": 180,
+  "market_credentials_missing": false,
+  "isolated_symbols": {
+    "BIPF-PA": "400"
+  },
+  "unresolved_symbols": [],
+  "circuit_breaker": null,
+  "invalid_bars": [],
+  "budget_exhausted": false
+}
