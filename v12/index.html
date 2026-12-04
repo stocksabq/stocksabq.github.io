@@ -1,622 +1,569 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#081410">
-<title>ستوك سبق | StockSabq V12</title>
-
+<title>ستوك سبق | V12.1</title>
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#081410;
-  --panel:#101f1b;
-  --green:#32d19b;
-  --red:#ff626d;
-  --gold:#f5c451;
-  --muted:#9baea6;
-  --border:#263d34;
+color-scheme:dark;
+--bg:#081410;
+--panel:#10211b;
+--green:#32d19b;
+--red:#ff626d;
+--gold:#f5c451;
+--muted:#9baea6;
+--border:#294238;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:#fff;
-  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
-  padding-bottom:90px;
+margin:0;background:var(--bg);color:white;
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+padding-bottom:100px;
 }
 button,input{font:inherit}
 button{
-  cursor:pointer;
-  background:var(--panel);
-  color:#fff;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:12px;
+background:var(--panel);color:white;
+border:1px solid var(--border);
+border-radius:12px;padding:10px;cursor:pointer;
 }
 header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#081410;
-  border-bottom:1px solid var(--border);
-  padding:14px;
+position:sticky;top:0;z-index:10;
+background:var(--bg);padding:12px;
+border-bottom:1px solid var(--border);
 }
-.top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
+.row{
+display:flex;align-items:center;
+justify-content:space-between;gap:10px;
 }
 .brand{
-  font-size:23px;
-  font-weight:900;
-  direction:ltr;
+font-size:23px;font-weight:900;direction:ltr;
 }
 .green{color:var(--green)}
 .red{color:var(--red)}
 .gold{color:var(--gold)}
 .muted{color:var(--muted)}
 .search{
-  width:100%;
-  margin-top:14px;
-  padding:15px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:var(--panel);
-  color:white;
-  font-size:16px;
+width:100%;padding:13px;margin-top:12px;
+background:var(--panel);color:white;
+border:1px solid var(--border);
+border-radius:12px;font-size:16px;
 }
-main{
-  max-width:1100px;
-  margin:auto;
-  padding:16px;
-}
+main{max-width:1000px;margin:auto;padding:14px}
 .hero{
-  text-align:center;
-  padding:28px 12px;
-  border:1px solid #245541;
-  border-radius:22px;
-  background:linear-gradient(145deg,#10372a,#081410);
+text-align:center;padding:22px 12px;
+border:1px solid #285642;border-radius:20px;
+background:linear-gradient(140deg,#12382b,#081410);
 }
-.hero h1{font-size:30px;margin:10px}
-.hero p{color:var(--green);font-size:22px}
-.logo{
-  width:110px;
-  height:110px;
-  object-fit:contain;
-  border-radius:24px;
-}
+.hero h1{margin:8px;font-size:28px}
+.hero p{margin:12px;color:var(--green);font-size:22px}
+.logo{width:120px;border-radius:22px}
 .grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin:16px 0;
+display:grid;grid-template-columns:1fr 1fr;
+gap:9px;margin:12px 0;
 }
 .tile,.stock{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:15px;
-}
-.tile{
-  text-align:center;
-  min-height:95px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:14px;padding:12px;
 }
 .tile strong{
-  display:block;
-  font-size:25px;
-  color:var(--green);
-  margin-bottom:8px;
+display:block;color:var(--green);
+font-size:24px;margin-bottom:6px;
 }
-.stock{
-  margin-bottom:10px;
-}
-.stock-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
+.stock{margin-bottom:9px}
 .symbol{
-  font-size:22px;
-  font-weight:900;
-  direction:ltr;
+font-weight:900;font-size:19px;
+direction:ltr;
 }
-.star{
-  color:var(--gold);
-  font-size:24px;
-  padding:5px 12px;
-}
-.price{
-  font-size:20px;
-  direction:ltr;
-}
+.company{font-size:12px;margin:5px 0}
+.price{font-size:22px;font-weight:700}
+.star{font-size:23px;color:var(--gold)}
 .details{
-  border-top:1px solid var(--border);
-  margin-top:12px;
-  padding-top:12px;
-  line-height:1.9;
-  overflow-wrap:anywhere;
+border-top:1px solid var(--border);
+margin-top:10px;padding-top:8px;
+font-size:13px;line-height:1.9;
+overflow-wrap:anywhere;
 }
 a{color:var(--green)}
 nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:15;
-  background:#0b1c16;
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:space-around;
-  padding:8px 4px;
-  padding-bottom:calc(8px + env(safe-area-inset-bottom));
+position:fixed;bottom:0;left:0;right:0;
+z-index:15;background:#0b1c16;
+border-top:1px solid var(--border);
+display:flex;justify-content:space-around;
+padding:7px 3px;
+padding-bottom:calc(7px + env(safe-area-inset-bottom));
 }
 nav button{
-  border:0;
-  background:none;
-  font-size:12px;
-  padding:6px;
+background:none;border:0;
+font-size:12px;padding:6px;
 }
-nav span{
-  display:block;
-  font-size:23px;
-  margin-bottom:4px;
-}
+nav span{display:block;font-size:22px;margin-bottom:4px}
 aside{
-  position:fixed;
-  top:0;
-  right:0;
-  bottom:0;
-  width:min(85%,340px);
-  background:#0c1e17;
-  border-left:1px solid var(--border);
-  padding:16px;
-  overflow:auto;
-  z-index:30;
+position:fixed;top:0;right:0;bottom:0;
+width:min(88%,380px);z-index:30;
+background:#0c1e17;padding:14px;
+overflow:auto;border-left:1px solid var(--border);
 }
-aside[hidden]{display:none}
+[hidden]{display:none!important}
+.side-head{
+position:sticky;top:-14px;
+background:#0c1e17;padding:8px 0;
+z-index:2;
+}
+.side-row{
+display:flex;align-items:center;
+gap:8px;padding:7px 0;
+border-bottom:1px solid var(--border);
+}
 .side-item{
-  width:100%;
-  text-align:right;
-  margin-bottom:6px;
+flex:1;text-align:right;min-width:0;
+}
+.side-item small{
+display:block;color:var(--muted);
+font-size:11px;margin-top:4px;
+overflow:hidden;text-overflow:ellipsis;
 }
 #status{
-  font-size:13px;
-  line-height:1.7;
-  color:var(--muted);
-  padding:12px 0;
+font-size:12px;color:var(--muted);
+line-height:1.7;padding:10px 0;
 }
-.note{
-  color:var(--gold);
-  font-size:12px;
+#heading{font-size:20px}
+#shade{
+position:fixed;inset:0;background:#0009;
+z-index:29;
 }
+.note{font-size:12px;color:var(--gold)}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="top">
-    <button id="menu">☰</button>
-    <div class="brand">
-      STOCK<span class="green">SABQ</span>
-    </div>
-    <button id="fav" class="gold">★</button>
-  </div>
-
-  <input id="search" class="search"
-    placeholder="🔍 ابحث عن رمز السهم أو اسم الشركة"
-    autocomplete="off">
+<div class="row">
+<button id="menu" aria-label="القائمة">☰</button>
+<div class="brand">STOCK<span class="green">SABQ</span></div>
+<button id="fav" class="gold" aria-label="المفضلة">★</button>
+</div>
+<input id="search" class="search"
+placeholder="🔍 ابحث عن رمز السهم أو اسم الشركة"
+autocomplete="off">
 </header>
 
 <main>
-  <section class="hero" id="hero">
-    <img class="logo" src="logo.png"
-      alt="شعار ستوك سبق"
-      onerror="this.hidden=true">
-    <h1>ستوك <span class="green">سبق</span></h1>
-    <p>من سبق لبق</p>
-    <div class="muted">المعلومة • التحليل • التوقيت</div>
-    <small class="note">V12 — نسخة تجريبية</small>
-  </section>
+<section class="hero" id="hero">
+<img class="logo" src="logo.png"
+alt="شعار ستوك سبق" onerror="this.hidden=true">
+<h1>ستوك <span class="green">سبق</span></h1>
+<p>من سبق لبق</p>
+<div class="muted">المعلومة • التحليل • التوقيت</div>
+<small class="note">V12.1 — نسخة تجريبية</small>
+</section>
 
-  <section class="grid">
-    <button class="tile" id="allTile">
-      <strong id="count">—</strong>
-      الأسهم المرصودة
-    </button>
-    <button class="tile" id="favTile">
-      <strong id="favCount">0</strong>
-      الأسهم المفضلة
-    </button>
-    <div class="tile">
-      <strong>SEC</strong>
-      الإفصاحات الرسمية
-    </div>
-    <button class="tile" id="refresh">
-      <strong>↻</strong>
-      تحديث البيانات
-    </button>
-  </section>
+<section class="grid" id="tiles">
+<button class="tile" id="allTile">
+<strong id="count">—</strong>الأسهم المرصودة
+</button>
+<button class="tile" id="favTile">
+<strong id="favCount">0</strong>المفضلة
+</button>
+<div class="tile">
+<strong>SEC</strong>الإفصاحات الرسمية
+</div>
+<button class="tile" id="refresh">
+<strong>↻</strong>تحديث البيانات
+</button>
+</section>
 
-  <div id="status">جاري تحميل البيانات...</div>
-
-  <h2 id="heading">سبق السوق</h2>
-  <div id="results"></div>
+<div id="status">جاري تحميل البيانات...</div>
+<h2 id="heading">سبق السوق</h2>
+<div id="results"></div>
 </main>
 
+<div id="shade" hidden></div>
+
 <aside id="sidebar" hidden>
-  <div class="top">
-    <h3>دليل الأسهم المرصودة</h3>
-    <button id="close">✕</button>
-  </div>
-  <div id="sideList"></div>
+<div class="side-head">
+<div class="row">
+<h3>دليل الأسهم المرصودة</h3>
+<button id="close">✕</button>
+</div>
+<input id="sideSearch" class="search"
+placeholder="🔍 ابحث داخل القائمة"
+autocomplete="off">
+<p id="sideCount" class="muted"></p>
+</div>
+<div id="sideList"></div>
 </aside>
 
 <nav>
-  <button id="home">
-    <span>⌂</span>الرئيسية
-  </button>
-  <button id="opportunities">
-    <span class="green">◉</span>سبق السوق
-  </button>
-  <button id="searchNav">
-    <span>⌕</span>البحث
-  </button>
-  <button id="favNav">
-    <span class="gold">★</span>المفضلة
-  </button>
-  <button id="menuNav">
-    <span>☰</span>القائمة
-  </button>
+<button id="home"><span>⌂</span>الرئيسية</button>
+<button id="opportunities"><span class="green">◉</span>سبق السوق</button>
+<button id="searchNav"><span>🔍</span>البحث</button>
+<button id="favNav"><span class="gold">★</span>المفضلة</button>
+<button id="menuNav"><span>☰</span>القائمة</button>
 </nav>
 
 <script>
 "use strict";
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-let rows = [];
-let mode = "all";
-let selected = "";
+let rows=[];
+let mode="home";
+let selected="";
+let favorites=[];
 
-let favorites = [];
+try{
+const saved=JSON.parse(
+localStorage.getItem("stocksabq-favorites")||"[]"
+);
+if(Array.isArray(saved)){
+favorites=saved.filter(x=>typeof x==="string");
+}
+}catch(e){}
 
-try {
-  const saved = JSON.parse(
-    localStorage.getItem("stocksabq-favorites") || "[]"
-  );
-  if(Array.isArray(saved)){
-    favorites = saved.filter(x => typeof x === "string");
-  }
-} catch(e){}
-
-function element(tag,text,cls){
-  const el = document.createElement(tag);
-  if(text !== undefined) el.textContent = text;
-  if(cls) el.className = cls;
-  return el;
+function el(tag,text,cls){
+const node=document.createElement(tag);
+if(text!==undefined)node.textContent=text;
+if(cls)node.className=cls;
+return node;
 }
 
-function ticker(row){
-  return String(
-    row.ticker || row.symbol || ""
-  ).trim().toUpperCase();
+function ticker(r){
+return String(r.ticker||r.symbol||"")
+.trim().toUpperCase();
 }
 
-function company(row){
-  return String(
-    row.company || row.company_name || row.name || ""
-  );
+function company(r){
+return String(r.company||r.company_name||r.name||"");
 }
 
-function number(value){
-  if(value === null || value === undefined || value === ""){
-    return null;
-  }
-  const n = Number(value);
-  return Number.isFinite(n) ? n : null;
+function num(v){
+if(v===null||v===undefined||v==="")return null;
+const n=Number(v);
+return Number.isFinite(n)?n:null;
 }
 
-function money(value){
-  const n = number(value);
-  return n === null ? "غير متاح" :
-    "$" + n.toFixed(n < 1 ? 4 : 2);
+function money(v){
+const n=num(v);
+return n===null?"غير متاح":
+"$"+n.toFixed(n<1?4:2);
+}
+
+function dateText(v){
+if(!v)return "غير متاح";
+const d=new Date(v);
+if(!Number.isFinite(d.getTime()))return "غير متاح";
+return d.toLocaleString("ar-SA-u-ca-gregory",{
+timeZone:"Asia/Riyadh",
+year:"numeric",month:"2-digit",day:"2-digit",
+hour:"2-digit",minute:"2-digit"
+});
+}
+
+function matches(r,q){
+return ticker(r).includes(q)||
+company(r).toUpperCase().includes(q);
 }
 
 function uniqueStocks(){
-  return [...new Set(
-    rows.map(ticker).filter(Boolean)
-  )].sort();
+const map=new Map();
+rows.forEach(r=>{
+if(ticker(r)&&!map.has(ticker(r))){
+map.set(ticker(r),r);
+}
+});
+return [...map.values()].sort(
+(a,b)=>ticker(a).localeCompare(ticker(b))
+);
 }
 
-function toggleFavorite(symbol){
-  if(favorites.includes(symbol)){
-    favorites = favorites.filter(x => x !== symbol);
-  }else{
-    favorites.push(symbol);
-  }
+function toggleFavorite(s){
+favorites=favorites.includes(s)?
+favorites.filter(x=>x!==s):[...favorites,s];
 
-  try{
-    localStorage.setItem(
-      "stocksabq-favorites",
-      JSON.stringify(favorites)
-    );
-  }catch(e){
-    $("status").textContent =
-      "تعذر حفظ المفضلة على هذا الجهاز.";
-  }
-
-  render();
+try{
+localStorage.setItem(
+"stocksabq-favorites",
+JSON.stringify(favorites)
+);
+}catch(e){
+$("status").textContent="تعذر حفظ المفضلة محليًا";
+}
+render();
 }
 
-function showAll(){
-  mode = "all";
-  selected = "";
-  $("search").value = "";
-  render();
+function closeSidebar(){
+$("sidebar").hidden=true;
+$("shade").hidden=true;
 }
 
-function showFavorites(){
-  mode = "favorites";
-  selected = "";
-  $("search").value = "";
-  render();
+function openSidebar(focus=false){
+$("sidebar").hidden=false;
+$("shade").hidden=false;
+$("sideSearch").value="";
+renderSidebar();
+if(focus)$("sideSearch").focus();
 }
 
-function showStock(symbol){
-  selected = symbol;
-  mode = "stock";
-  $("search").value = symbol;
-  $("sidebar").hidden = true;
-  render();
-  window.scrollTo(0,0);
+function go(m){
+mode=m;
+selected="";
+$("search").value="";
+closeSidebar();
+render();
+window.scrollTo(0,0);
+}
+
+function showStock(s){
+selected=s;
+mode="stock";
+$("search").value=s;
+closeSidebar();
+render();
+window.scrollTo(0,0);
 }
 
 function renderSidebar(){
-  const list = $("sideList");
-  list.replaceChildren();
+const list=$("sideList");
+list.replaceChildren();
 
-  uniqueStocks().forEach(symbol => {
-    const btn = element(
-      "button",
-      symbol + (favorites.includes(symbol) ? " ★" : ""),
-      "side-item"
-    );
-    btn.onclick = () => showStock(symbol);
-    list.append(btn);
-  });
+const q=$("sideSearch").value.trim().toUpperCase();
+const stocks=uniqueStocks().filter(r=>matches(r,q));
+
+$("sideCount").textContent=stocks.length+" سهم";
+
+stocks.forEach(r=>{
+const s=ticker(r);
+const line=el("div",undefined,"side-row");
+const btn=el("button",undefined,"side-item");
+btn.append(el("b",s));
+btn.append(el("small",company(r)));
+btn.append(el("small",money(r.market_price)));
+btn.onclick=()=>showStock(s);
+
+const star=el("button",
+favorites.includes(s)?"★":"☆","star");
+star.onclick=()=>toggleFavorite(s);
+
+line.append(btn,star);
+list.append(line);
+});
+
+if(!stocks.length){
+list.append(el("p","لا توجد نتائج","muted"));
+}
 }
 
 function render(){
-  const results = $("results");
-  results.replaceChildren();
+const result=$("results");
+result.replaceChildren();
 
-  const query = $("search").value.trim().toUpperCase();
+const q=$("search").value.trim().toUpperCase();
 
-  $("count").textContent = uniqueStocks().length;
-  $("favCount").textContent = favorites.length;
+$("hero").hidden=mode!=="home";
+$("tiles").hidden=mode!=="home";
 
-  $("heading").textContent =
-    mode === "favorites" ? "الأسهم المفضلة" :
-    mode === "stock" ? selected :
-    query ? "نتائج البحث" : "سبق السوق";
+$("count").textContent=uniqueStocks().length;
+$("favCount").textContent=favorites.length;
 
-  let filtered = rows.filter(row => {
-    const symbol = ticker(row);
+$("heading").textContent=
+mode==="favorites"?"الأسهم المفضلة":
+mode==="stock"?selected:
+mode==="search"?"نتائج البحث":"سبق السوق";
 
-    if(mode === "favorites" &&
-       !favorites.includes(symbol)) return false;
+const filtered=rows.filter(r=>{
+const s=ticker(r);
+if(mode==="favorites"&&!favorites.includes(s))return false;
+if(mode==="stock"&&s!==selected)return false;
+return !q||matches(r,q);
+});
 
-    if(mode === "stock" &&
-       symbol !== selected) return false;
+if(!filtered.length){
+result.append(el("p",
+mode==="favorites"?
+"لا توجد أسهم مفضلة متاحة في الرادار الحالي.":
+"لا توجد نتائج ضمن الأسهم المرصودة.",
+"muted"));
+}
 
-    return !query ||
-      symbol.includes(query) ||
-      company(row).toUpperCase().includes(query);
-  });
+filtered.forEach(r=>{
+const s=ticker(r);
+const card=el("article",undefined,"stock");
+const head=el("div",undefined,"row");
+const info=el("div");
 
-  if(!filtered.length){
-    results.append(element(
-      "p",
-      "لا توجد بيانات مطابقة ضمن الرادار الحالي.",
-      "muted"
-    ));
-  }
+const name=el("button",s,"symbol");
+name.onclick=()=>showStock(s);
 
-  filtered.forEach(row => {
-    const symbol = ticker(row);
-    const card = element("article",undefined,"stock");
-    const head = element("div",undefined,"stock-head");
-    const info = element("div");
+const c=el("div",company(r),"company muted");
+c.dir="auto";
+info.append(name,c);
 
-    const name = element("button",symbol,"symbol green");
-    name.onclick = () => showStock(symbol);
+const star=el("button",
+favorites.includes(s)?"★":"☆","star");
+star.onclick=()=>toggleFavorite(s);
 
-    info.append(name);
-    info.append(element("p",company(row),"muted"));
+head.append(info,star);
+card.append(head);
 
-    const star = element(
-      "button",
-      favorites.includes(symbol) ? "★" : "☆",
-      "star"
-    );
-    star.onclick = () => toggleFavorite(symbol);
+const price=num(r.market_price);
+const offer=num(r.candidate_offer);
 
-    head.append(info,star);
-    card.append(head);
+const previous=num(r.previous_close);
+const change=price!==null&&previous!==null&&previous>0?
+(price/previous-1)*100:null;
 
-    const price = row.price ?? row.current_price;
-    const offer = row.offer_price ?? row.target_price;
+const priceRow=el("div",undefined,"row");
+const p=el("b",money(price),"price");
+p.dir="ltr";
+priceRow.append(p);
 
-    card.append(element(
-      "div","السعر: " + money(price),"price"
-    ));
+if(change!==null){
+const ch=el("b",
+(change>0?"▲ +":change<0?"▼ ":"")+
+change.toFixed(2)+"%",
+change>0?"green":change<0?"red":"muted");
+ch.dir="ltr";
+priceRow.append(ch);
+}else{
+priceRow.append(el("small",
+"التغير غير متاح","muted"));
+}
 
-    const change = number(
-      row.change_pct ?? row.change_percent
-    );
+card.append(priceRow);
 
-    if(change !== null){
-      card.append(element(
-        "p",
-        (change > 0 ? "+" : "") +
-        change.toFixed(2) + "%",
-        change > 0 ? "green" :
-        change < 0 ? "red" : "muted"
-      ));
-    }else{
-      card.append(element(
-        "p","نسبة التغير غير متاحة","muted"
-      ));
-    }
+const details=el("div",undefined,"details");
 
-    const details = element("div",undefined,"details");
+if(offer!==null){
+details.append(el("div",
+"سعر الصفقة المرصود: "+money(offer)));
+}
 
-    if(number(offer) !== null){
-      details.append(element(
-        "div","سعر الصفقة المرصود: " + money(offer)
-      ));
-    }
+const states={
+FRESH:"حديث وقت الفحص",
+STALE:"سعر قديم",
+LAST_SESSION_CLOSE:"آخر سعر قرب إغلاق الجلسة",
+EXTENDED_SESSION_REVIEW:"تداول ممتد — للمراجعة"
+};
 
-    const state = String(
-      row.price_state || row.price_status || ""
-    );
+const state=r.price_state||r.price_status||"";
 
-    const states = {
-      FRESH:"حديث وقت الفحص",
-      STALE:"سعر قديم",
-      LAST_SESSION_CLOSE:"إغلاق الجلسة السابقة",
-      EXTENDED_SESSION_REVIEW:"تداول ممتد — للمراجعة"
-    };
+details.append(el("div",
+"حالة السعر: "+
+(states[state]||
+(r.market_stale?"سعر غير حديث":"غير مؤكدة")),
+"note"));
 
-    details.append(element(
-      "div",
-      "حالة السعر: " +
-      (states[state] || "غير مؤكدة"),
-      "note"
-    ));
+if(r.market_time){
+details.append(el("div",
+"وقت السعر: "+dateText(r.market_time),"muted"));
+}
 
-    const form = row.form || row.form_type;
+if(r.vote_date){
+details.append(el("div",
+"موعد التصويت المرصود: "+r.vote_date));
+}
 
-    if(form){
-      const line = element("div","نوع الإفصاح: ");
-      const code = element("bdi",String(form));
-      line.append(code);
-      details.append(line);
-    }
+if(r.closing_date){
+details.append(el("div",
+"موعد الإغلاق المرصود: "+r.closing_date));
+}
 
-    details.append(element(
-      "div","إشارة مرصودة — تحتاج إلى التحقق","muted"
-    ));
+details.append(el("div",
+"إشارة مرصودة — تحتاج إلى التحقق","muted"));
 
-    const url = row.url || row.sec_url || row.filing_url;
+if(r.url){
+try{
+const u=new URL(r.url);
+if(u.protocol==="https:"&&
+(u.hostname==="sec.gov"||
+u.hostname.endsWith(".sec.gov"))){
+const a=el("a","عرض الإفصاح الرسمي");
+a.href=u.href;
+a.target="_blank";
+a.rel="noopener noreferrer";
+details.append(a);
+}
+}catch(e){}
+}
 
-    if(url){
-      try{
-        const u = new URL(url);
+card.append(details);
+result.append(card);
+});
 
-        if(u.protocol === "https:" &&
-          (u.hostname === "sec.gov" ||
-           u.hostname.endsWith(".sec.gov"))){
-
-          const link = element("a","عرض الإفصاح الرسمي");
-          link.href = u.href;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          details.append(link);
-        }
-      }catch(e){}
-    }
-
-    card.append(details);
-    results.append(card);
-  });
-
-  renderSidebar();
+renderSidebar();
 }
 
 async function load(){
-  $("status").textContent = "جاري تحديث البيانات...";
+$("status").textContent="جاري تحديث البيانات...";
 
-  try{
-    const response = await fetch(
-      "../radar.json?t=" + Date.now(),
-      {cache:"no-store"}
-    );
+try{
+const response=await fetch(
+"../radar.json?t="+Date.now(),
+{cache:"no-store"}
+);
 
-    if(!response.ok){
-      throw new Error("HTTP " + response.status);
-    }
-
-    const data = await response.json();
-
-    const list = Array.isArray(data) ? data :
-      [data.results,data.items,data.radar,
-       data.stocks,data.data,data.filings]
-       .find(Array.isArray);
-
-    if(!Array.isArray(list)){
-      throw new Error("بنية بيانات غير معروفة");
-    }
-
-    rows = list.filter(
-      row => row && typeof row === "object" && ticker(row)
-    );
-
-    const stamp = data.updated || data.published_at || "";
-    const date = new Date(stamp);
-
-    $("status").textContent =
-      "المصدر: رادار ستوك سبق | " +
-      (Number.isFinite(date.getTime()) ?
-        date.toLocaleString("ar-SA",{
-          timeZone:"Asia/Riyadh"
-        }) : "وقت التحديث غير متاح");
-
-    render();
-
-  }catch(error){
-    $("status").textContent =
-      "تعذر تحميل البيانات: " + error.message;
-    render();
-  }
+if(!response.ok){
+throw new Error("HTTP "+response.status);
 }
 
-$("search").addEventListener("input",()=>{
-  mode = "all";
-  selected = "";
-  render();
-});
+const data=await response.json();
 
-$("menu").onclick =
-$("menuNav").onclick = ()=>{
-  $("sidebar").hidden = false;
+if(!Array.isArray(data.items)){
+throw new Error("بنية بيانات غير متوقعة");
+}
+
+rows=data.items.filter(
+r=>r&&typeof r==="object"&&ticker(r)
+);
+
+$("status").textContent=
+"المصدر: رادار ستوك سبق | "+
+dateText(data.updated||data.published_at);
+
+render();
+
+}catch(e){
+$("status").textContent=
+"تعذر تحديث البيانات: "+e.message;
+render();
+}
+}
+
+$("search").oninput=()=>{
+mode="search";
+selected="";
+render();
 };
 
-$("close").onclick = ()=>{
-  $("sidebar").hidden = true;
+$("sideSearch").oninput=renderSidebar;
+
+$("menu").onclick=
+$("menuNav").onclick=()=>openSidebar();
+
+$("searchNav").onclick=()=>{
+openSidebar(true);
 };
 
-$("fav").onclick =
-$("favTile").onclick =
-$("favNav").onclick = showFavorites;
+$("close").onclick=
+$("shade").onclick=closeSidebar;
 
-$("home").onclick =
-$("allTile").onclick =
-$("opportunities").onclick = showAll;
+$("fav").onclick=
+$("favNav").onclick=
+$("favTile").onclick=()=>go("favorites");
 
-$("searchNav").onclick = ()=>{
-  $("search").focus();
-};
+$("home").onclick=()=>go("home");
 
-$("refresh").onclick = load;
+$("opportunities").onclick=
+$("allTile").onclick=()=>go("all");
+
+$("refresh").onclick=load;
 
 load();
 </script>
-
 </body>
 </html>
