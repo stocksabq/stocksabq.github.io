@@ -1,0 +1,365 @@
+
+name: Update StockSabq Stocks Directory
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: stocksabq-directory-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Download validated V4.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          RUN_ID=$(gh run list \
+            --workflow test-stocks-directory-v41.yml \
+            --branch main \
+            --status success \
+            --limit 1 \
+            --json databaseId \
+            --jq '.[0].databaseId')
+
+          test -n "$RUN_ID"
+          test "$RUN_ID" != "null"
+
+          echo "SOURCE RUN: $RUN_ID"
+
+          gh run download "$RUN_ID" \
+            --name stocks-directory-v41-test \
+            --dir source-v41
+
+          echo "SOURCE_RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+
+      - name: Validate production directory
+        run: |
+          python -u - <<'PYCODE'
+          import json
+          import os
+          from pathlib import Path
+          from collections import Counter
+          from datetime import datetime, timezone
+
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+
+          files = list(
+              Path("source-v41").rglob(
+                  "stocks-directory-v41-test.json"
+              )
+          )
+
+          require(
+              len(files) == 1,
+              "Source missing or ambiguous"
+          )
+
+          data = json.loads(
+              files[0].read_text(encoding="utf-8")
+          )
+
+          require(
+              str(data.get("version")) == "4.1",
+              "Unexpected source version"
+          )
+
+          require(
+              data.get("validation_ready") is True,
+              "Source validation failed"
+          )
+
+          require(
+              data.get("test_only") is True,
+              "Invalid source mode"
+          )
+
+          require(
+              data.get("publication_ready") is False,
+              "Unexpected publication status"
+          )
+
+          require(
+              data.get("blockers") == [],
+              "Source contains blockers"
+          )
+
+          require(
+              data.get("security_types_verified") is False,
+              "Unexpected verification status"
+          )
+
+          items = data.get("items")
+          stats = data.get("stats", {})
+
+          require(
+              isinstance(items, list),
+              "Invalid directory items"
+          )
+
+          require(
+              len(items) == 8762,
+              "Unexpected snapshot size"
+          )
+
+          require(
+              stats.get("total") == len(items),
+              "Total count mismatch"
+          )
+
+          allowed = {
+              "NASDAQ",
+              "NYSE",
+              "NYSE AMERICAN"
+          }
+
+          exchanges = Counter()
+          statuses = Counter()
+          symbols = set()
+
+          for row in items:
+              ticker = row.get("ticker")
+              company = row.get("company")
+              exchange = row.get("exchange")
+              status = row.get("security_type_status")
+              verified = row.get("security_type_verified")
+
+              require(
+                  isinstance(ticker, str)
+                  and bool(ticker.strip()),
+                  "Invalid ticker"
+              )
+
+              require(
+                  ticker == ticker.strip().upper(),
+                  f"Invalid ticker format: {ticker}"
+              )
+
+              require(
+                  ticker not in symbols,
+                  f"Duplicate ticker: {ticker}"
+              )
+
+              require(
+                  isinstance(company, str)
+                  and bool(company.strip()),
+                  f"Missing company: {ticker}"
+              )
+
+              require(
+                  exchange in allowed,
+                  f"Invalid exchange: {ticker}"
+              )
+
+              require(
+                  row.get("search_eligible") is True,
+                  f"Search eligibility error: {ticker}"
+              )
+
+              require(
+                  row.get("automatic_signal_eligible") is False,
+                  f"Unsafe signal eligibility: {ticker}"
+              )
+
+              require(
+                  status in {
+                      "VERIFIED",
+                      "CANDIDATE",
+                      "UNKNOWN"
+                  },
+                  f"Invalid type status: {ticker}"
+              )
+
+              require(
+                  verified is (status == "VERIFIED"),
+                  f"Verification mismatch: {ticker}"
+              )
+
+              symbols.add(ticker)
+              exchanges[exchange] += 1
+              statuses[status] += 1
+
+          require(
+              dict(exchanges) == {
+                  "NASDAQ": 5596,
+                  "NYSE": 2859,
+                  "NYSE AMERICAN": 307
+              },
+              "Exchange count mismatch"
+          )
+
+          require(
+              dict(exchanges) == stats.get("exchange_counts"),
+              "Exchange statistics mismatch"
+          )
+
+          require(
+              statuses["VERIFIED"] == 1383,
+              "Verified count mismatch"
+          )
+
+          require(
+              statuses["CANDIDATE"] == 5827,
+              "Candidate count mismatch"
+          )
+
+          require(
+              statuses["UNKNOWN"] == 1552,
+              "Unknown count mismatch"
+          )
+
+          require(
+              stats.get("new_common_stock_candidates") == 1602,
+              "V4.1 classification mismatch"
+          )
+
+          require(
+              stats.get("duplicate_symbols") == 0,
+              "Duplicate symbols detected"
+          )
+
+          require(
+              stats.get("automatic_signal_eligible") == 0,
+              "Unexpected automatic signals"
+          )
+
+          require(
+              bool(data.get("source_updated")),
+              "Missing source timestamp"
+          )
+
+          published_at = datetime.now(
+              timezone.utc
+          ).isoformat()
+
+          data["source_version"] = "4.1"
+          data["production_version"] = 1
+          data["publication_mode"] = "SEARCH_DIRECTORY_ONLY"
+          data["source_run_id"] = os.environ["SOURCE_RUN_ID"]
+          data["published_at"] = published_at
+          data["test_only"] = False
+          data["publication_ready"] = True
+          data["manual_approval_required"] = False
+          data["security_types_verified"] = False
+          data["automatic_signals_enabled"] = False
+          data["live_market_data"] = False
+
+          data["items"] = sorted(
+              items,
+              key=lambda row: row["ticker"]
+          )
+
+          diagnostics = {
+              key: value
+              for key, value in data.items()
+              if key != "items"
+          }
+
+          diagnostics["validation_checks"] = {
+              "unique_symbols": True,
+              "allowed_exchanges": True,
+              "classification_counts": True,
+              "verification_preserved": True,
+              "automatic_signals_disabled": True
+          }
+
+          output = Path("directory-production")
+          output.mkdir(exist_ok=True)
+
+          def save(filename, content):
+              path = output / filename
+              path.write_text(
+                  json.dumps(
+                      content,
+                      ensure_ascii=False,
+                      separators=(",", ":")
+                  ),
+                  encoding="utf-8"
+              )
+
+              json.loads(
+                  path.read_text(encoding="utf-8")
+              )
+
+          save(
+              "stocks-directory.json",
+              data
+          )
+
+          save(
+              "stocks-directory-diagnostics.json",
+              diagnostics
+          )
+
+          print("STOCKSABQ DIRECTORY PRODUCTION V1")
+          print("TOTAL SYMBOLS:", len(symbols))
+          print("EXCHANGES:", dict(exchanges))
+          print("VERIFIED:", statuses["VERIFIED"])
+          print("CANDIDATES:", statuses["CANDIDATE"])
+          print("UNKNOWN:", statuses["UNKNOWN"])
+          print("DUPLICATES: 0")
+          print("AUTOMATIC SIGNALS: 0")
+          print("PUBLICATION READY: TRUE")
+          print("ALL PRODUCTION CHECKS PASSED")
+          PYCODE
+
+      - name: Publish validated directory
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git pull --ff-only origin main
+
+          cp directory-production/stocks-directory.json \
+            stocks-directory.json
+
+          cp directory-production/stocks-directory-diagnostics.json \
+            stocks-directory-diagnostics.json
+
+          git add -- \
+            stocks-directory.json \
+            stocks-directory-diagnostics.json
+
+          if git diff --cached --quiet; then
+            echo "DIRECTORY ALREADY UP TO DATE"
+          else
+            git commit -m "Publish StockSabq Directory Production V1"
+            git push origin HEAD:main
+          fi
+
+          echo "STOCKSABQ DIRECTORY V1 PUBLISHED"
+          echo "RADAR ENGINE UNCHANGED"
+          echo "WEBSITE INTERFACE UNCHANGED"
+
+      - name: Upload production results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: stocks-directory-production-v1
+          path: directory-production/
+          if-no-files-found: warn
+          retention-days: 30
