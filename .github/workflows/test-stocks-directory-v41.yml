@@ -1,0 +1,372 @@
+name: Test StockSabq Stocks Directory V4.1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Download successful V4 results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          RUN_ID=$(gh run list \
+            --workflow test-stocks-directory-v4.yml \
+            --branch main \
+            --status success \
+            --limit 1 \
+            --json databaseId \
+            --jq '.[0].databaseId')
+
+          test -n "$RUN_ID"
+          test "$RUN_ID" != "null"
+
+          echo "V4 SOURCE RUN: $RUN_ID"
+
+          gh run download "$RUN_ID" \
+            --name stocks-directory-v4-test \
+            --dir source-v4
+
+      - name: Classify and validate directory V4.1
+        run: |
+          python -u - <<'PYCODE'
+          import json
+          import re
+          import copy
+          from pathlib import Path
+          from collections import Counter
+          from datetime import datetime, timezone
+
+          OUTPUT = Path("directory-v41-test")
+          OUTPUT.mkdir(exist_ok=True)
+
+          files = list(
+              Path("source-v4").rglob(
+                  "stocks-directory-v4-test.json"
+              )
+          )
+
+          assert len(files) == 1, "V4 source missing or ambiguous"
+
+          source = json.loads(
+              files[0].read_text(encoding="utf-8")
+          )
+
+          assert source["version"] == 4
+          assert source["validation_ready"] is True
+          assert not source.get("blockers")
+          assert source["test_only"] is True
+
+          data = copy.deepcopy(source)
+          items = data["items"]
+
+          COMMON = re.compile(
+              r"\bcommon\s+stock\b",
+              re.IGNORECASE
+          )
+
+          EXCLUDE = re.compile(
+              r"\b(?:warrants?|rights?|units?|"
+              r"preferred|preference|depositary|"
+              r"depository|receipts?|notes?|bonds?|"
+              r"debentures?|etf|fund|adr|ads)\b",
+              re.IGNORECASE
+          )
+
+          def eligible(row):
+              name = str(row.get("company") or "")
+
+              return (
+                  row.get("security_type_status") == "UNKNOWN"
+                  and row.get("security_type_candidate") == "UNVERIFIED"
+                  and row.get("security_type_verified") is False
+                  and row.get("etf") is False
+                  and bool(COMMON.search(name))
+                  and not EXCLUDE.search(name)
+              )
+
+          def example(name):
+              return {
+                  "company": name,
+                  "security_type_status": "UNKNOWN",
+                  "security_type_candidate": "UNVERIFIED",
+                  "security_type_verified": False,
+                  "etf": False
+              }
+
+          tests = [
+              ("Example Inc. Common Stock", True),
+              ("Example Class A Common Stock", True),
+              ("Example COMMON STOCK", True),
+              ("Example Common Stock Warrants", False),
+              ("Example Rights to Common Stock", False),
+              ("Example Units and Common Stock", False),
+              ("Example Preferred Common Stock", False),
+              ("Example Depositary Shares Common Stock", False),
+              ("Example Notes and Common Stock", False),
+              ("Example Fund Common Stock", False),
+              ("Example ADR Common Stock", False),
+              ("Example Corporation", False),
+              ("", False)
+          ]
+
+          for name, expected in tests:
+              assert eligible(example(name)) == expected, name
+
+          protected = example("Example Common Stock")
+          protected["security_type_verified"] = True
+          assert not eligible(protected)
+
+          protected = example("Example Common Stock")
+          protected["etf"] = True
+          assert not eligible(protected)
+
+          print("ALL V4.1 SYNTHETIC TESTS PASSED")
+
+          allowed = {
+              "NASDAQ",
+              "NYSE",
+              "NYSE AMERICAN"
+          }
+
+          before = Counter(
+              x["security_type_status"] for x in items
+          )
+
+          original = {
+              x["ticker"]: x for x in source["items"]
+          }
+
+          assert len(original) == len(items)
+
+          changes = []
+          excluded = []
+
+          for row in items:
+              assert row["exchange"] in allowed
+              assert row.get("search_eligible") is True
+              assert row.get("automatic_signal_eligible") is False
+
+              if eligible(row):
+                  row["security_type_candidate"] = "COMMON_STOCK"
+                  row["security_type_source"] = "EXCHANGE_NAME_CANDIDATE"
+                  row["security_type_status"] = "CANDIDATE"
+
+                  changes.append({
+                      "ticker": row["ticker"],
+                      "company": row["company"],
+                      "previous": "UNVERIFIED",
+                      "candidate": "COMMON_STOCK",
+                      "verified": False
+                  })
+
+              elif (
+                  row.get("security_type_status") == "UNKNOWN"
+                  and COMMON.search(str(row.get("company") or ""))
+              ):
+                  excluded.append({
+                      "ticker": row["ticker"],
+                      "company": row["company"],
+                      "reason": "CONSERVATIVE_CLASSIFICATION_REVIEW"
+                  })
+
+          changed_symbols = {
+              x["ticker"] for x in changes
+          }
+
+          assert len(changed_symbols) == len(changes)
+
+          allowed_changes = {
+              "security_type_candidate",
+              "security_type_source",
+              "security_type_status"
+          }
+
+          for row in items:
+              old = original[row["ticker"]]
+
+              differences = {
+                  key
+                  for key in set(old) | set(row)
+                  if old.get(key) != row.get(key)
+              }
+
+              if row["ticker"] in changed_symbols:
+                  assert differences <= allowed_changes
+                  assert row["security_type_verified"] is False
+                  assert row["security_type_status"] == "CANDIDATE"
+                  assert row["security_type_candidate"] == "COMMON_STOCK"
+              else:
+                  assert row == old
+
+          after = Counter(
+              x["security_type_status"] for x in items
+          )
+
+          types = Counter(
+              x["security_type_candidate"] for x in items
+          )
+
+          exchanges = Counter(
+              x["exchange"] for x in items
+          )
+
+          assert set(exchanges) == allowed
+          assert len(items) == len(original)
+          assert sum(after.values()) == len(items)
+          assert sum(types.values()) == len(items)
+          assert after["VERIFIED"] == before["VERIFIED"]
+
+          assert (
+              before["UNKNOWN"] - after["UNKNOWN"]
+              == len(changes)
+          )
+
+          assert (
+              after["CANDIDATE"] - before["CANDIDATE"]
+              == len(changes)
+          )
+
+          assert all(
+              x["automatic_signal_eligible"] is False
+              for x in items
+          )
+
+          assert len(changes) > 0
+
+          data["version"] = "4.1"
+          data["engine"] = "StockSabq Directory V4.1"
+          data["base_version"] = 4
+          data["source_updated"] = source.get("updated")
+          data["updated"] = datetime.now(
+              timezone.utc
+          ).isoformat()
+
+          data["test_only"] = True
+          data["validation_ready"] = True
+          data["publication_ready"] = False
+          data["manual_approval_required"] = True
+          data["security_types_verified"] = False
+
+          data["stats"].update({
+              "total": len(items),
+              "exchange_counts": dict(exchanges),
+              "security_type_candidates": dict(types),
+              "verified_types": after["VERIFIED"],
+              "candidate_types": after["CANDIDATE"],
+              "unknown_types": after["UNKNOWN"],
+              "previous_unknown_types": before["UNKNOWN"],
+              "new_common_stock_candidates": len(changes),
+              "conservative_review": len(excluded),
+              "automatic_signal_eligible": 0,
+              "duplicate_symbols": 0
+          })
+
+          data["warnings"] = list(
+              source.get("warnings", [])
+          )
+
+          data["warnings"].append(
+              "V4.1 classifications are candidates, not verified types"
+          )
+
+          data["warnings"].append(
+              "V4.1 uses a previously successful V4 snapshot"
+          )
+
+          data["blockers"] = []
+
+          diagnostics = {
+              k: v
+              for k, v in data.items()
+              if k != "items"
+          }
+
+          def save(name, obj):
+              path = OUTPUT / name
+              path.write_text(
+                  json.dumps(
+                      obj,
+                      ensure_ascii=False,
+                      indent=2
+                  ),
+                  encoding="utf-8"
+              )
+
+          save(
+              "stocks-directory-v41-test.json",
+              data
+          )
+
+          save(
+              "directory-v41-diagnostics.json",
+              diagnostics
+          )
+
+          save(
+              "directory-v41-changes.json",
+              changes
+          )
+
+          save(
+              "directory-v41-conservative-review.json",
+              excluded
+          )
+
+          save(
+              "directory-v41-type-review.json",
+              [
+                  x for x in items
+                  if not x["security_type_verified"]
+              ]
+          )
+
+          print("=" * 50)
+          print("STOCKSABQ DIRECTORY V4.1")
+          print("=" * 50)
+
+          print(
+              json.dumps(
+                  diagnostics,
+                  ensure_ascii=False,
+                  indent=2
+              )
+          )
+
+          print("PREVIOUS UNKNOWN:", before["UNKNOWN"])
+          print("NEW COMMON STOCK CANDIDATES:", len(changes))
+          print("REMAINING UNKNOWN:", after["UNKNOWN"])
+          print("VERIFIED TYPES UNCHANGED:", after["VERIFIED"])
+          print("DUPLICATE SYMBOLS: 0")
+          print("AUTOMATIC SIGNALS: 0")
+          print("VALIDATION READY: True")
+          print("PUBLICATION READY: FALSE")
+          print("PRODUCTION WEBSITE UNCHANGED")
+          print("DIRECTORY V4.1 TEST PASSED")
+          PYCODE
+
+      - name: Upload directory V4.1 test results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: stocks-directory-v41-test
+          path: directory-v41-test/
+          if-no-files-found: warn
+          retention-days: 30
