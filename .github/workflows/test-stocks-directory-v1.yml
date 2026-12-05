@@ -1,0 +1,290 @@
+
+name: Test StockSabq Stocks Directory V1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stocksabq-directory-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install tools
+        run: pip install requests
+
+      - name: Build and validate stocks directory
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import re
+          import requests
+          from pathlib import Path
+          from datetime import datetime, timezone
+          from collections import Counter
+          from requests.adapters import HTTPAdapter
+          from urllib3.util.retry import Retry
+
+          contact = os.getenv("SEC_CONTACT", "").strip()
+          if not contact:
+              raise RuntimeError("SEC_CONTACT missing")
+
+          source = (
+              "https://www.sec.gov/files/"
+              "company_tickers_exchange.json"
+          )
+
+          session = requests.Session()
+          session.headers.update({
+              "User-Agent": "StockSabq Research " + contact,
+              "Accept": "application/json"
+          })
+
+          retry = Retry(
+              total=3,
+              backoff_factor=2,
+              status_forcelist=[429, 500, 502, 503, 504],
+              allowed_methods=["GET"]
+          )
+
+          session.mount(
+              "https://",
+              HTTPAdapter(max_retries=retry)
+          )
+
+          response = session.get(
+              source,
+              timeout=(10, 40)
+          )
+          response.raise_for_status()
+          data = response.json()
+
+          fields = data.get("fields", [])
+          records = data.get("data", [])
+
+          required = {
+              "cik", "name", "ticker", "exchange"
+          }
+
+          if not required.issubset(fields):
+              raise RuntimeError("Invalid SEC schema")
+
+          if not isinstance(records, list):
+              raise RuntimeError("Invalid SEC records")
+
+          exchanges = {
+              "NASDAQ",
+              "NYSE",
+              "NYSE AMERICAN"
+          }
+
+          def build_directory(records):
+              items = {}
+              conflicts = set()
+              stats = Counter()
+
+              for values in records:
+                  stats["source_records"] += 1
+
+                  if (
+                      not isinstance(values, list)
+                      or len(values) != len(fields)
+                  ):
+                      stats["invalid_records"] += 1
+                      continue
+
+                  row = dict(zip(fields, values))
+
+                  exchange = str(
+                      row.get("exchange") or ""
+                  ).strip().upper()
+
+                  if exchange not in exchanges:
+                      stats["excluded_exchange"] += 1
+                      continue
+
+                  ticker = str(
+                      row.get("ticker") or ""
+                  ).strip().upper()
+
+                  company = str(
+                      row.get("name") or ""
+                  ).strip()
+
+                  cik = str(
+                      row.get("cik") or ""
+                  ).strip()
+
+                  if (
+                      not re.fullmatch(
+                          r"[A-Z0-9][A-Z0-9.\-]{0,19}",
+                          ticker
+                      )
+                      or not company
+                      or not cik.isdigit()
+                      or int(cik) <= 0
+                  ):
+                      stats["invalid_records"] += 1
+                      continue
+
+                  cik = cik.zfill(10)
+
+                  item = {
+                      "ticker": ticker,
+                      "company": company,
+                      "exchange": exchange,
+                      "cik": cik,
+                      "security_type": "UNKNOWN",
+                      "market_price": None,
+                      "sec_url": (
+                          "https://www.sec.gov/edgar/"
+                          "browse/?CIK=" + cik
+                      )
+                  }
+
+                  if ticker in conflicts:
+                      continue
+
+                  if ticker in items:
+                      if items[ticker] != item:
+                          conflicts.add(ticker)
+                          del items[ticker]
+                      else:
+                          stats["duplicates"] += 1
+                      continue
+
+                  items[ticker] = item
+
+              stats["conflicts"] = len(conflicts)
+
+              result = sorted(
+                  items.values(),
+                  key=lambda x: x["ticker"]
+              )
+
+              stats["total"] = len(result)
+
+              return result, dict(stats)
+
+          def synthetic_row(cik, name, ticker, exchange):
+              row = {
+                  "cik": cik,
+                  "name": name,
+                  "ticker": ticker,
+                  "exchange": exchange
+              }
+              return [row.get(f) for f in fields]
+
+          synthetic = [
+              synthetic_row(1, "Example A", "AAA", "Nasdaq"),
+              synthetic_row(1, "Example A", "AAA", "Nasdaq"),
+              synthetic_row(2, "Example B", "BBB", "NYSE"),
+              synthetic_row(3, "Example C", "CCC", "OTC"),
+              synthetic_row(4, "Example D", "", "Nasdaq"),
+              synthetic_row(5, "Example E", "EEE", "NYSE"),
+              synthetic_row(6, "Example F", "EEE", "Nasdaq")
+          ]
+
+          test_items, test_stats = build_directory(synthetic)
+
+          assert len(test_items) == 2
+          assert test_stats["duplicates"] == 1
+          assert test_stats["excluded_exchange"] == 1
+          assert test_stats["invalid_records"] == 1
+          assert test_stats["conflicts"] == 1
+          assert all(
+              x["market_price"] is None
+              for x in test_items
+          )
+
+          print("ALL SYNTHETIC TESTS PASSED")
+
+          items, stats = build_directory(records)
+
+          if len(items) < 3000:
+              raise RuntimeError(
+                  "Directory coverage below minimum threshold"
+              )
+
+          symbols = {x["ticker"] for x in items}
+
+          if len(symbols) != len(items):
+              raise RuntimeError("Duplicate symbols")
+
+          for symbol in ["AAPL", "MSFT", "NVDA"]:
+              if symbol not in symbols:
+                  raise RuntimeError(
+                      "Missing reference symbol: " + symbol
+                  )
+
+          exchange_counts = Counter(
+              x["exchange"] for x in items
+          )
+
+          if not exchanges.issubset(exchange_counts):
+              raise RuntimeError("Exchange coverage incomplete")
+
+          stats["unique_companies"] = len({
+              x["cik"] for x in items
+          })
+
+          stats["exchange_counts"] = dict(exchange_counts)
+
+          output = {
+              "version": 1,
+              "engine": "StockSabq Directory V1",
+              "updated": datetime.now(
+                  timezone.utc
+              ).isoformat(),
+              "source": source,
+              "test_only": True,
+              "publication_ready": False,
+              "validation_ready": True,
+              "security_types_verified": False,
+              "statistics": stats,
+              "items": items
+          }
+
+          path = Path("stocks-directory-test.json")
+
+          path.write_text(
+              json.dumps(
+                  output,
+                  ensure_ascii=False,
+                  indent=2,
+                  allow_nan=False
+              ),
+              encoding="utf-8"
+          )
+
+          print("==============================")
+          print("STOCKSABQ DIRECTORY V1")
+          print("==============================")
+          print(json.dumps(stats, indent=2))
+          print("VALIDATION READY: TRUE")
+          print("PUBLICATION READY: FALSE")
+          print("PRODUCTION WEBSITE UNCHANGED")
+          PY
+
+      - name: Upload directory test results
+        uses: actions/upload-artifact@v6
+        with:
+          name: stocksabq-directory-v1-test
+          if-no-files-found: error
+          path: stocks-directory-test.json
