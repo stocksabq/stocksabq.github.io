@@ -1,445 +1,137 @@
 name: Test StockSabq Stocks Directory V4
-
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: stocksabq-directory-v4
   cancel-in-progress: false
-
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
       - uses: actions/checkout@v5
-
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-
       - name: Install tools
         run: python -m pip install pyyaml
-
       - name: Run validated V3 directory engine
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
         run: |
-          python -u - <<'PY'
-          import yaml
-          import subprocess
+          python -u - <<'PYCODE'
+          import yaml, subprocess
           from pathlib import Path
-
-          source = Path(
-              ".github/workflows/test-stocks-directory-v3.yml"
-          )
-
-          workflow = yaml.safe_load(
-              source.read_text(encoding="utf-8")
-          )
-
-          steps = workflow["jobs"]["test"]["steps"]
-
-          engines = [
-              step["run"]
-              for step in steps
-              if step.get("name") ==
-              "Build and validate stocks directory V3"
-          ]
-
+          workflow = yaml.safe_load(Path('.github/workflows/test-stocks-directory-v3.yml').read_text(encoding='utf-8'))
+          engines = [s['run'] for s in workflow['jobs']['test']['steps'] if s.get('name') == 'Build and validate stocks directory V3']
           if len(engines) != 1:
-              raise RuntimeError(
-                  "V3 engine not uniquely identified"
-              )
-
-          subprocess.run(
-              ["bash", "-e", "-c", engines[0]],
-              check=True
-          )
-          PY
-
+              raise RuntimeError('V3 engine not uniquely identified')
+          subprocess.run(['bash','-e','-c',engines[0]],check=True)
+          PYCODE
       - name: Classify and validate directory V4
         run: |
-          python -u - <<'PY'
-          import json
-          import re
+          python -u - <<'PYCODE'
+          import json, re
           from pathlib import Path
           from collections import Counter, defaultdict
           from datetime import datetime, timezone
-
-          source = Path("directory-v3-test")
-          output = Path("directory-v4-test")
+          source = Path('directory-v3-test')
+          output = Path('directory-v4-test')
           output.mkdir(exist_ok=True)
-
           def read(path):
-              return json.loads(
-                  path.read_text(encoding="utf-8")
-              )
-
+              return json.loads(path.read_text(encoding='utf-8'))
           def save(name, data):
-              (output / name).write_text(
-                  json.dumps(
-                      data,
-                      ensure_ascii=False,
-                      indent=2
-                  ),
-                  encoding="utf-8"
-              )
-
-          base = read(
-              source / "stocks-directory-v3-test.json"
-          )
-
-          conflicts = read(
-              source / "directory-v3-conflicts.json"
-          )
-
-          if base.get("version") != 3:
-              raise RuntimeError("Invalid base version")
-
-          if base.get("validation_ready") is not True:
-              raise RuntimeError("V3 validation failed")
-
-          if base.get("test_only") is not True:
-              raise RuntimeError("Unexpected base mode")
-
-          items = base["items"]
-
-          ALLOWED = {
-              "NASDAQ",
-              "NYSE",
-              "NYSE AMERICAN"
-          }
-
-                 RULES = [
-              (
-                  "WARRANT",
-                  r"\bwarrants?\b"
-              ),
-              (
-                  "RIGHT",
-                  r"\brights?\b"
-              ),
-              (
-                  "UNIT",
-                  r"\bunits?\b"
-              ),
-              (
-                  "ADR_ADS",
-                  r"\bamerican depositary "
-                  r"(shares?|receipts?)\b"
-                  r"|\bADR\b|\bADS\b"
-              ),
-              (
-                  "DEPOSITARY_SHARE",
-                  r"\bdepositary shares?\b"
-              ),
-              (
-                  "PREFERRED_STOCK",
-                  r"\bpreferred\b|\bpreference shares?\b"
-              ),
-              (
-                  "ETN",
-                  r"\bexchange.traded notes?\b|\bETN\b"
-              ),
-              (
-                  "DEBT_SECURITY",
-                  r"\bnotes due\b|\bdebentures?\b"
-                  r"|\bbonds due\b"
-              ),
-              (
-                  "COMMON_STOCK",
-                  r"\bcommon stock\b|\bcommon shares?\b"
-              ),
-              (
-                  "ORDINARY_SHARE",
-                  r"\bordinary shares?\b"
-              )
-          ]  
-
-          def classify(item):
-              if item.get("etf") is True:
-                  return "ETF", "EXCHANGE_ETF_FLAG", True
-
-              name = str(item.get("company") or "")
-
-              # Prefer the security description after
-              # the company-name separator.
-              description = re.split(
-                  r"\s+-\s+",
-                  name,
-                  maxsplit=1
-              )
-
-              if len(description) != 2:
-                  return "UNVERIFIED", "NONE", False
-
-              security_name = description[1]
-
-              for category, pattern in RULES:
-                  if re.search(
-                      pattern,
-                      security_name,
-                      re.IGNORECASE
-                  ):
-                      return (
-                          category,
-                          "EXCHANGE_NAME_CANDIDATE",
-                          False
-                      )
-
-              return "UNVERIFIED", "NONE", False
-
-          # Synthetic classification tests
-          tests = [
-              ("Example - Common Stock", "COMMON_STOCK"),
-              ("Example - Ordinary Shares", "ORDINARY_SHARE"),
-              ("Example - Warrants", "WARRANT"),
-              ("Example - Rights", "RIGHT"),
-              ("Example - Units", "UNIT"),
-              ("Example - Preferred Stock", "PREFERRED_STOCK"),
-              ("Example - American Depositary Shares", "ADR_ADS"),
-              ("Example - Depositary Shares", "DEPOSITARY_SHARE"),
-              ("Example - Notes due 2030", "DEBT_SECURITY"),
-              ("Human Rights Company", "UNVERIFIED"),
-              ("United Example Inc", "UNVERIFIED")
+              (output / name).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+          base = read(source / 'stocks-directory-v3-test.json')
+          conflicts = read(source / 'directory-v3-conflicts.json')
+          if base.get('version') != 3 or base.get('validation_ready') is not True or base.get('test_only') is not True:
+              raise RuntimeError('Invalid V3 base')
+          items = base['items']
+          ALLOWED = {'NASDAQ', 'NYSE', 'NYSE AMERICAN'}
+          RULES = [
+              ('WARRANT', r'\bwarrants?\b'),
+              ('RIGHT', r'\brights?\b'),
+              ('UNIT', r'\bunits?\b'),
+              ('ADR_ADS', r'\bamerican depositary (shares?|receipts?)\b|\bADR\b|\bADS\b'),
+              ('DEPOSITARY_SHARE', r'\bdepositary shares?\b'),
+              ('PREFERRED_STOCK', r'\bpreferred\b|\bpreference shares?\b'),
+              ('ETN', r'\bexchange.traded notes?\b|\bETN\b'),
+              ('DEBT_SECURITY', r'\bnotes due\b|\bdebentures?\b|\bbonds due\b'),
+              ('COMMON_STOCK', r'\bcommon stock\b|\bcommon shares?\b'),
+              ('ORDINARY_SHARE', r'\bordinary shares?\b'),
           ]
-
-          for name, expected in tests:
-              actual, evidence, verified = classify({
-                  "company": name,
-                  "etf": False
-              })
-
-              assert actual == expected, (
-                  name, actual, expected
-              )
-              assert verified is False
-
-          assert classify({
-              "company": "Example Fund",
-              "etf": True
-          }) == ("ETF", "EXCHANGE_ETF_FLAG", True)
-
-          print("ALL V4 SYNTHETIC TESTS PASSED")
-
-          alpaca_conflicts = {
-              row["ticker"]: row
-              for row in conflicts.get("alpaca", [])
-          }
-
-          type_counts = Counter()
-          exchange_counts = Counter()
-          missing_cik = []
-          type_review = []
-          exchange_review = []
+          def classify(item):
+              if item.get('etf') is True:
+                  return 'ETF', 'EXCHANGE_ETF_FLAG', True
+              parts = re.split(r'\s+-\s+', str(item.get('company') or ''), maxsplit=1)
+              if len(parts) == 2:
+                  for category, pattern in RULES:
+                      if re.search(pattern, parts[1], re.IGNORECASE):
+                          return category, 'EXCHANGE_NAME_CANDIDATE', False
+              return 'UNVERIFIED', 'NONE', False
+          for name, expected in [('Common Stock','COMMON_STOCK'),('Ordinary Shares','ORDINARY_SHARE'),('Warrants','WARRANT'),('Rights','RIGHT'),('Units','UNIT'),('Preferred Stock','PREFERRED_STOCK'),('American Depositary Shares','ADR_ADS'),('Depositary Shares','DEPOSITARY_SHARE'),('Notes due 2030','DEBT_SECURITY'),('American Depositary Receipts','ADR_ADS'),('Exchange Traded Notes','ETN')]:
+              actual, evidence, verified = classify({'company':'Example - '+name,'etf':False})
+              assert actual == expected and verified is False, (name, actual, expected)
+          for name in ['Human Rights Company','United Example Inc']:
+              assert classify({'company':name}) == ('UNVERIFIED','NONE',False)
+          assert classify({'company':'Example Fund','etf':True}) == ('ETF','EXCHANGE_ETF_FLAG',True)
+          print('ALL V4 SYNTHETIC TESTS PASSED')
+          alpaca_conflicts = {row['ticker']:row for row in conflicts.get('alpaca',[])}
+          type_counts, exchange_counts = Counter(), Counter()
+          missing_cik, type_review, exchange_review, blockers = [], [], [], []
           seen = set()
-          blockers = []
-
           cik_groups = defaultdict(list)
-
           for item in items:
-              ticker = item["ticker"]
-              exchange = item["exchange"]
-
-              if ticker in seen:
-                  blockers.append(
-                      "Duplicate ticker: " + ticker
-                  )
-
+              ticker, exchange = item['ticker'], item['exchange']
+              if ticker in seen: blockers.append('Duplicate ticker: '+ticker)
               seen.add(ticker)
-
-              if exchange not in ALLOWED:
-                  blockers.append(
-                      "Unexpected exchange: " + exchange
-                  )
-
+              if exchange not in ALLOWED: blockers.append('Unexpected exchange: '+exchange)
               exchange_counts[exchange] += 1
-
               category, evidence, verified = classify(item)
-
-              item["security_type"] = (
-                  category if verified else "UNVERIFIED"
-              )
-
-              item["security_type_candidate"] = category
-              item["security_type_source"] = evidence
-              item["security_type_verified"] = verified
-
-              item["security_type_status"] = (
-                  "VERIFIED"
-                  if verified
-                  else "CANDIDATE"
-                  if category != "UNVERIFIED"
-                  else "UNKNOWN"
-              )
-
+              item.update(security_type=category if verified else 'UNVERIFIED', security_type_candidate=category, security_type_source=evidence, security_type_verified=verified, security_type_status='VERIFIED' if verified else 'CANDIDATE' if category != 'UNVERIFIED' else 'UNKNOWN')
               type_counts[category] += 1
-
-              item["exchange_conflict"] = (
-                  ticker in alpaca_conflicts
-              )
-
-              if item["exchange_conflict"]:
-                  exchange_review.append(
-                      alpaca_conflicts[ticker]
-                  )
-
-              sec_exchange = item.get("sec_exchange")
-
-              item["sec_exchange_review"] = bool(
-                  sec_exchange
-                  and sec_exchange != exchange
-              )
-
-              cik = item.get("cik")
-
-              if cik and re.fullmatch(r"\d{10}", str(cik)):
+              item['exchange_conflict'] = ticker in alpaca_conflicts
+              if item['exchange_conflict']: exchange_review.append(alpaca_conflicts[ticker])
+              item['sec_exchange_review'] = bool(item.get('sec_exchange') and item['sec_exchange'] != exchange)
+              cik = item.get('cik')
+              if cik and re.fullmatch(r'\d{10}',str(cik)):
                   cik_groups[str(cik)].append(ticker)
-
-                  item["sec_url"] = (
-                      "https://www.sec.gov/edgar/browse/"
-                      "?CIK=" + str(cik)
-                  )
-
-                  item["sec_link_status"] = "EXACT_SYMBOL_MATCH"
-
+                  item['sec_url'] = 'https://www.sec.gov/edgar/browse/?CIK='+str(cik)
+                  item['sec_link_status'] = 'EXACT_SYMBOL_MATCH'
               else:
-                  item["cik"] = None
-                  item["sec_url"] = None
-                  item["sec_link_status"] = "UNMATCHED"
-
-                  missing_cik.append({
-                      "ticker": ticker,
-                      "company": item["company"],
-                      "exchange": exchange
-                  })
-
-              if not verified:
-                  type_review.append({
-                      "ticker": ticker,
-                      "company": item["company"],
-                      "candidate": category,
-                      "source": evidence
-                  })
-
-              # Search eligibility is not investment
-              # eligibility or a trading recommendation.
-              item["search_eligible"] = (
-                  exchange in ALLOWED
-              )
-
-              item["automatic_signal_eligible"] = False
-
-          if set(exchange_counts) != ALLOWED:
-              blockers.append("Incomplete exchange coverage")
-
-          if len(items) != len(seen):
-              blockers.append("Duplicate symbols found")
-
-          if sum(type_counts.values()) != len(items):
-              blockers.append("Classification count mismatch")
-
-          if conflicts.get("directory"):
-              blockers.append("Official directory conflicts")
-
-          verified_count = sum(
-              item["security_type_verified"]
-              for item in items
-          )
-
-          candidate_count = sum(
-              item["security_type_status"] == "CANDIDATE"
-              for item in items
-          )
-
-          unknown_count = sum(
-              item["security_type_status"] == "UNKNOWN"
-              for item in items
-          )
-
-          if (
-              verified_count + candidate_count + unknown_count
-              != len(items)
-          ):
-              blockers.append("Security status count mismatch")
-
+                  item.update(cik=None,sec_url=None,sec_link_status='UNMATCHED')
+                  missing_cik.append(dict(ticker=ticker,company=item['company'],exchange=exchange))
+              if not verified: type_review.append(dict(ticker=ticker,company=item['company'],candidate=category,source=evidence))
+              item['search_eligible'] = exchange in ALLOWED
+              item['automatic_signal_eligible'] = False
+          if set(exchange_counts) != ALLOWED: blockers.append('Incomplete exchange coverage')
+          if len(items) != len(seen): blockers.append('Duplicate symbols found')
+          if sum(type_counts.values()) != len(items): blockers.append('Classification count mismatch')
+          if conflicts.get('directory'): blockers.append('Official directory conflicts')
+          verified_count = sum(i['security_type_verified'] for i in items)
+          candidate_count = sum(i['security_type_status']=='CANDIDATE' for i in items)
+          unknown_count = sum(i['security_type_status']=='UNKNOWN' for i in items)
+          if verified_count+candidate_count+unknown_count != len(items): blockers.append('Security status count mismatch')
           ready = not blockers
-
-          report = {
-              "version": 4,
-              "engine": "StockSabq Directory V4",
-              "base_version": 3,
-              "updated": datetime.now(
-                  timezone.utc
-              ).isoformat(),
-              "test_only": True,
-              "validation_ready": ready,
-              "publication_ready": False,
-              "manual_approval_required": True,
-              "security_types_verified": (
-                  verified_count == len(items)
-              ),
-              "stats": {
-                  "total": len(items),
-                  "exchange_counts": dict(exchange_counts),
-                  "security_type_candidates": dict(type_counts),
-                  "verified_types": verified_count,
-                  "candidate_types": candidate_count,
-                  "unknown_types": unknown_count,
-                  "missing_cik": len(missing_cik),
-                  "sec_matched": len(items) - len(missing_cik),
-                  "unique_ciks": len(cik_groups),
-                  "alpaca_conflicts": len(exchange_review),
-                  "sec_exchange_reviews": sum(
-                      item["sec_exchange_review"]
-                      for item in items
-                  )
-              },
-              "source_diagnostics": base.get("diagnostics", {}),
-              "warnings": base.get("warnings", []),
-              "blockers": blockers
-          }
-
-          result = dict(report)
-          result["items"] = items
-
-          save("stocks-directory-v4-test.json", result)
-          save("directory-v4-diagnostics.json", report)
-          save("directory-v4-type-review.json", type_review)
-          save("directory-v4-missing-cik.json", missing_cik)
-          save("directory-v4-exchange-review.json", exchange_review)
-          save("directory-v4-cik-groups.json", dict(cik_groups))
-
-          print("=" * 50)
-          print("STOCKSABQ DIRECTORY V4")
-          print("=" * 50)
-
-          print(json.dumps(
-              report,
-              ensure_ascii=False,
-              indent=2
-          ))
-
-          print("ALPACA EXCHANGE CONFLICTS:")
-          print(json.dumps(exchange_review, indent=2))
-
-          print("VALIDATION READY:", ready)
-          print("PUBLICATION READY: FALSE")
-          print("PRODUCTION WEBSITE UNCHANGED")
-
-          if not ready:
-              raise SystemExit(1)
-
-          print("DIRECTORY V4 TEST PASSED")
-          PY
-
+          report = dict(version=4,engine='StockSabq Directory V4',base_version=3,updated=datetime.now(timezone.utc).isoformat(),test_only=True,validation_ready=ready,publication_ready=False,manual_approval_required=True,security_types_verified=verified_count==len(items),stats=dict(total=len(items),exchange_counts=dict(exchange_counts),security_type_candidates=dict(type_counts),verified_types=verified_count,candidate_types=candidate_count,unknown_types=unknown_count,missing_cik=len(missing_cik),sec_matched=len(items)-len(missing_cik),unique_ciks=len(cik_groups),alpaca_conflicts=len(exchange_review),sec_exchange_reviews=sum(i['sec_exchange_review'] for i in items)),source_diagnostics=base.get('diagnostics',{}),warnings=base.get('warnings',[]),blockers=blockers)
+          save('stocks-directory-v4-test.json',dict(report,items=items))
+          save('directory-v4-diagnostics.json',report)
+          save('directory-v4-type-review.json',type_review)
+          save('directory-v4-missing-cik.json',missing_cik)
+          save('directory-v4-exchange-review.json',exchange_review)
+          save('directory-v4-cik-groups.json',dict(cik_groups))
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          print('ALPACA EXCHANGE CONFLICTS:',json.dumps(exchange_review,indent=2))
+          print('VALIDATION READY:',ready)
+          print('PUBLICATION READY: FALSE')
+          print('PRODUCTION WEBSITE UNCHANGED')
+          if not ready: raise SystemExit(1)
+          print('DIRECTORY V4 TEST PASSED')
+          PYCODE
       - name: Upload directory V4 test results
         if: always()
         uses: actions/upload-artifact@v4
