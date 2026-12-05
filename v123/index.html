@@ -1,1 +1,301 @@
 
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071510">
+<title>ستوك سبق | StockSabq</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071510;color:#eef8f1;font-family:Arial,sans-serif;padding-bottom:90px}
+header{position:sticky;top:0;background:#0b2018;padding:16px;z-index:10;border-bottom:1px solid #244536}
+.brand{font-size:23px;font-weight:bold;color:#55ef99}
+small,.muted{color:#a0b9aa}
+main{max-width:900px;margin:auto;padding:15px}
+.hero{padding:25px 15px;text-align:center;background:linear-gradient(135deg,#102e20,#071510);border:1px solid #28543c;border-radius:20px}
+h1{color:#62f5a3;margin:10px 0}
+input{width:100%;padding:15px;background:#10291e;border:1px solid #39624a;border-radius:12px;color:white;font-size:16px;margin-top:14px}
+button{font:inherit;cursor:pointer;background:#163d29;color:#e8fff0;border:1px solid #326447;border-radius:10px;padding:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.stat,.card{background:#10241b;border:1px solid #294635;border-radius:15px;padding:15px;margin-bottom:10px}
+.stat strong{display:block;color:#55ef99;font-size:25px;margin-bottom:6px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.symbol{font-size:22px;color:#61eda0;font-weight:bold}
+.price{font-size:24px;font-weight:bold;direction:ltr}
+.tag{display:inline-block;background:#20392b;color:#c4e3cf;padding:6px 9px;border-radius:8px;font-size:12px;margin:5px 0}
+.warning{color:#f3ce79}
+a{color:#6bf0a5;overflow-wrap:anywhere}
+p{line-height:1.7}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#0b2018;padding:10px 4px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #34523f;z-index:20}
+nav button{background:none;border:0;font-size:13px}
+.active{color:#5aff9e}
+#status{font-size:13px;line-height:1.8;padding:10px 0}
+#chart{height:420px;margin:15px 0}
+iframe{width:100%;height:100%;border:0;border-radius:12px}
+details{margin:12px 0}
+summary{cursor:pointer;color:#78e9a7}
+</style>
+</head>
+<body>
+<header>
+<div class="line">
+<span class="brand">◉ STOCKSABQ</span>
+<button id="refresh">↻ تحديث</button>
+</div>
+<input id="search" type="search" placeholder="ابحث برمز السهم أو اسم الشركة" autocomplete="off">
+</header>
+<main>
+<section class="hero" id="hero">
+<h1>ستوك سبق</h1>
+<p>اكتشف الفرصة قبل أن تفوتك</p>
+<small>المعلومة • التحليل • التوقيت</small>
+<p><small>V12.3 — نسخة تجريبية</small></p>
+</section>
+<div id="status" role="status">جاري تحميل البيانات...</div>
+<section class="stats" id="stats">
+<div class="stat"><strong id="total">—</strong>دليل الأوراق المالية</div>
+<div class="stat"><strong id="radarCount">—</strong>رموز الرادار</div>
+</section>
+<h2 id="heading">سبق السوق</h2>
+<div id="content">جاري الاتصال بالمصادر...</div>
+</main>
+<nav>
+<button data-view="home">⌂ الرئيسية</button>
+<button data-view="radar">◉ الرادار</button>
+<button data-view="search">⌕ البحث</button>
+<button data-view="favorites">★ المفضلة</button>
+</nav>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let directory=[],radar=[],view="home",selected="";
+let favorites={};
+try{
+favorites=JSON.parse(localStorage.getItem("stocksabq-v123-favorites")||"{}")||{};
+}catch(e){favorites={};}
+const types={
+COMMON_STOCK:"سهم عادي",
+ORDINARY_SHARE:"سهم عادي",
+ETF:"صندوق ETF",
+RIGHT:"حقوق",
+WARRANT:"وارنت",
+UNIT:"وحدة",
+ADR_ADS:"إيصال إيداع أمريكي",
+DEPOSITARY_SHARE:"سهم إيداع",
+PREFERRED_STOCK:"سهم ممتاز",
+DEBT_SECURITY:"أداة دين",
+UNVERIFIED:"غير محدد"
+};
+function node(tag,value,cls){
+const el=document.createElement(tag);
+if(value!==undefined)el.textContent=String(value);
+if(cls)el.className=cls;
+return el;
+}
+function symbol(x){
+return String(x.ticker||x.symbol||"").toUpperCase();
+}
+function money(v){
+if(v===null||v===undefined||v==="")return "غير متاح";
+const n=Number(v);
+return Number.isFinite(n)&&n>0?"$"+n.toFixed(n<1?4:2):"غير متاح";
+}
+function date(v){
+if(!v)return "غير محدد";
+if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
+const d=new Date(v);
+return isNaN(d.getTime())?"غير محدد":d.toLocaleString("ar-SA",{timeZone:"Asia/Riyadh",calendar:"gregory"});
+}
+function secLink(parent,url,label){
+try{
+const u=new URL(url);
+if(u.protocol!=="https:"||!(u.hostname==="sec.gov"||u.hostname.endsWith(".sec.gov")))return;
+const a=node("a",label);
+a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";
+parent.append(a);
+}catch(e){}
+}
+function findStock(s){
+return directory.find(x=>symbol(x)===s)||radar.find(x=>symbol(x)===s)||favorites[s];
+}
+function save(){
+try{localStorage.setItem("stocksabq-v123-favorites",JSON.stringify(favorites));}
+catch(e){$("status").textContent="تعذر حفظ المفضلة على الجهاز";}
+}
+function star(s,x){
+const b=node("button",favorites[s]?"★":"☆");
+b.setAttribute("aria-label","المفضلة "+s);
+b.onclick=function(){
+if(favorites[s])delete favorites[s];
+else favorites[s]={ticker:s,company:x.company,exchange:x.exchange};
+save();render();
+};
+return b;
+}
+function card(x){
+const s=symbol(x);
+const c=node("article",undefined,"card");
+const top=node("div",undefined,"line");
+const b=node("button",s,"symbol");
+b.onclick=()=>openStock(s);
+top.append(b,star(s,x));c.append(top);
+c.append(node("p",x.company||s));
+c.append(node("small",x.exchange||"البورصة غير محددة"));
+const r=radar.find(y=>symbol(y)===s);
+if(r){
+c.append(node("p",money(r.market_price),"price"));
+c.append(node("small",r.market_stale?"سعر سابق • "+date(r.market_time):"وقت السعر: "+date(r.market_time)));
+if(r.candidate_offer!=null)c.append(node("p","عرض محتمل: "+money(r.candidate_offer),"warning"));
+}else{
+const t=x.security_type_candidate||x.security_type||"UNVERIFIED";
+c.append(node("div",(types[t]||t)+(x.security_type_verified===true?" • مؤكد":" • غير مؤكد"),"tag"));
+}
+const more=node("button","عرض التفاصيل");
+more.onclick=()=>openStock(s);c.append(node("div")).append;
+c.append(more);
+return c;
+}
+function openStock(s){
+selected=s;view="detail";render();
+}
+function detail(s){
+const x=findStock(s);
+if(!x){$("content").append(node("p","الرمز غير متاح"));return;}
+const c=node("article",undefined,"card");
+const back=node("button","رجوع إلى البحث");
+back.onclick=()=>changeView("search");
+const top=node("div",undefined,"line");
+top.append(node("h2",s,"symbol"),star(s,x));
+c.append(back,top,node("p",x.company||s),node("p",x.exchange||"غير محدد"));
+const t=x.security_type_candidate||x.security_type||"UNVERIFIED";
+c.append(node("p","نوع الورقة: "+(types[t]||t)));
+c.append(node("small",x.security_type_verified===true?"التصنيف مؤكد":"التصنيف غير مؤكد"));
+if(x.exchange_conflict||x.sec_exchange_review)c.append(node("p","البورصة تحتاج إلى مراجعة","warning"));
+secLink(c,x.sec_url,"ملف الشركة لدى SEC");
+$("content").append(c);
+const records=radar.filter(r=>symbol(r)===s);
+$("content").append(node("h3","بيانات الرادار والإفصاحات"));
+if(!records.length)$("content").append(node("p","لا توجد إشارة رصد متاحة لهذا الرمز حاليًا. لا يعني ذلك عدم وجود أخبار."));
+records.forEach(r=>{
+const box=node("article",undefined,"card");
+box.append(node("p",money(r.market_price),"price"));
+box.append(node("p","وقت السعر: "+date(r.market_time),"muted"));
+box.append(node("p",r.market_stale?"السعر سابق وليس لحظيًا":"السعر حسب آخر تحديث للرادار"));
+if(r.candidate_offer!=null)box.append(node("p","سعر العرض المحتمل: "+money(r.candidate_offer),"warning"));
+if(r.vote_date)box.append(node("p","موعد التصويت: "+date(r.vote_date)));
+if(r.closing_date)box.append(node("p","موعد الإغلاق المذكور: "+date(r.closing_date)));
+box.append(node("p",r.verified===true?"إشارة متحققة":"تحتاج إلى مراجعة — ليست توصية شراء","warning"));
+if(r.evidence){
+const d=node("details");
+d.append(node("summary","عرض مقتطف الإفصاح"),node("p",r.evidence));
+box.append(d);
+}
+secLink(box,r.evidence_url||r.url,"فتح الإفصاح الرسمي");
+$("content").append(box);
+});
+const chartButton=node("button","عرض الرسم البياني");
+$("content").append(chartButton);
+chartButton.onclick=function(){
+if($("chart"))return;
+const holder=node("div");holder.id="chart";
+const frame=node("iframe");
+const ex=String(x.exchange||"").toUpperCase();
+const prefix={"NASDAQ":"NASDAQ","NYSE":"NYSE","NYSE AMERICAN":"AMEX"}[ex];
+if(!prefix||x.exchange_conflict){
+holder.append(node("p","تعذر تحديد رمز الرسم البياني بدقة"));
+}else{
+frame.title="الرسم البياني "+s;
+frame.src="https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(prefix+":"+s)+"&interval=D&theme=dark&locale=ar";
+holder.append(frame);
+}
+$("content").append(holder);
+};
+}
+function changeView(v){
+view=v;selected="";
+if(v!=="search")$("search").value="";
+render();
+if(v==="search")$("search").focus();
+}
+function render(){
+$("content").replaceChildren();
+$("hero").hidden=view!=="home";
+$("stats").hidden=view==="detail";
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+if(view==="detail"){
+$("heading").textContent="تفاصيل الورقة المالية";
+detail(selected);return;
+}
+let rows=[];
+if(view==="search"){
+$("heading").textContent="البحث في السوق";
+const q=$("search").value.trim().toUpperCase();
+if(!q){
+$("content").append(node("p","اكتب رمز السهم أو اسم الشركة للبحث"));return;
+}
+const source=directory.length?directory:radar;
+rows=source.filter(x=>x.search_eligible!==false&&(symbol(x).includes(q)||String(x.company||"").toUpperCase().includes(q)));
+rows.sort((a,b)=>Number(symbol(b)===q)-Number(symbol(a)===q)||Number(symbol(b).startsWith(q))-Number(symbol(a).startsWith(q)));
+$("content").append(node("p","النتائج: "+rows.length+" • عرض أول 60","muted"));
+}else if(view==="favorites"){
+$("heading").textContent="المفضلة";
+rows=Object.keys(favorites).map(findStock).filter(Boolean);
+}else{
+$("heading").textContent="سبق السوق";
+const seen=new Set();
+rows=radar.filter(x=>{
+const s=symbol(x);
+if(!s||seen.has(s))return false;
+seen.add(s);return true;
+});
+}
+if(!rows.length)$("content").append(node("p","لا توجد نتائج متاحة"));
+rows.slice(0,60).forEach(x=>$("content").append(card(x)));
+}
+async function loadFile(path){
+const res=await fetch(path+"?v="+Date.now(),{cache:"no-store"});
+if(!res.ok)throw Error("HTTP "+res.status);
+const data=await res.json();
+if(!Array.isArray(data.items))throw Error("صيغة البيانات غير صحيحة");
+return data;
+}
+async function load(){
+$("refresh").disabled=true;
+$("status").textContent="جاري تحديث البيانات...";
+const result=await Promise.allSettled([
+loadFile("../stocks-directory.json"),
+loadFile("../radar.json")
+]);
+const messages=[];
+if(result[0].status==="fulfilled"){
+const d=result[0].value;
+if(d.publication_ready===true&&d.test_only===false){
+directory=d.items.filter(x=>symbol(x));
+$("total").textContent=directory.length.toLocaleString("en-US");
+messages.push("الدليل متصل");
+}else messages.push("الدليل غير معتمد للنشر");
+}else messages.push("تعذر تحميل دليل الأسهم");
+if(result[1].status==="fulfilled"){
+const d=result[1].value;
+radar=d.items.filter(x=>symbol(x));
+$("radarCount").textContent=new Set(radar.map(symbol)).size;
+messages.push("الرادار: "+date(d.updated));
+}else messages.push("تعذر تحميل الرادار");
+$("status").textContent=messages.join(" | ");
+$("refresh").disabled=false;
+render();
+}
+$("search").addEventListener("input",()=>{view="search";render();});
+$("refresh").onclick=load;
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>changeView(b.dataset.view));
+load().catch(e=>{
+$("status").textContent="تعذر إكمال التحميل. حاول التحديث.";
+$("refresh").disabled=false;
+});
+})();
+</script>
+</body>
+</html>
