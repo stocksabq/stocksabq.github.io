@@ -1,0 +1,628 @@
+name: Test StockSabq Stocks Directory V2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stocksabq-directory-v2-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install tools
+        run: pip install requests
+
+      - name: Build and validate stocks directory V2
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
+
+        run: |
+          python -u - <<'PY'
+          import os
+          import re
+          import json
+          import requests
+
+          from pathlib import Path
+          from collections import Counter
+          from datetime import datetime, timezone
+          from requests.adapters import HTTPAdapter
+          from urllib3.util.retry import Retry
+
+          SOURCE = (
+              "https://www.sec.gov/files/"
+              "company_tickers_exchange.json"
+          )
+
+          ALPACA_SOURCE = (
+              "https://api.alpaca.markets/v2/assets"
+          )
+
+          ALLOWED = {
+              "NASDAQ",
+              "NYSE",
+              "NYSE AMERICAN"
+          }
+
+          ALIASES = {
+              "NASDAQ": "NASDAQ",
+              "NASDAQ GLOBAL SELECT MARKET": "NASDAQ",
+              "NASDAQ GLOBAL MARKET": "NASDAQ",
+              "NASDAQ CAPITAL MARKET": "NASDAQ",
+              "NYSE": "NYSE",
+              "NEW YORK STOCK EXCHANGE": "NYSE",
+              "NYSE AMERICAN": "NYSE AMERICAN",
+              "NYSEAMERICAN": "NYSE AMERICAN",
+              "NYSE MKT": "NYSE AMERICAN",
+              "NYSEMKT": "NYSE AMERICAN",
+              "AMEX": "NYSE AMERICAN",
+              "AMERICAN STOCK EXCHANGE": "NYSE AMERICAN"
+          }
+
+          def normalize_exchange(value):
+              value = str(value or "").upper().strip()
+              value = re.sub(r"[\s_-]+", " ", value)
+              return ALIASES.get(value)
+
+          def normalize_ticker(value):
+              ticker = str(value or "").upper().strip()
+              if re.fullmatch(
+                  r"[A-Z0-9][A-Z0-9.\-]{0,19}",
+                  ticker
+              ):
+                  return ticker
+              return None
+
+          def make_session():
+              session = requests.Session()
+              retry = Retry(
+                  total=3,
+                  backoff_factor=2,
+                  status_forcelist=[
+                      429, 500, 502, 503, 504
+                  ],
+                  allowed_methods=["GET"]
+              )
+              session.mount(
+                  "https://",
+                  HTTPAdapter(max_retries=retry)
+              )
+              return session
+
+          def save_json(filename, data):
+              Path(filename).write_text(
+                  json.dumps(
+                      data,
+                      ensure_ascii=False,
+                      indent=2,
+                      allow_nan=False
+                  ),
+                  encoding="utf-8"
+              )
+
+          report = {
+              "version": 2,
+              "engine": "StockSabq Directory V2",
+              "updated": datetime.now(
+                  timezone.utc
+              ).isoformat(),
+              "test_only": True,
+              "publication_ready": False,
+              "validation_ready": False,
+              "security_types_verified": False,
+              "sources": [SOURCE],
+              "statistics": {},
+              "blockers": [],
+              "warnings": [],
+              "items": []
+          }
+
+          stats = report["statistics"]
+          items = {}
+          conflicts = set()
+
+          def add_item(item):
+              ticker = item["ticker"]
+
+              if ticker in conflicts:
+                  return
+
+              if ticker in items:
+                  old = items[ticker]
+
+                  if (
+                      old["exchange"] != item["exchange"]
+                      or old["cik"] != item["cik"]
+                  ):
+                      conflicts.add(ticker)
+                      del items[ticker]
+                  else:
+                      stats["duplicates"] = (
+                          stats.get("duplicates", 0) + 1
+                      )
+                  return
+
+              items[ticker] = item
+
+          def run_tests():
+              cases = [
+                  ("Nasdaq", "NASDAQ"),
+                  ("NYSE", "NYSE"),
+                  ("NYSE American", "NYSE AMERICAN"),
+                  ("NYSE MKT", "NYSE AMERICAN"),
+                  ("AMEX", "NYSE AMERICAN"),
+                  ("NYSE-American", "NYSE AMERICAN"),
+                  ("NYSE ARCA", None),
+                  ("OTC", None),
+                  ("OTCQB", None),
+                  ("CBOE", None),
+                  (None, None)
+              ]
+
+              for raw, expected in cases:
+                  assert normalize_exchange(raw) == expected
+
+              assert normalize_ticker("aapl") == "AAPL"
+              assert normalize_ticker("BRK.B") == "BRK.B"
+              assert normalize_ticker("BRK-B") == "BRK-B"
+              assert normalize_ticker("") is None
+              assert normalize_ticker("A B") is None
+
+              stats["synthetic_tests_passed"] = (
+                  len(cases) + 5
+              )
+
+              print("ALL SYNTHETIC TESTS PASSED")
+
+          def load_sec():
+              contact = os.getenv(
+                  "SEC_CONTACT", ""
+              ).strip()
+
+              if not contact:
+                  raise RuntimeError(
+                      "SEC_CONTACT missing"
+                  )
+
+              session = make_session()
+
+              response = session.get(
+                  SOURCE,
+                  headers={
+                      "User-Agent": (
+                          "StockSabq Research " + contact
+                      ),
+                      "Accept": "application/json"
+                  },
+                  timeout=(10, 40)
+              )
+
+              response.raise_for_status()
+              data = response.json()
+
+              fields = data.get("fields", [])
+              records = data.get("data", [])
+
+              required = {
+                  "cik", "name", "ticker", "exchange"
+              }
+
+              if (
+                  not isinstance(fields, list)
+                  or not required.issubset(fields)
+                  or len(set(fields)) != len(fields)
+                  or not isinstance(records, list)
+              ):
+                  raise RuntimeError("Invalid SEC schema")
+
+              raw_counts = Counter()
+              excluded_counts = Counter()
+              invalid = 0
+
+              for values in records:
+                  if (
+                      not isinstance(values, list)
+                      or len(values) != len(fields)
+                  ):
+                      invalid += 1
+                      continue
+
+                  row = dict(zip(fields, values))
+
+                  raw_exchange = str(
+                      row.get("exchange") or ""
+                  ).strip()
+
+                  raw_counts[
+                      raw_exchange or "(EMPTY)"
+                  ] += 1
+
+                  exchange = normalize_exchange(
+                      raw_exchange
+                  )
+
+                  if exchange not in ALLOWED:
+                      excluded_counts[
+                          raw_exchange or "(EMPTY)"
+                      ] += 1
+                      continue
+
+                  ticker = normalize_ticker(
+                      row.get("ticker")
+                  )
+
+                  company = str(
+                      row.get("name") or ""
+                  ).strip()
+
+                  cik = str(
+                      row.get("cik") or ""
+                  ).strip()
+
+                  if (
+                      not ticker
+                      or not company
+                      or not cik.isdigit()
+                      or not 0 < int(cik) <= 9999999999
+                  ):
+                      invalid += 1
+                      continue
+
+                  cik = cik.zfill(10)
+
+                  add_item({
+                      "ticker": ticker,
+                      "company": company,
+                      "exchange": exchange,
+                      "cik": cik,
+                      "security_type": "UNKNOWN",
+                      "market_price": None,
+                      "source": "SEC",
+                      "sec_url": (
+                          "https://www.sec.gov/edgar/"
+                          "browse/?CIK=" + cik
+                      )
+                  })
+
+              stats["sec_source_records"] = len(records)
+              stats["sec_invalid_records"] = invalid
+              stats["sec_raw_exchanges"] = dict(raw_counts)
+              stats["sec_excluded_exchanges"] = dict(
+                  excluded_counts
+              )
+
+              stats["sec_exchange_counts"] = dict(
+                  Counter(
+                      x["exchange"]
+                      for x in items.values()
+                  )
+              )
+
+              print("SEC RAW EXCHANGES:")
+              print(json.dumps(
+                  dict(raw_counts),
+                  indent=2
+              ))
+
+              print("SEC ACCEPTED EXCHANGES:")
+              print(json.dumps(
+                  stats["sec_exchange_counts"],
+                  indent=2
+              ))
+
+          def load_alpaca():
+              key = os.getenv("ALPACA_KEY", "").strip()
+              secret = os.getenv(
+                  "ALPACA_SECRET", ""
+              ).strip()
+
+              if not key or not secret:
+                  report["warnings"].append(
+                      "Alpaca credentials unavailable"
+                  )
+                  return
+
+              session = make_session()
+
+              response = session.get(
+                  ALPACA_SOURCE,
+                  params={
+                      "status": "active",
+                      "asset_class": "us_equity"
+                  },
+                  headers={
+                      "APCA-API-KEY-ID": key,
+                      "APCA-API-SECRET-KEY": secret,
+                      "Accept": "application/json"
+                  },
+                  timeout=(10, 40)
+              )
+
+              response.raise_for_status()
+              assets = response.json()
+
+              if not isinstance(assets, list):
+                  raise RuntimeError(
+                      "Invalid Alpaca assets schema"
+                  )
+
+              raw_counts = Counter()
+              accepted = {}
+              ambiguous = set()
+              added = 0
+              matched = 0
+              mismatched = 0
+
+              for asset in assets:
+                  if not isinstance(asset, dict):
+                      continue
+
+                  raw_exchange = str(
+                      asset.get("exchange") or ""
+                  ).strip()
+
+                  raw_counts[
+                      raw_exchange or "(EMPTY)"
+                  ] += 1
+
+                  exchange = normalize_exchange(
+                      raw_exchange
+                  )
+
+                  if exchange not in ALLOWED:
+                      continue
+
+                  if asset.get("status") != "active":
+                      continue
+
+                  if asset.get("class") != "us_equity":
+                      continue
+
+                  ticker = normalize_ticker(
+                      asset.get("symbol")
+                  )
+
+                  company = str(
+                      asset.get("name") or ""
+                  ).strip()
+
+                  if not ticker or not company:
+                      continue
+
+                  candidate = {
+                      "ticker": ticker,
+                      "company": company,
+                      "exchange": exchange,
+                      "cik": None,
+                      "security_type": "UNKNOWN",
+                      "market_price": None,
+                      "source": "ALPACA",
+                      "sec_url": None,
+                      "tradable": (
+                          asset.get("tradable") is True
+                      )
+                  }
+
+                  if ticker in ambiguous:
+                      continue
+
+                  if (
+                      ticker in accepted
+                      and accepted[ticker] != candidate
+                  ):
+                      ambiguous.add(ticker)
+                      del accepted[ticker]
+                      continue
+
+                  accepted[ticker] = candidate
+
+              for ticker, candidate in accepted.items():
+                  if ticker in conflicts:
+                      continue
+
+                  if ticker in items:
+                      current = items[ticker]
+
+                      if (
+                          current["exchange"]
+                          != candidate["exchange"]
+                      ):
+                          mismatched += 1
+                          conflicts.add(ticker)
+                          del items[ticker]
+                          continue
+
+                      current["source"] = "SEC+ALPACA"
+                      current["tradable"] = (
+                          candidate["tradable"]
+                      )
+                      matched += 1
+
+                  else:
+                      items[ticker] = candidate
+                      added += 1
+
+              stats["alpaca_source_records"] = len(assets)
+              stats["alpaca_raw_exchanges"] = dict(
+                  raw_counts
+              )
+              stats["alpaca_exchange_counts"] = dict(
+                  Counter(
+                      x["exchange"]
+                      for x in accepted.values()
+                  )
+              )
+              stats["alpaca_added"] = added
+              stats["alpaca_matched"] = matched
+              stats["alpaca_exchange_conflicts"] = (
+                  mismatched
+              )
+              stats["alpaca_ambiguous_symbols"] = sorted(
+                  ambiguous
+              )
+
+              report["sources"].append(ALPACA_SOURCE)
+
+              print("ALPACA RAW EXCHANGES:")
+              print(json.dumps(
+                  dict(raw_counts),
+                  indent=2
+              ))
+
+          try:
+              run_tests()
+              load_sec()
+
+              try:
+                  load_alpaca()
+              except Exception as exc:
+                  report["warnings"].append(
+                      "Alpaca request failed: "
+                      + type(exc).__name__
+                  )
+
+              result = sorted(
+                  items.values(),
+                  key=lambda x: x["ticker"]
+              )
+
+              exchange_counts = Counter(
+                  x["exchange"] for x in result
+              )
+
+              symbols = {
+                  x["ticker"] for x in result
+              }
+
+              missing_exchanges = sorted(
+                  ALLOWED - set(exchange_counts)
+              )
+
+              missing_reference = sorted(
+                  {"AAPL", "MSFT", "NVDA"} - symbols
+              )
+
+              stats["total"] = len(result)
+              stats["exchange_counts"] = dict(
+                  exchange_counts
+              )
+              stats["missing_exchanges"] = (
+                  missing_exchanges
+              )
+              stats["missing_reference_symbols"] = (
+                  missing_reference
+              )
+              stats["conflicts"] = len(conflicts)
+              stats["conflict_symbols"] = sorted(
+                  conflicts
+              )
+              stats["unique_companies"] = len({
+                  x["cik"]
+                  for x in result
+                  if x["cik"]
+              })
+              stats["missing_cik"] = sum(
+                  x["cik"] is None for x in result
+              )
+
+              if len(result) < 3000:
+                  report["blockers"].append(
+                      "Directory below 3000 symbols"
+                  )
+
+              if missing_exchanges:
+                  report["blockers"].append(
+                      "Missing exchanges: "
+                      + ", ".join(missing_exchanges)
+                  )
+
+              if missing_reference:
+                  report["blockers"].append(
+                      "Missing reference symbols: "
+                      + ", ".join(missing_reference)
+                  )
+
+              if len(symbols) != len(result):
+                  report["blockers"].append(
+                      "Duplicate symbols"
+                  )
+
+              if any(
+                  x["exchange"] not in ALLOWED
+                  for x in result
+              ):
+                  report["blockers"].append(
+                      "Unexpected exchange"
+                  )
+
+              report["items"] = result
+
+          except Exception as exc:
+              report["blockers"].append(
+                  type(exc).__name__ + ": " + str(exc)
+              )
+
+          report["validation_ready"] = (
+              len(report["blockers"]) == 0
+          )
+
+          save_json(
+              "stocks-directory-v2-test.json",
+              report
+          )
+
+          diagnostics = {
+              k: v
+              for k, v in report.items()
+              if k != "items"
+          }
+
+          save_json(
+              "stocks-directory-v2-diagnostics.json",
+              diagnostics
+          )
+
+          print("==============================")
+          print("STOCKSABQ DIRECTORY V2")
+          print("==============================")
+          print(json.dumps(
+              diagnostics,
+              ensure_ascii=False,
+              indent=2
+          ))
+
+          print(
+              "VALIDATION READY:",
+              report["validation_ready"]
+          )
+          print("PUBLICATION READY: FALSE")
+          print("PRODUCTION WEBSITE UNCHANGED")
+
+          if report["blockers"]:
+              raise SystemExit(1)
+          PY
+
+      - name: Upload directory V2 test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: stocksabq-directory-v2-test
+          if-no-files-found: warn
+          path: |
+            stocks-directory-v2-test.json
+            stocks-directory-v2-diagnostics.json
