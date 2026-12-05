@@ -117,7 +117,7 @@ jobs:
               "NYSE AMERICAN"
           }
 
-          RULES = [
+                 RULES = [
               (
                   "WARRANT",
                   r"\bwarrants?\b"
@@ -131,14 +131,14 @@ jobs:
                   r"\bunits?\b"
               ),
               (
-                  "DEPOSITARY_SHARE",
-                  r"\bdepositary shares?\b"
-              ),
-              (
                   "ADR_ADS",
                   r"\bamerican depositary "
                   r"(shares?|receipts?)\b"
                   r"|\bADR\b|\bADS\b"
+              ),
+              (
+                  "DEPOSITARY_SHARE",
+                  r"\bdepositary shares?\b"
               ),
               (
                   "PREFERRED_STOCK",
@@ -161,7 +161,7 @@ jobs:
                   "ORDINARY_SHARE",
                   r"\bordinary shares?\b"
               )
-          ]
+          ]  
 
           def classify(item):
               if item.get("etf") is True:
