@@ -1,0 +1,757 @@
+
+name: Test StockSabq Stocks Directory V3
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stocksabq-directory-v3
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build and validate stocks directory V3
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
+
+        run: |
+          python -u - <<'PY'
+          import os
+          import csv
+          import io
+          import json
+          import time
+          import urllib.request
+          import urllib.error
+
+          from collections import Counter
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          VERSION = 3
+
+          ALLOWED = {
+              "NASDAQ",
+              "NYSE",
+              "NYSE AMERICAN"
+          }
+
+          EXCHANGE_MAP = {
+              "N": "NYSE",
+              "A": "NYSE AMERICAN",
+              "P": "NYSE ARCA",
+              "Z": "CBOE",
+              "V": "IEX"
+          }
+
+          warnings = []
+          blockers = []
+          diagnostics = {}
+          directory = {}
+          sec_index = {}
+          alpaca_index = {}
+          conflicts = []
+          excluded = Counter()
+
+          output_dir = Path("directory-v3-test")
+          output_dir.mkdir(exist_ok=True)
+
+          def now():
+              return datetime.now(
+                  timezone.utc
+              ).isoformat()
+
+          def save(name, data):
+              path = output_dir / name
+              path.write_text(
+                  json.dumps(
+                      data,
+                      ensure_ascii=False,
+                      indent=2
+                  ),
+                  encoding="utf-8"
+              )
+
+          def fetch(url, headers=None):
+              headers = headers or {}
+
+              for attempt in range(3):
+                  try:
+                      request = urllib.request.Request(
+                          url,
+                          headers=headers
+                      )
+
+                      with urllib.request.urlopen(
+                          request,
+                          timeout=35
+                      ) as response:
+
+                          raw = response.read(
+                              30_000_001
+                          )
+
+                          if len(raw) > 30_000_000:
+                              raise ValueError(
+                                  "Response too large"
+                              )
+
+                          return raw.decode(
+                              "utf-8-sig"
+                          ), response.status
+
+                  except urllib.error.HTTPError as e:
+                      status = e.code
+
+                      if status in (
+                          429, 500, 502, 503, 504
+                      ) and attempt < 2:
+                          time.sleep(2 ** attempt)
+                          continue
+
+                      return None, status
+
+                  except Exception as e:
+                      if attempt < 2:
+                          time.sleep(2 ** attempt)
+                          continue
+
+                      return None, type(e).__name__
+
+              return None, "UNKNOWN_ERROR"
+
+          def normalize_symbol(value):
+              return str(
+                  value or ""
+              ).strip().upper()
+
+          def normalize_exchange(value):
+              value = str(
+                  value or ""
+              ).strip().upper()
+
+              aliases = {
+                  "AMEX": "NYSE AMERICAN",
+                  "NYSE AMERICAN": "NYSE AMERICAN",
+                  "NYSE MKT": "NYSE AMERICAN",
+                  "NYSEAMERICAN": "NYSE AMERICAN",
+                  "NASDAQ": "NASDAQ",
+                  "NYSE": "NYSE"
+              }
+
+              return aliases.get(value, value)
+
+          def parse_directory(text, source):
+              reader = csv.DictReader(
+                  io.StringIO(text),
+                  delimiter="|"
+              )
+
+              fields = set(
+                  reader.fieldnames or []
+              )
+
+              if source == "nasdaqlisted":
+                  required = {
+                      "Symbol",
+                      "Security Name",
+                      "Test Issue",
+                      "ETF"
+                  }
+              else:
+                  required = {
+                      "ACT Symbol",
+                      "Security Name",
+                      "Exchange",
+                      "Test Issue",
+                      "ETF"
+                  }
+
+              if not required.issubset(fields):
+                  raise ValueError(
+                      "Unexpected directory headers"
+                  )
+
+              results = []
+              footer_found = False
+
+              for row in reader:
+
+                  symbol = normalize_symbol(
+                      row.get("Symbol")
+                      or row.get("ACT Symbol")
+                  )
+
+                  if symbol.startswith(
+                      "FILE CREATION TIME"
+                  ):
+                      footer_found = True
+                      continue
+
+                  if not symbol:
+                      excluded["empty_symbol"] += 1
+                      continue
+
+                  test_issue = str(
+                      row.get("Test Issue") or ""
+                  ).strip().upper()
+
+                  if test_issue != "N":
+                      excluded["test_or_unknown"] += 1
+                      continue
+
+                  if source == "nasdaqlisted":
+                      exchange = "NASDAQ"
+                  else:
+                      exchange = EXCHANGE_MAP.get(
+                          str(
+                              row.get("Exchange") or ""
+                          ).strip(),
+                          "UNKNOWN"
+                      )
+
+                  if exchange not in ALLOWED:
+                      excluded[exchange] += 1
+                      continue
+
+                  etf = str(
+                      row.get("ETF") or ""
+                  ).strip().upper()
+
+                  name = str(
+                      row.get("Security Name") or ""
+                  ).strip()
+
+                  if not name:
+                      excluded["empty_name"] += 1
+                      continue
+
+                  results.append({
+                      "ticker": symbol,
+                      "symbol": symbol,
+                      "company": name,
+                      "exchange": exchange,
+                      "exchange_source": "Nasdaq Trader",
+                      "etf": (
+                          True if etf == "Y"
+                          else False if etf == "N"
+                          else None
+                      ),
+                      "security_type": (
+                          "ETF" if etf == "Y"
+                          else "UNVERIFIED"
+                      ),
+                      "security_type_verified": etf == "Y",
+                      "cik": None,
+                      "sec_matched": False,
+                      "alpaca_matched": False,
+                      "tradable": None
+                  })
+
+              if not footer_found:
+                  raise ValueError(
+                      "Directory footer missing"
+                  )
+
+              return results
+
+          # Synthetic tests
+
+          assert normalize_symbol(" aapl ") == "AAPL"
+
+          assert normalize_exchange(
+              "AMEX"
+          ) == "NYSE AMERICAN"
+
+          assert EXCHANGE_MAP["A"] == "NYSE AMERICAN"
+          assert EXCHANGE_MAP["N"] == "NYSE"
+          assert EXCHANGE_MAP["P"] not in ALLOWED
+          assert "OTC" not in ALLOWED
+
+          sample = (
+              "ACT Symbol|Security Name|Exchange|"
+              "Test Issue|ETF\n"
+              "TESTA|Example Security|A|N|N\n"
+              "TESTN|Example Security|N|N|N\n"
+              "TESTP|Example Security|P|N|N\n"
+              "TESTX|Test Security|A|Y|N\n"
+              "File Creation Time: TEST||||\n"
+          )
+
+          parsed = parse_directory(
+              sample,
+              "otherlisted"
+          )
+
+          assert len(parsed) == 2
+          assert parsed[0]["exchange"] == "NYSE AMERICAN"
+          assert parsed[1]["exchange"] == "NYSE"
+
+          excluded.clear()
+
+          print("ALL SYNTHETIC TESTS PASSED")
+
+          # SEC source
+
+          contact = os.getenv(
+              "SEC_CONTACT", ""
+          ).strip()
+
+          if contact:
+              sec_text, sec_status = fetch(
+                  "https://www.sec.gov/files/"
+                  "company_tickers_exchange.json",
+                  {
+                      "User-Agent": contact,
+                      "Accept": "application/json"
+                  }
+              )
+          else:
+              sec_text = None
+              sec_status = "MISSING_SEC_CONTACT"
+
+          diagnostics["sec_http"] = sec_status
+
+          if sec_text:
+              try:
+                  sec_data = json.loads(sec_text)
+                  fields = sec_data["fields"]
+
+                  for raw in sec_data["data"]:
+                      row = dict(zip(fields, raw))
+
+                      ticker = normalize_symbol(
+                          row.get("ticker")
+                      )
+
+                      cik = row.get("cik")
+
+                      if ticker and cik:
+                          sec_index[ticker] = {
+                              "cik": str(cik).zfill(10),
+                              "company": row.get("name"),
+                              "exchange": normalize_exchange(
+                                  row.get("exchange")
+                              )
+                          }
+
+              except Exception as e:
+                  warnings.append(
+                      "SEC parsing: "
+                      + type(e).__name__
+                  )
+
+          if not sec_index:
+              blockers.append(
+                  "SEC directory unavailable"
+              )
+
+          print("SEC HTTP:", sec_status)
+          print("SEC SYMBOLS:", len(sec_index))
+
+          # Official Nasdaq Trader directory
+
+          base = (
+              "https://www.nasdaqtrader.com/"
+              "dynamic/SymDir/"
+          )
+
+          for source in (
+              "nasdaqlisted",
+              "otherlisted"
+          ):
+              text, status = fetch(
+                  base + source + ".txt",
+                  {
+                      "User-Agent": "StockSabq Directory V3",
+                      "Accept": "text/plain"
+                  }
+              )
+
+              diagnostics[source + "_http"] = status
+
+              print(source, "HTTP:", status)
+
+              if not text:
+                  blockers.append(
+                      source + " unavailable"
+                  )
+                  continue
+
+              try:
+                  rows = parse_directory(
+                      text,
+                      source
+                  )
+
+                  diagnostics[
+                      source + "_accepted"
+                  ] = len(rows)
+
+                  for item in rows:
+                      ticker = item["ticker"]
+
+                      previous = directory.get(
+                          ticker
+                      )
+
+                      if previous:
+                          if (
+                              previous["exchange"]
+                              != item["exchange"]
+                          ):
+                              conflicts.append({
+                                  "ticker": ticker,
+                                  "first": previous["exchange"],
+                                  "second": item["exchange"]
+                              })
+                          continue
+
+                      directory[ticker] = item
+
+              except Exception as e:
+                  blockers.append(
+                      source + ": " + str(e)
+                  )
+
+          # Alpaca assets verification
+
+          key = os.getenv(
+              "ALPACA_KEY", ""
+          ).strip()
+
+          secret = os.getenv(
+              "ALPACA_SECRET", ""
+          ).strip()
+
+          diagnostics["alpaca_credentials_present"] = bool(
+              key and secret
+          )
+
+          alpaca_statuses = {}
+
+          if key and secret:
+
+              endpoints = {
+                  "paper": "https://paper-api.alpaca.markets",
+                  "live": "https://api.alpaca.markets"
+              }
+
+              for label, endpoint in endpoints.items():
+
+                  text, status = fetch(
+                      endpoint
+                      + "/v2/assets"
+                      + "?status=active"
+                      + "&asset_class=us_equity",
+                      {
+                          "APCA-API-KEY-ID": key,
+                          "APCA-API-SECRET-KEY": secret,
+                          "Accept": "application/json"
+                      }
+                  )
+
+                  alpaca_statuses[label] = status
+
+                  print(
+                      "ALPACA",
+                      label,
+                      "HTTP:",
+                      status
+                  )
+
+                  if not text:
+                      continue
+
+                  try:
+                      assets = json.loads(text)
+
+                      if not isinstance(
+                          assets, list
+                      ):
+                          raise ValueError(
+                              "Unexpected assets response"
+                          )
+
+                      for asset in assets:
+
+                          if asset.get("status") != "active":
+                              continue
+
+                          if asset.get("class") != "us_equity":
+                              continue
+
+                          ticker = normalize_symbol(
+                              asset.get("symbol")
+                          )
+
+                          exchange = normalize_exchange(
+                              asset.get("exchange")
+                          )
+
+                          if (
+                              ticker
+                              and exchange in ALLOWED
+                          ):
+                              alpaca_index[ticker] = {
+                                  "exchange": exchange,
+                                  "tradable": asset.get(
+                                      "tradable"
+                                  )
+                              }
+
+                      if alpaca_index:
+                          diagnostics[
+                              "alpaca_endpoint"
+                          ] = label
+                          break
+
+                  except Exception as e:
+                      warnings.append(
+                          "Alpaca parsing: "
+                          + type(e).__name__
+                      )
+
+          else:
+              warnings.append(
+                  "Alpaca credentials missing"
+              )
+
+          diagnostics["alpaca_http"] = alpaca_statuses
+
+          if not alpaca_index:
+              warnings.append(
+                  "Alpaca verification unavailable"
+              )
+
+          print(
+              "ALPACA ACCEPTED:",
+              len(alpaca_index)
+          )
+
+          # Merge verified information
+
+          sec_matches = 0
+          alpaca_matches = 0
+          alpaca_conflicts = []
+
+          for ticker, item in directory.items():
+
+              sec = sec_index.get(ticker)
+
+              if sec:
+                  item["cik"] = sec["cik"]
+                  item["sec_matched"] = True
+                  item["sec_company"] = sec["company"]
+                  item["sec_exchange"] = sec["exchange"]
+                  sec_matches += 1
+
+              asset = alpaca_index.get(ticker)
+
+              if asset:
+                  if asset["exchange"] == item["exchange"]:
+                      item["alpaca_matched"] = True
+                      item["tradable"] = asset["tradable"]
+                      alpaca_matches += 1
+                  else:
+                      alpaca_conflicts.append({
+                          "ticker": ticker,
+                          "directory": item["exchange"],
+                          "alpaca": asset["exchange"]
+                      })
+
+          items = sorted(
+              directory.values(),
+              key=lambda x: x["ticker"]
+          )
+
+          exchange_counts = Counter(
+              item["exchange"]
+              for item in items
+          )
+
+          missing_exchanges = sorted(
+              ALLOWED - set(exchange_counts)
+          )
+
+          if missing_exchanges:
+              blockers.append(
+                  "Missing exchanges: "
+                  + ", ".join(missing_exchanges)
+              )
+
+          minimum_counts = {
+              "NASDAQ": 1000,
+              "NYSE": 1000,
+              "NYSE AMERICAN": 50
+          }
+
+          for exchange, minimum in minimum_counts.items():
+              if exchange_counts[exchange] < minimum:
+                  blockers.append(
+                      "Insufficient coverage: "
+                      + exchange
+                  )
+
+          if conflicts:
+              blockers.append(
+                  "Official directory conflicts"
+              )
+
+          if alpaca_conflicts:
+              warnings.append(
+                  "Alpaca exchange conflicts require review"
+              )
+
+          reference_symbols = {
+              "AAPL": "NASDAQ",
+              "MSFT": "NASDAQ",
+              "IBM": "NYSE",
+              "KO": "NYSE"
+          }
+
+          reference_failures = []
+
+          for ticker, exchange in reference_symbols.items():
+              if directory.get(
+                  ticker, {}
+              ).get("exchange") != exchange:
+                  reference_failures.append(ticker)
+
+          if reference_failures:
+              blockers.append(
+                  "Reference symbols failed"
+              )
+
+          sec_coverage = round(
+              100 * sec_matches / max(len(items), 1),
+              2
+          )
+
+          if sec_coverage < 50:
+              blockers.append(
+                  "SEC matching below 50 percent"
+              )
+
+          if any(
+              item["exchange"] not in ALLOWED
+              for item in items
+          ):
+              blockers.append(
+                  "Unexpected exchange in output"
+              )
+
+          unique_ciks = {
+              item["cik"]
+              for item in items
+              if item["cik"]
+          }
+
+          stats = {
+              "total": len(items),
+              "exchange_counts": dict(exchange_counts),
+              "missing_exchanges": missing_exchanges,
+              "sec_symbols": len(sec_index),
+              "sec_matches": sec_matches,
+              "sec_match_percent": sec_coverage,
+              "unique_sec_companies": len(unique_ciks),
+              "missing_cik": len(items) - sec_matches,
+              "alpaca_symbols": len(alpaca_index),
+              "alpaca_matches": alpaca_matches,
+              "directory_conflicts": len(conflicts),
+              "alpaca_conflicts": len(alpaca_conflicts),
+              "reference_failures": reference_failures,
+              "etfs": sum(
+                  item["etf"] is True
+                  for item in items
+              ),
+              "unverified_security_types": sum(
+                  not item["security_type_verified"]
+                  for item in items
+              ),
+              "excluded": dict(excluded)
+          }
+
+          ready = not blockers
+
+          report = {
+              "version": VERSION,
+              "engine": "StockSabq Directory V3",
+              "updated": now(),
+              "test_only": True,
+              "validation_ready": ready,
+              "publication_ready": False,
+              "security_types_verified": False,
+              "manual_approval_required": True,
+              "stats": stats,
+              "diagnostics": diagnostics,
+              "warnings": warnings,
+              "blockers": blockers
+          }
+
+          result = dict(report)
+          result["items"] = items
+
+          save(
+              "stocks-directory-v3-test.json",
+              result
+          )
+
+          save(
+              "directory-v3-diagnostics.json",
+              report
+          )
+
+          save(
+              "directory-v3-conflicts.json",
+              {
+                  "directory": conflicts,
+                  "alpaca": alpaca_conflicts
+              }
+          )
+
+          print("=" * 50)
+          print("STOCKSABQ DIRECTORY V3")
+          print("=" * 50)
+
+          print(
+              json.dumps(
+                  report,
+                  indent=2,
+                  ensure_ascii=False
+              )
+          )
+
+          print("VALIDATION READY:", ready)
+          print("PUBLICATION READY: FALSE")
+          print("PRODUCTION WEBSITE UNCHANGED")
+
+          if not ready:
+              raise SystemExit(1)
+
+          print("DIRECTORY V3 TEST PASSED")
+          PY
+
+      - name: Upload directory V3 test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stocks-directory-v3-test
+          path: directory-v3-test/
+          retention-days: 7
+          if-no-files-found: warn
