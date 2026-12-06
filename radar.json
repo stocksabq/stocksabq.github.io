@@ -1,6 +1,6 @@
 {
   "version": 11,
-  "updated": "2026-12-06T01:37:33.359927+00:00",
+  "updated": "2026-12-06T03:14:03.166484+00:00",
   "statistics": {
     "feeds": 10,
     "available_filings": 199,
@@ -2418,5 +2418,5 @@
   "engine_version": "11.1",
   "test_only": false,
   "publication_mode": "production",
-  "published_at": "2026-12-06T01:37:34.138705+00:00"
+  "published_at": "2026-12-06T03:14:03.848698+00:00"
 }
