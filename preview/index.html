@@ -177,7 +177,7 @@ grid-template-columns:repeat(4,minmax(0,1fr))
 
 <nav>
 <a href="./">الرئيسية</a>
-<a href="radar.html">الاندماجات</a>
+<a href="/radar.html">الاندماجات</a>
 <a href="#compliance">الامتثال</a>
 <a href="#rights">الحقوق</a>
 <a href="#fda">FDA</a>
@@ -193,7 +193,7 @@ grid-template-columns:repeat(4,minmax(0,1fr))
 
 <div class="grid">
 
-<a class="card radar-card" href="radar.html">
+<a class="card radar-card" href="/radar.html">
 <div class="icon">🤝</div>
 <h2>الاندماجات</h2>
 <span class="badge">متاح الآن</span>
@@ -332,7 +332,7 @@ async function loadData(force=false){
  loading=(async()=>{
  const status=document.getElementById('dataStatus');status.textContent='جاري تحميل البيانات…';
  await Promise.all([['directory','stocks-directory.json'],['radar','radar.json'],['compliance','compliance.json']].map(async ([key,file])=>{
- try {const response=await fetch(file+'?t='+Date.now());if(!response.ok)throw Error('HTTP '+response.status);const d=await response.json();if(!Array.isArray(d.items)||d.test_only===true)throw Error('invalid data');
+ try {const response=await fetch('/'+file+'?t='+Date.now());if(!response.ok)throw Error('HTTP '+response.status);const d=await response.json();if(!Array.isArray(d.items)||d.test_only===true)throw Error('invalid data');
  if(key==='radar'&&(d.publication_ready===false||d.stats?.publication_ready===false))throw Error('not published');
  if(key==='compliance'){if(d.version!==4||d.radar!=='compliance'||d.publication_ready!==true||d.test_only!==false||d.manual_verification_required!==true||typeof d.coverage_partial!=='boolean'||!d.items.every(x=>x.verified===false))throw Error('invalid compliance');compliance=d.items;complianceMeta=d;}else if(key==='directory')directory=d.items;else radar=d.items;states[key]='ok';
  }catch(e){states[key]='error';if(key==='compliance'){compliance=[];complianceMeta=null;}else if(key==='directory')directory=[];else radar=[];}
