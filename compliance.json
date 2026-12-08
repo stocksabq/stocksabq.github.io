@@ -1,0 +1,3045 @@
+{
+  "version": 4,
+  "radar": "compliance",
+  "updated": "2026-12-08T06:26:42.798267+00:00",
+  "coverage_partial": true,
+  "manual_verification_required": true,
+  "statistics": {
+    "synthetic_tests": 29,
+    "listed_companies": 6012,
+    "historical_queries": 120,
+    "search_pages": 120,
+    "raw_search_hits": 395,
+    "historical_filings": 161,
+    "recent_feeds": 2,
+    "scanned": 668,
+    "documents_read": 1426,
+    "matched_filings": 143,
+    "document_truncated": 2,
+    "companies_checked": 34,
+    "followup_filings": 327,
+    "excluded_securities": 6,
+    "market_prices": 36,
+    "available_filings": 672,
+    "compliance_candidates": 36,
+    "upcoming_deadlines": 0,
+    "priority_review": 0,
+    "today_deadlines": 0,
+    "tomorrow_deadlines": 0,
+    "within_7_days": 0,
+    "within_30_days": 0,
+    "pending_filings": 4,
+    "stale_prices": 20,
+    "security_verified": 16,
+    "reverse_split_mentions": 34,
+    "reverse_split_effective_review": 4,
+    "extension_mentions": 20,
+    "later_deadlines": 6,
+    "expired_deadlines": 3,
+    "regained_review": 9,
+    "delisting_review": 1,
+    "manual_review": 17
+  },
+  "items": [
+    {
+      "classification": "LATER_DEADLINE",
+      "deadline": "2027-02-09",
+      "days_remaining": 63,
+      "candidate_dates": [
+        "2027-02-09"
+      ],
+      "date_evidence": [
+        {
+          "date": "2027-02-09",
+          "rank": 2,
+          "evidence": "In accordance with Nasdaq Listing Rule 5810(c)(3)(A), the Company has been given 180 calendar days, or until February 9, 2027, to regain compliance with the Minimum Bid Price Requirement."
+        },
+        {
+          "date": "2027-02-09",
+          "rank": 3,
+          "evidence": "If the Company does not regain compliance with the Minimum Bid Price Requirement by February 9, 2027, the Company may be afforded a second 180 calendar day period to regain compliance."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": true,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "In accordance with Nasdaq Listing Rule 5810(c)(3)(A), the Company has been given 180 calendar days, or until February 9, 2027, to regain compliance with the Minimum Bid Price Requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "MENTIONED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "The Company intends to monitor the closing bid price of its common stock and may, if appropriate, consider available options to regain compliance with the Minimum Bid Price Requirement, including initiating a reverse stock split. However, there can be no assurance that the Company will be able to regain compliance with the Minimum Bid Price Requirement or will otherwise be in compliance with other NASDAQ Listing Rules. 93 The Company has scheduled its Annual General Meeting of Shareholders on December 10, 2026, to approve, among other things, a proposal to authorize the Board of Directors, in its sole discretion, to effect a reverse stock split of its currently outstanding common stock at a rate to be determined by the Board no later than two years later.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1605888/000160588826000062/altn-20260930.htm",
+      "filing_date": "2026-11-23",
+      "accession": "0001605888-26-000062",
+      "url": "https://www.sec.gov/Archives/edgar/data/1605888/000160588826000062/0001605888-26-000062-index.htm",
+      "form": "10-Q",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-11-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1605888/000160588826000062/0001605888-26-000062-index.htm",
+          "classifications": [
+            "LATER_DEADLINE"
+          ]
+        },
+        {
+          "date": "2026-08-19",
+          "url": "https://www.sec.gov/Archives/edgar/data/1605888/000160588826000044/0001605888-26-000044-index.htm",
+          "classifications": [
+            "LATER_DEADLINE"
+          ]
+        },
+        {
+          "date": "2026-08-19",
+          "url": "https://www.sec.gov/Archives/edgar/data/1605888/000121390026091409/0001213900-26-091409-index.htm",
+          "classifications": [
+            "LATER_DEADLINE"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1605888/000160588826000062/altn-20260930.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "CIRC",
+      "company": "CIRCLE8 GROUP INC",
+      "exchange": "NASDAQ",
+      "cik": "1605888",
+      "security_class": "Common stock, $0.00001 par value per share",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 0.4045,
+      "market_time": "2026-12-07T20:59:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 147.22,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": "2027-02-22",
+      "days_remaining": 76,
+      "candidate_dates": [
+        "2026-08-24",
+        "2027-02-22"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-08-24",
+          "rank": 1,
+          "evidence": "Initially, we had until August 24, 2026, to regain compliance with the Bid Price Requirement."
+        },
+        {
+          "date": "2027-02-22",
+          "rank": 3,
+          "evidence": "On August 25, 2026, Nasdaq granted the Company an additional 180 calendar days, or until February 22, 2027, to regain compliance."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": true,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "On August 25, 2026, Nasdaq granted the Company an additional 180 calendar days, or until February 22, 2027, to regain compliance.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "MENTIONED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "In her December 3 letter to stockholders, our CEO, Lynn Kirkpatrick, highlighted the reverse stock split and the proposal related to the Cy Biopharma acquisition. Two proposals address our share structure.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1716947/000149315226047317/ex99-2.htm",
+      "filing_date": "2026-10-16",
+      "accession": "0001493152-26-047317",
+      "url": "https://www.sec.gov/Archives/edgar/data/1716947/000149315226047317/0001493152-26-047317-index.htm",
+      "form": "8-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-12-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/1716947/000149315226055285/0001493152-26-055285-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "url": "https://www.sec.gov/Archives/edgar/data/1716947/000149315226047317/0001493152-26-047317-index.htm",
+          "classifications": [
+            "LATER_DEADLINE"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1716947/000149315226055285/ex99-2.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "ENSC",
+      "company": "Ensysce Biosciences, Inc.",
+      "exchange": "NASDAQ",
+      "cik": "1716947",
+      "security_class": "Common Stock, par value $0.0001 per share",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 0.3176,
+      "market_time": "2026-12-07T15:24:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 214.86,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "LATER_DEADLINE",
+      "deadline": "2027-05-03",
+      "days_remaining": 146,
+      "candidate_dates": [
+        "2027-05-03"
+      ],
+      "date_evidence": [
+        {
+          "date": "2027-05-03",
+          "rank": 2,
+          "evidence": "The Company was granted a period of 180 calendar days from the notification date, or until May 3, 2027, to regain compliance with the Minimum Bid Price Requirement."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "The Company was granted a period of 180 calendar days from the notification date, or until May 3, 2027, to regain compliance with the Minimum Bid Price Requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CANCELLED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "As an ordinary resolution, subject to the approval and implementation of the Share Capital Amendment and the adoption and effectiveness of the Second Amended M&A, to approve the repurchase by the Company (the “Repurchase”) of 18,195,281 Class A ordinary shares registered in the name of AUTO KING INTERNATIONAL LIMITED (the “Shareholder”) as of the Record Date (the “Repurchased Shares”), subject to adjustment for Share Consolidation, forward share splits, share dividends, share combinations and other similar transactions of Repurchased Shares that occurs after the Record Date, at an amount equal to the nominal price or par value of the Repurchased Shares at the time of the Repurchase (the “Repurchase Price”) be approved on the following terms: (i). that the Repurchase Price be paid to the Shareholder upon Repurchase and the Repurchase Price be paid, out of the proceeds from a fresh issue of 18,195,281 Class B ordinary shares , subject to adjustment for Share Consolidation, forward share ",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1982444/000110465926133622/tm2630759d1_ex99-2.htm",
+      "filing_date": "2026-12-02",
+      "accession": "0001104659-26-133622",
+      "url": "https://www.sec.gov/Archives/edgar/data/1982444/000110465926133622/0001104659-26-133622-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-12-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1982444/000110465926133622/0001104659-26-133622-index.htm",
+          "classifications": [
+            "LATER_DEADLINE",
+            "SPLIT_ONLY"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1982444/000110465926133622/tm2630759d1_ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "BDMD",
+      "company": "Baird Medical Investment Holdings Ltd",
+      "exchange": "NASDAQ",
+      "cik": "1982444",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 0.1584,
+      "market_time": "2026-12-07T20:59:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 531.31,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "MULTIPLE_SECURITY_CLASSES"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "LATER_DEADLINE",
+      "deadline": "2027-05-03",
+      "days_remaining": 146,
+      "candidate_dates": [
+        "2027-05-03"
+      ],
+      "date_evidence": [
+        {
+          "date": "2027-05-03",
+          "rank": 2,
+          "evidence": "The Company was granted a period of 180 calendar days from the notification date, or until May 3, 2027, to regain compliance with the Minimum Bid Price Requirement."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "The Company was granted a period of 180 calendar days from the notification date, or until May 3, 2027, to regain compliance with the Minimum Bid Price Requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CANCELLED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "As an ordinary resolution, subject to the approval and implementation of the Share Capital Amendment and the adoption and effectiveness of the Second Amended M&A, to approve the repurchase by the Company (the “Repurchase”) of 18,195,281 Class A ordinary shares registered in the name of AUTO KING INTERNATIONAL LIMITED (the “Shareholder”) as of the Record Date (the “Repurchased Shares”), subject to adjustment for Share Consolidation, forward share splits, share dividends, share combinations and other similar transactions of Repurchased Shares that occurs after the Record Date, at an amount equal to the nominal price or par value of the Repurchased Shares at the time of the Repurchase (the “Repurchase Price”) be approved on the following terms: (i). that the Repurchase Price be paid to the Shareholder upon Repurchase and the Repurchase Price be paid, out of the proceeds from a fresh issue of 18,195,281 Class B ordinary shares , subject to adjustment for Share Consolidation, forward share ",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1982444/000110465926133622/tm2630759d1_ex99-2.htm",
+      "filing_date": "2026-12-02",
+      "accession": "0001104659-26-133622",
+      "url": "https://www.sec.gov/Archives/edgar/data/1982444/000110465926133622/0001104659-26-133622-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-12-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1982444/000110465926133622/0001104659-26-133622-index.htm",
+          "classifications": [
+            "LATER_DEADLINE",
+            "SPLIT_ONLY"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1982444/000110465926133622/tm2630759d1_ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "BDMDW",
+      "company": "Baird Medical Investment Holdings Ltd",
+      "exchange": "NASDAQ",
+      "cik": "1982444",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 0.0443,
+      "market_time": "2026-09-08T14:25:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 2157.34,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING",
+        "MULTIPLE_SECURITY_CLASSES"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "LATER_DEADLINE",
+      "deadline": "2027-05-17",
+      "days_remaining": 160,
+      "candidate_dates": [
+        "2027-05-17"
+      ],
+      "date_evidence": [
+        {
+          "date": "2027-05-17",
+          "rank": 3,
+          "evidence": "Nasdaq has provided the Company with an 180 calendar days compliance period, or until May 17, 2027, in which to regain compliance with Nasdaq continued listing requirement."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": true,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "Nasdaq has provided the Company with an 180 calendar days compliance period, or until May 17, 2027, in which to regain compliance with Nasdaq continued listing requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "MENTIONED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "In the event that the Company does not regain compliance in the compliance period, the Company may be eligible for an additional 180 calendar days, should the Company meet the continued listing requirement for market value of publicly held shares and all other initial listing standards for The Nasdaq Capital Market, with the exception of the bid price requirement, and is able to provide written notice of its intention to cure the deficiency during the second compliance period, by effecting a reverse stock split, if necessary. However, if it appears that the Company will not be able to cure the deficiency, or if the Company is otherwise not eligible, Nasdaq will provide notice that the Company’s securities will be subject to delisting.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1881472/000149315226055514/form6-ka.htm",
+      "filing_date": "2026-12-07",
+      "accession": "0001493152-26-055514",
+      "url": "https://www.sec.gov/Archives/edgar/data/1881472/000149315226055514/0001493152-26-055514-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-12-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/1881472/000149315226055514/0001493152-26-055514-index.htm",
+          "classifications": [
+            "LATER_DEADLINE"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1881472/000149315226055514/form6-ka.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "MEGL",
+      "company": "Magic Empire Global Ltd",
+      "exchange": "NASDAQ",
+      "cik": "1881472",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 0.1575,
+      "market_time": "2026-12-07T20:54:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 534.92,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "LATER_DEADLINE",
+      "deadline": "2027-06-01",
+      "days_remaining": 175,
+      "candidate_dates": [
+        "2027-06-01"
+      ],
+      "date_evidence": [
+        {
+          "date": "2027-06-01",
+          "rank": 1,
+          "evidence": "Under Nasdaq Listing Rule 5810(c)(3)(A), the Company has an initial compliance period of 180 calendar days, until June 1, 2027."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "Under Nasdaq Listing Rule 5810(c)(3)(A), the Company has an initial compliance period of 180 calendar days, until June 1, 2027.",
+      "verified": false,
+      "reverse_split_mentioned": false,
+      "reverse_split_status": "NOT_MENTIONED",
+      "split_ratio": null,
+      "split_date": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2026514/000121390026127273/ea0314680-6k_namib.htm",
+      "filing_date": "2026-12-07",
+      "accession": "0001213900-26-127273",
+      "url": "https://www.sec.gov/Archives/edgar/data/2026514/000121390026127273/0001213900-26-127273-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-12-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/2026514/000121390026127273/0001213900-26-127273-index.htm",
+          "classifications": [
+            "LATER_DEADLINE"
+          ]
+        }
+      ],
+      "historical_split_mentioned": false,
+      "historical_extension_mentioned": true,
+      "ticker": "NAMM",
+      "company": "Namib Minerals",
+      "exchange": "NASDAQ",
+      "cik": "2026514",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 0.6682,
+      "market_time": "2026-12-07T20:49:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 49.66,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "MULTIPLE_SECURITY_CLASSES"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "LATER_DEADLINE",
+      "deadline": "2027-06-01",
+      "days_remaining": 175,
+      "candidate_dates": [
+        "2027-06-01"
+      ],
+      "date_evidence": [
+        {
+          "date": "2027-06-01",
+          "rank": 1,
+          "evidence": "Under Nasdaq Listing Rule 5810(c)(3)(A), the Company has an initial compliance period of 180 calendar days, until June 1, 2027."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "Under Nasdaq Listing Rule 5810(c)(3)(A), the Company has an initial compliance period of 180 calendar days, until June 1, 2027.",
+      "verified": false,
+      "reverse_split_mentioned": false,
+      "reverse_split_status": "NOT_MENTIONED",
+      "split_ratio": null,
+      "split_date": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2026514/000121390026127273/ea0314680-6k_namib.htm",
+      "filing_date": "2026-12-07",
+      "accession": "0001213900-26-127273",
+      "url": "https://www.sec.gov/Archives/edgar/data/2026514/000121390026127273/0001213900-26-127273-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-12-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/2026514/000121390026127273/0001213900-26-127273-index.htm",
+          "classifications": [
+            "LATER_DEADLINE"
+          ]
+        }
+      ],
+      "historical_split_mentioned": false,
+      "historical_extension_mentioned": true,
+      "ticker": "NAMMW",
+      "company": "Namib Minerals",
+      "exchange": "NASDAQ",
+      "cik": "2026514",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 0.145,
+      "market_time": "2026-11-04T15:26:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 589.66,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING",
+        "MULTIPLE_SECURITY_CLASSES"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "REGAINED_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "On September 25, 2026, Alpha Compute Corp (the \"Company\") announced that it has regained compliance with the Nasdaq Stock Market’s minimum bid price requirement under Nasdaq Listing Rule 5550(a)(2).",
+      "verified": false,
+      "reverse_split_mentioned": false,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326006237/f6k_092526.htm",
+      "filing_date": "2026-09-25",
+      "accession": "0001171843-26-006237",
+      "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326006237/0001171843-26-006237-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-09-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326006237/0001171843-26-006237-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-09-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326005881/0001171843-26-005881-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-09-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326005870/0001171843-26-005870-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-09-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326005847/0001171843-26-005847-index.htm",
+          "classifications": [
+            "LATER_DEADLINE"
+          ]
+        },
+        {
+          "date": "2026-07-16",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326004704/0001171843-26-004704-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-03-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326001252/0001171843-26-001252-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-01-21",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095435/000117184326000354/0001171843-26-000354-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "ALP",
+      "company": "Alpha Compute Corp",
+      "exchange": "NASDAQ",
+      "cik": "1095435",
+      "security_class": "Ordinary Shares, no par value",
+      "security_verified": true,
+      "followup_complete": false,
+      "market_price": 2.905,
+      "market_time": "2026-12-04T19:26:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "FOLLOWUP_INCOMPLETE",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "The Share Consolidation is intended to allow Altisource to regain compliance with the minimum bid price requirement of $1.00 per share of common stock for continued listing on The Nasdaq Global Select Market.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1462418/000146241825000099/ex991pressrelease-reverses.htm",
+      "filing_date": "2025-08-08",
+      "accession": "0001462418-25-000099",
+      "url": "https://www.sec.gov/Archives/edgar/data/1462418/000146241825000099/0001462418-25-000099-index.htm",
+      "form": "8-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2025-08-08",
+          "url": "https://www.sec.gov/Archives/edgar/data/1462418/000146241825000099/0001462418-25-000099-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW",
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2025-08-08",
+          "url": "https://www.sec.gov/Archives/edgar/data/1462418/000146241825000098/0001462418-25-000098-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "ASPS",
+      "company": "ALTISOURCE PORTFOLIO SOLUTIONS S.A.",
+      "exchange": "NASDAQ",
+      "cik": "1462418",
+      "security_class": "Common Stock, $0.01 par value",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 5.42,
+      "market_time": "2026-12-07T16:34:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [
+        "2026-05-26"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-05-26",
+          "rank": 2,
+          "evidence": "Pursuant to Nasdaq Listing Rule 5810(c)(3)(a), the Company has a compliance period of one hundred eighty (180) calendar days, or until May 26, 2026 (the “Compliance Period”), to regain compliance with the Minimum Bid Price Rule."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "Pursuant to Nasdaq Listing Rule 5810(c)(3)(a), the Company has a compliance period of one hundred eighty (180) calendar days, or until May 26, 2026 (the “Compliance Period”), to regain compliance with the Minimum Bid Price Rule.",
+      "verified": false,
+      "reverse_split_mentioned": false,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1995704/000149315226028381/form6-k.htm",
+      "filing_date": "2026-06-12",
+      "accession": "0001493152-26-028381",
+      "url": "https://www.sec.gov/Archives/edgar/data/1995704/000149315226028381/0001493152-26-028381-index.htm",
+      "form": "6-K",
+      "conflict": true,
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-06-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1995704/000149315226028381/0001493152-26-028381-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-04-28",
+          "url": "https://www.sec.gov/Archives/edgar/data/1995704/000149315226019277/0001493152-26-019277-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_evidence": "Multiple split descriptions",
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1995704/000149315226019277/ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "CUPR",
+      "company": "Cuprina Holdings (Cayman) LTD",
+      "exchange": "NASDAQ",
+      "cik": "1995704",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 1.61,
+      "market_time": "2026-12-07T20:56:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "REGAINED_REVIEW",
+      "deadline": "2026-04-01",
+      "days_remaining": -251,
+      "candidate_dates": [
+        "2026-04-01"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-04-01",
+          "rank": 2,
+          "evidence": "In accordance with Nasdaq Listing Rule 5810(c)(3)(A), the Company has a period of 180 calendar days from the Notification Date, until April 1, 2026, to regain compliance with the minimum bid price requirement."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "In accordance with Nasdaq Listing Rule 5810(c)(3)(A), the Company has a period of 180 calendar days from the Notification Date, until April 1, 2026, to regain compliance with the minimum bid price requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226045823/ex99-1.htm",
+      "filing_date": "2026-10-06",
+      "accession": "0001493152-26-045823",
+      "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226045823/0001493152-26-045823-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-10-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226045823/0001493152-26-045823-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-08-17",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226038763/0001493152-26-038763-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226045823/ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "ELPW",
+      "company": "Elong Power Holding Ltd.",
+      "exchange": "NASDAQ",
+      "cik": "2015691",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 0.9315,
+      "market_time": "2026-12-07T20:32:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 7.35,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "REGAINED_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "Form 20-F ☒ Form 40-F ☐ On November 24, 2026, Enlivex Ltd., a company organized under the State of Israel (the “ Company ”), received a letter from the Nasdaq Listing Qualifications Staff (the “ Staff ”), confirming that the Company has regained compliance with the bid price requirement in Listing Rule 5550(a)(2) and that the Company is therefore in compliance with the Nasdaq Capital Market’s listing requirements.",
+      "verified": false,
+      "reverse_split_mentioned": false,
+      "reverse_split_status": "MENTIONED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026124690/ea0313823-6k_enlivex.htm",
+      "filing_date": "2026-11-30",
+      "accession": "0001213900-26-124690",
+      "url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026124690/0001213900-26-124690-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-11-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026124690/0001213900-26-124690-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-10-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026112690/0001213900-26-112690-index.htm",
+          "classifications": [
+            "DELISTING_REVIEW",
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026111752/0001213900-26-111752-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-10-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026106391/0001213900-26-106391-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-10-01",
+          "url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026105357/0001213900-26-105357-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_evidence": "Because the Company effected a reverse share split within the preceding 12 months, the Company is not entitled to a 180-day period to regain compliance with the minimum bid price requirement. The Company plans to appeal (the “Appeal”) the Nasdaq staff’s delisting determination by timely filing a request for oral hearing before the Nasdaq Hearings Panel (the “Panel”) pursuant to Nasdaq Listing Rule 5815.",
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026112690/ea030971201ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "ENLV",
+      "company": "Enlivex Ltd.",
+      "exchange": "NASDAQ",
+      "cik": "1596812",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 0.65,
+      "market_time": "2026-12-07T20:58:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 53.85,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "REGAINED_REVIEW",
+      "deadline": "2025-12-29",
+      "days_remaining": -344,
+      "candidate_dates": [
+        "2025-06-30",
+        "2025-12-29"
+      ],
+      "date_evidence": [
+        {
+          "date": "2025-06-30",
+          "rank": 2,
+          "evidence": "In accordance with Nasdaq Listing Rules, we were required to regain compliance with the Minimum Bid Price Requirement within 180 calendar days, or by June 30, 2025."
+        },
+        {
+          "date": "2025-12-29",
+          "rank": 3,
+          "evidence": "On July 2, 2025, the Company received a letter from Nasdaq, indicating that the Company is granted an additional 180 calendar days, until December 29, 2025, to regain compliance with the minimum bid price requirement of $1 per share, as stipulated by Nasdaq Listing Rule 5550(a)(2)."
+        },
+        {
+          "date": "2025-06-30",
+          "rank": 2,
+          "evidence": "In accordance with Nasdaq Listing Rules, we were required to regain compliance with the Minimum Bid Price Requirement within 180 calendar days, or by June 30, 2025."
+        },
+        {
+          "date": "2025-12-29",
+          "rank": 3,
+          "evidence": "On July 2, 2025, the Company received a letter from Nasdaq, indicating that the Company is granted an additional 180 calendar days, until December 29, 2025, to regain compliance with the minimum bid price requirement of $1 per share, as stipulated by Nasdaq Listing Rule 5550(a)(2)."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": true,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "On July 2, 2025, the Company received a letter from Nasdaq, indicating that the Company is granted an additional 180 calendar days, until December 29, 2025, to regain compliance with the minimum bid price requirement of $1 per share, as stipulated by Nasdaq Listing Rule 5550(a)(2).",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "SCHEDULED_REVIEW",
+      "split_ratio": "1:3",
+      "split_date": "2026-11-05",
+      "split_evidence": "EX-99.1 2 ea031046601ex99-1.htm PRESS RELEASE Exhibit 99.1 EZGO Announces 1-for-3 Reverse Share Split Effective November 5, 2026 CHANGZHOU, China, November 3, 2026 /PRNewswire/ -- EZGO Technologies Ltd. (Nasdaq: EZGO) (“EZGO” or “we,” “our,” or the “Company”), a leading short-distance transportation solutions provider in China, today announced that on August 6, 2026, its board of directors approved a reverse split of its ordinary shares on a one-for-three basis (the “Reverse Share Split”). The Company’s ordinary shares will begin trading on a post-split basis on November 5, 2026.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025126219/ea0270795-20f_ezgotech.htm",
+      "filing_date": "2025-12-30",
+      "accession": "0001213900-25-126219",
+      "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025126219/0001213900-25-126219-index.htm",
+      "form": "20-F",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-11-05",
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026116407/0001213900-26-116407-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-05-15",
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026057847/0001213900-26-057847-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2025-12-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025126219/0001213900-25-126219-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-12-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025121219/0001213900-25-121219-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-11-19",
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025112347/0001213900-25-112347-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2025-07-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025061783/0001213900-25-061783-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-07-01",
+          "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390025060448/0001213900-25-060448-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026116407/ea031046601ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "EZGO",
+      "company": "EZGO Technologies Ltd.",
+      "exchange": "NASDAQ",
+      "cik": "1806904",
+      "security_class": "Ordinary shares, no par value",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 5.13,
+      "market_time": "2026-12-07T20:59:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "The objective of the Share Consolidations is to enable the Company to ensure compliance with Nasdaq Marketplace Rule 5550(a)(2).",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "SCHEDULED_REVIEW",
+      "split_ratio": "1:200",
+      "split_date": "2026-12-03",
+      "split_evidence": " and (c) the Company having submitted notification to Nasdaq of the Second Share Consolidation and having made the public announcement required by Nasdaq Listing Rule 5250(b)(4). The offering closed on November 20, 2026, the First Share Consolidation will be effective at the opening of trading on December 3, 2026 and as all other conditions have been satisfied, the Second Share Consolidation will be deemed to take effect immediately thereafter with both the First Consolidation and the Second Consolidation reflected at the opening of trading on December 3, 2026 as a 200 to 1 share consolidation (together, the “Share Consolidations”).",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2023796/000149315226054959/ex99-1.htm",
+      "filing_date": "2026-12-02",
+      "accession": "0001493152-26-054959",
+      "url": "https://www.sec.gov/Archives/edgar/data/2023796/000149315226054959/0001493152-26-054959-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-12-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/2023796/000149315226054959/0001493152-26-054959-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/2023796/000149315226054959/ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "FCHL",
+      "company": "Fitness Champs Holdings Ltd",
+      "exchange": "NASDAQ",
+      "cik": "2023796",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 1.11,
+      "market_time": "2026-12-07T18:05:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "Historically, the Company has received deficiency notices from the Nasdaq Listing Qualifications Staff (the “ Staff ”) notifying the Company that it was not in compliance with Nasdaq Listing Rule 5550(a)(2) requiring a minimum bid price of $1.00 over the previous 30 consecutive business days (the “ Minimum Bid Price Requirement ”).",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1687542/000149315226051038/ex99-1.htm",
+      "filing_date": "2026-11-10",
+      "accession": "0001493152-26-051038",
+      "url": "https://www.sec.gov/Archives/edgar/data/1687542/000149315226051038/0001493152-26-051038-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-11-10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1687542/000149315226051038/0001493152-26-051038-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1687542/000149315226051038/ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "FRGT",
+      "company": "Freight Technologies, Inc.",
+      "exchange": "NASDAQ",
+      "cik": "1687542",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 0.4908,
+      "market_time": "2026-12-03T20:59:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 103.75,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": "2025-09-22",
+      "days_remaining": -442,
+      "candidate_dates": [
+        "2025-01-06",
+        "2025-09-08",
+        "2025-09-22"
+      ],
+      "date_evidence": [
+        {
+          "date": "2025-01-06",
+          "rank": 2,
+          "evidence": "On January 7, 2025, the staff of Nasdaq determined that since the Company’s minimum bid price had been at $1.00 or greater for ten consecutive business days from December 20, 2024 through January 6, 2025, we regained compliance with the Minimum Bid Requirement."
+        },
+        {
+          "date": "2025-09-22",
+          "rank": 3,
+          "evidence": "Pursuant to Nasdaq Listing Rule 5810(c)(3)(A), we were granted a 180-calendar day compliance period, or until September 22, 2025, to regain compliance with the Minimum Bid Requirement."
+        },
+        {
+          "date": "2025-09-08",
+          "rank": 2,
+          "evidence": "On September 9, 2025, the staff of Nasdaq determined that since the Company’s minimum bid price had been at $1.00 or greater for ten consecutive business days from August 25, 2025 through September 8, 2025, we regained compliance with the Minimum Bid Requirement."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": true,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "Pursuant to Nasdaq Listing Rule 5810(c)(3)(A), we were granted a 180-calendar day compliance period, or until September 22, 2025, to regain compliance with the Minimum Bid Requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "MENTIONED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "The Letter stated that, due to the Company’s American Depository Shares (“ADS”) having closed at less than $1.00 per share over the previous 30 consecutive business days and thus not complying with Listing Rule 5550(a)(2) (“Minimum Bid Price”), and that the Company has effected a reverse stock split over the prior one-year period and therefore is not eligible to receive the 180-calendar day period otherwise allotted to demonstrate compliance under Listing Rule 5810(c)(3)(A), the Staff has determined that it will commence proceedings to delist the Company’s ADSs (collectively, the “Staff Determination”) from the Nasdaq Capital Market (the “Nasdaq”). The Company has already submitted an appeal to the Staff Determination by filing a request for oral hearing before the Nasdaq Hearings Panel (the “Panel”) pursuant to Nasdaq Listing Rule 5815.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1691221/000149315226012661/form20-f.htm",
+      "filing_date": "2026-03-25",
+      "accession": "0001493152-26-012661",
+      "url": "https://www.sec.gov/Archives/edgar/data/1691221/000149315226012661/0001493152-26-012661-index.htm",
+      "form": "20-F",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-11-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1691221/000149315226054311/0001493152-26-054311-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-03-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1691221/000149315226012661/0001493152-26-012661-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-08-19",
+          "url": "https://www.sec.gov/Archives/edgar/data/1691221/000164117225024821/0001641172-25-024821-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1691221/000149315226054311/ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "FRSX",
+      "company": "Foresight Autonomous Holdings Ltd.",
+      "exchange": "NASDAQ",
+      "cik": "1691221",
+      "security_class": "American Depositary Shares each representing 90 Ordinary Shares, no par value",
+      "security_verified": true,
+      "followup_complete": false,
+      "market_price": 0.37,
+      "market_time": "2026-12-04T20:12:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 170.27,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "FOLLOWUP_INCOMPLETE",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "REGAINED_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "On April 21, 2026, the Company was notified by Nasdaq that the Company has regained compliance with the minimum bid price requirement set forth in Nasdaq Listing Rule 5550(a)(2) and that the Company is therefore in compliance with the Nasdaq Capital Market’s listing requirements.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226052491/form10-q.htm",
+      "filing_date": "2026-11-16",
+      "accession": "0001493152-26-052491",
+      "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226052491/0001493152-26-052491-index.htm",
+      "form": "10-Q",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-11-16",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226052491/0001493152-26-052491-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-08-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226038441/0001493152-26-038441-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-05-15",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226023857/0001493152-26-023857-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-04-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226019078/0001493152-26-019078-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW",
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-04-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226015301/0001493152-26-015301-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-04-01",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226014529/0001493152-26-014529-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-03-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226014352/0001493152-26-014352-index.htm",
+          "classifications": [
+            "DELISTING_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-03-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226014263/0001493152-26-014263-index.htm",
+          "classifications": [
+            "DELISTING_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-03-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226013629/0001493152-26-013629-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-11-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315225023476/0001493152-25-023476-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-08-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000164117225024104/0001641172-25-024104-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-06-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1743745/000164117225015627/0001641172-25-015627-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226052491/form10-q.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "GNLN",
+      "company": "Greenlane Holdings, Inc.",
+      "exchange": "NASDAQ",
+      "cik": "1743745",
+      "security_class": "Class A Common Stock, $0.01 par value per share",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 0.4951,
+      "market_time": "2026-12-07T20:54:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 101.98,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "EXPIRED_REVIEW",
+      "deadline": "2026-09-22",
+      "days_remaining": -77,
+      "candidate_dates": [
+        "2026-09-22"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-09-22",
+          "rank": 2,
+          "evidence": "On October 2, 2026, the Company received formal notice from Nasdaq that the Company maintained compliance with Listing Rule 5550(a)(2) (the “Bid Price Rule,” along with all of the applicable continued listing requirements until September 22, 2026, as required by the Panel decision dated May 29, 2026, as amended."
+        },
+        {
+          "date": "2026-09-22",
+          "rank": 2,
+          "evidence": "On October 2, 2026, the Company received formal notice from Nasdaq that the Company maintained compliance with Listing Rule 5550(a)(2) (the “Bid Price Rule,” along with all of the applicable continued listing requirements until September 22, 2026, as required by the Panel decision dated May 29, 2026, as amended."
+        },
+        {
+          "date": "2026-09-22",
+          "rank": 2,
+          "evidence": "On October 2, 2026, the Company received formal notice from Nasdaq that the Company maintained compliance with Listing Rule 5550(a)(2) (the “Bid Price Rule,” along with all of the applicable continued listing requirements until September 22, 2026, as required by the Panel decision dated May 29, 2026, as amended."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "On October 2, 2026, the Company received formal notice from Nasdaq that the Company maintained compliance with Listing Rule 5550(a)(2) (the “Bid Price Rule,” along with all of the applicable continued listing requirements until September 22, 2026, as required by the Panel decision dated May 29, 2026, as amended.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226052055/form10-q.htm",
+      "filing_date": "2026-11-16",
+      "accession": "0001493152-26-052055",
+      "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226052055/0001493152-26-052055-index.htm",
+      "form": "10-Q",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-11-16",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226052055/0001493152-26-052055-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-11-16",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226052053/0001493152-26-052053-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-08-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226038262/0001493152-26-038262-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-06-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226031204/0001493152-26-031204-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-06-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226030236/0001493152-26-030236-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-06-01",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226026529/0001493152-26-026529-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-05-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226023131/0001493152-26-023131-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-03-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000119312526134934/0001193125-26-134934-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-11-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000119312525283238/0001193125-25-283238-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-08-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000095017025109642/0000950170-25-109642-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-08-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1828673/000095017025109637/0000950170-25-109637-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226052055/form10-q.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "HCWB",
+      "company": "HCW Biologics Inc.",
+      "exchange": "NASDAQ",
+      "cik": "1828673",
+      "security_class": "Common Stock, par value $0.0001 per share",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 0.8998,
+      "market_time": "2026-12-07T16:24:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 11.14,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "REGAINED_REVIEW",
+      "deadline": "2026-01-27",
+      "days_remaining": -315,
+      "candidate_dates": [
+        "2026-01-27"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-01-27",
+          "rank": 2,
+          "evidence": "This letter had no immediate effect on the listing of the Company’s Common Stock on Nasdaq and we had 180 calendar days from the date of the notice, or until January 27, 2026, to regain compliance with the Bid Price Requirement."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "This letter had no immediate effect on the listing of the Company’s Common Stock on Nasdaq and we had 180 calendar days from the date of the notice, or until January 27, 2026, to regain compliance with the Bid Price Requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1831868/000143774926016764/icu20260331c_10q.htm",
+      "filing_date": "2026-05-13",
+      "accession": "0001437749-26-016764",
+      "url": "https://www.sec.gov/Archives/edgar/data/1831868/000143774926016764/0001437749-26-016764-index.htm",
+      "form": "10-Q",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-05-13",
+          "url": "https://www.sec.gov/Archives/edgar/data/1831868/000143774926016764/0001437749-26-016764-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-03-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1831868/000143774926009797/0001437749-26-009797-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-01-20",
+          "url": "https://www.sec.gov/Archives/edgar/data/1831868/000143774926001541/0001437749-26-001541-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-12-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1831868/000143774925038701/0001437749-25-038701-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-11-13",
+          "url": "https://www.sec.gov/Archives/edgar/data/1831868/000143774925034884/0001437749-25-034884-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-08-13",
+          "url": "https://www.sec.gov/Archives/edgar/data/1831868/000183186825000007/0001831868-25-000007-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-08-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/1831868/000095017025103356/0000950170-25-103356-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-08-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/1831868/000095017025103274/0000950170-25-103274-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1831868/000143774926016764/icu20260331c_10q.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "ICU",
+      "company": "SeaStar Medical Holding Corp",
+      "exchange": "NASDAQ",
+      "cik": "1831868",
+      "security_class": "Common Stock",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 0.8561,
+      "market_time": "2026-12-04T20:59:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 16.81,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": "2026-08-24",
+      "days_remaining": -106,
+      "candidate_dates": [
+        "2026-08-24"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-08-24",
+          "rank": 3,
+          "evidence": "Pursuant to Nasdaq Listing Rule 5810(c)(3)(A), we were granted a 180-calendar day compliance period, or until August 24, 2026, to regain compliance with the minimum bid price requirement."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": true,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "Pursuant to Nasdaq Listing Rule 5810(c)(3)(A), we were granted a 180-calendar day compliance period, or until August 24, 2026, to regain compliance with the minimum bid price requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "EFFECTIVE_REVIEW",
+      "split_ratio": "1:5",
+      "split_date": "2026-08-24",
+      "split_evidence": "The Original Form 6-K inadvertently reported the purchase price per Unit and the exercise price per Ordinary Share underlying the Warrants without accurately giving effect to the Company’s 1-for-5 reverse share split, which became effective on August 24, 2026. This Amendment corrects those amounts.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1857030/000149315226034808/ex99-1.htm",
+      "filing_date": "2026-07-27",
+      "accession": "0001493152-26-034808",
+      "url": "https://www.sec.gov/Archives/edgar/data/1857030/000149315226034808/0001493152-26-034808-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-09-08",
+          "url": "https://www.sec.gov/Archives/edgar/data/1857030/000149315226041771/0001493152-26-041771-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-08-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/1857030/000149315226040354/0001493152-26-040354-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-07-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/1857030/000149315226034808/0001493152-26-034808-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1857030/000149315226040354/form6-ka.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "INCR",
+      "company": "Intercure Ltd.",
+      "exchange": "NASDAQ",
+      "cik": "1857030",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 3.78,
+      "market_time": "2026-12-01T16:41:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "The Share Consolidation is intended to enable the Company to maintain compliance with Nasdaq Listing Rule 5550(a)(2), which requires issuers listed on Nasdaq to maintain a minimum bid price of US$1.00 per share.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "SCHEDULED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Immediately following the Share Consolidation, the exercise price of the Warrants and the number of Class A Ordinary Shares issuable under the Warrants were subject to proportionate adjustments pursuant to the ratio of sixteen (16)-for-one (1), subject to further adjustment described below. 1 The exercise price was further adjusted and reduced to the lowest volume-weighted average price (“VWAP”, and such lowest VWAP, the “Event Market Price”) during the period beginning five consecutive trading days immediately preceding, and ending on the five trading days immediately following, the effective date of the Share Consolidation (the “Share Combination Adjustment Period”), provided that, for purposes of calculating the Event Market Price, the VWAP for trading days prior to the effective date of the Share Consolidation was the VWAP as reported after giving proportional effect to the Share Consolidation. The adjustment of the exercise price took effect beginning at the close of trading on Na",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1991592/000121390026127288/ea0313638-6k_inlif.htm",
+      "filing_date": "2026-12-07",
+      "accession": "0001213900-26-127288",
+      "url": "https://www.sec.gov/Archives/edgar/data/1991592/000121390026127288/0001213900-26-127288-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-12-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/1991592/000121390026127288/0001213900-26-127288-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1991592/000121390026127288/ea0313638-6k_inlif.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "INLF",
+      "company": "INLIF Ltd",
+      "exchange": "NASDAQ",
+      "cik": "1991592",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 1.97,
+      "market_time": "2026-12-07T17:51:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "The Share Consolidation is intended for the Company to maintain compliance with Nasdaq Listing Rule 5550(a)(2), which requires issuers listed on Nasdaq to maintain a minimum bid price of $1.00 per share.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1876766/000118518526005823/licn6k120326.htm",
+      "filing_date": "2026-12-07",
+      "accession": "0001185185-26-005823",
+      "url": "https://www.sec.gov/Archives/edgar/data/1876766/000118518526005823/0001185185-26-005823-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-12-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/1876766/000118518526005823/0001185185-26-005823-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1876766/000118518526005823/licn6k120326.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "LICN",
+      "company": "Lichen International Ltd",
+      "exchange": "NASDAQ",
+      "cik": "1876766",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 1.74,
+      "market_time": "2026-12-07T20:59:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "EXPIRED_REVIEW",
+      "deadline": "2025-10-13",
+      "days_remaining": -421,
+      "candidate_dates": [
+        "2025-04-14",
+        "2025-10-13"
+      ],
+      "date_evidence": [
+        {
+          "date": "2025-04-14",
+          "rank": 1,
+          "evidence": "On October 16, 2024, we received written notice from the Listing Qualifications Department of Nasdaq notifying us that, based on the closing bid price of our common stock for the previous 30 consecutive business days, we did not comply with the Minimum Bid Requirement for continued listing on The Nasdaq Global Market, and that we had until April 14, 2025 to regain such compliance."
+        },
+        {
+          "date": "2025-10-13",
+          "rank": 2,
+          "evidence": "On April 15, 2025, we received a letter from Nasdaq approving the transfer of the listing of the Company’s common stock from the Nasdaq Global Select Market to the Nasdaq Capital Market, granting an additional 180-day grace period, or until October 13, 2025, to regain compliance with the Minimum Bid Requirement."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "On April 15, 2025, we received a letter from Nasdaq approving the transfer of the listing of the Company’s common stock from the Nasdaq Global Select Market to the Nasdaq Capital Market, granting an additional 180-day grace period, or until October 13, 2025, to regain compliance with the Minimum Bid Requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "EFFECTIVE_REVIEW",
+      "split_ratio": "1:10",
+      "split_date": "2025-09-17",
+      "split_evidence": "All share amounts in this section reflect the Company’s 10-for-1 reverse stock split that became effective on September 17, 2025. 180 2024 – 2025 Summary Compensation Table The following table represents information regarding the total compensation awarded to, earned by or paid to our named executive officers for the years ended December 31, 2025 and December 31, 2024. Name and Principal Position Year Salary ($) Bonus ($) (1) Stock Awards ($) (2) Option Awards ($) (3) Non-Equity Incentive Plan Compensation ($) (4) All Other Compensation ($) Total ($) Mark Litton, Ph.D., 2025 625,000 171,875 83,720 518,135 — 25,085 (5) 1,423,814 President and Chief Executive Officer 2024 625,000 — 138,353 1,991,260 395,313 25,085 (5) 3,175,009 Javier San Martin, M.D., Chief Medical Officer 2025 500,000 100,000 27,907 182,143 — 85 (6) 810,134 Mark Worthington, 2025 450,000 90,000 21,541 140,601 — 29,335 (5) 731,477 General Counsel, Chief Compliance Officer and Corporate Secretary 2024 450,000 — 49,489 60",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312526134565/lona-20251231.htm",
+      "filing_date": "2026-03-31",
+      "accession": "0001193125-26-134565",
+      "url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312526134565/0001193125-26-134565-index.htm",
+      "form": "10-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-03-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312526134565/0001193125-26-134565-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-12-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312525323786/0001193125-25-323786-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-12-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312525323692/0001193125-25-323692-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312526134565/lona-20251231.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "LONA",
+      "company": "LeonaBio, Inc.",
+      "exchange": "NASDAQ",
+      "cik": "1620463",
+      "security_class": "Common Stock, $0.0001 par value per share",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 2.795,
+      "market_time": "2026-12-07T20:58:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": true,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "Specifically, Nasdaq Listing Rule 5550(a)(2) requires that listed shares maintain a minimum bid price of US$1.00 per share (the “ Bid Price Requirement ”).",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1948099/000121390026115569/ea031077201ex99-1.htm",
+      "filing_date": "2026-11-03",
+      "accession": "0001213900-26-115569",
+      "url": "https://www.sec.gov/Archives/edgar/data/1948099/000121390026115569/0001213900-26-115569-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-11-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/1948099/000121390026115569/0001213900-26-115569-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1948099/000121390026115569/ea031077201ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "MTEN",
+      "company": "Mingteng International Corp Inc.",
+      "exchange": "NASDAQ",
+      "cik": "1948099",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 1.19,
+      "market_time": "2026-12-07T20:35:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": true,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "Under Nasdaq Listing Rule 5810(c)(3)(A)(iv), if the Company fails to meet the US$1.00 minimum bid price requirement (the “Bid Price Requirement”) after it has effected a reverse stock split within the prior one year, or reverse stock splits with a cumulative ratio of 250:1 or more within the prior two years, it will not be eligible for any compliance period and Nasdaq will issue a delisting determination directly.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CANCELLED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": " and (iii) the class of Preferred Shares be cancelled (the \"Preferred Share preferential such that, following the Share Capital Increase, the Ordinary Share Re-designation under Proposal No. 3 and the Preferred Share Conversion, the authorized share capital of the Conversion\"), Company will be US$92,000 divided into 9,000,000,000 Class A ordinary shares and 200,000,000 Class B ordinary shares, each of par value US$0.00001. 5: Class A Share Consolidation Authority (Ordinary Resolution) pursuant to Article 14.2(a) of the Existing Articles, the board of directors be authorized, within two years after the date of this resolution, to effect one or more consolidations of the THAT, A ordinary shares. For each consolidation, the board will choose one of the following ratios: every 2, 3, 5, 10, 20, 30, 50, 100, 200 or 300 Class A ordinary shares consolidated into one Class A ordinary share.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1776067/000121390026127287/ea031446601ex99-1.htm",
+      "filing_date": "2026-12-07",
+      "accession": "0001213900-26-127287",
+      "url": "https://www.sec.gov/Archives/edgar/data/1776067/000121390026127287/0001213900-26-127287-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-12-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/1776067/000121390026127287/0001213900-26-127287-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW",
+            "SPLIT_ONLY"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1776067/000121390026127287/ea031446601ex99-3.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "OCG",
+      "company": "Oriental Culture Holding LTD",
+      "exchange": "NASDAQ",
+      "cik": "1776067",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 1.54,
+      "market_time": "2026-12-02T20:58:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": "2026-06-01",
+      "days_remaining": -190,
+      "candidate_dates": [
+        "2026-06-01"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-06-01",
+          "rank": 1,
+          "evidence": "In accordance with Nasdaq Listing Rule 5810(c)(3)(A), we have been provided an initial period of 180 calendar days, or until June 1, 2026 (the “Compliance Date”), to regain compliance with the Bid Price Rule."
+        },
+        {
+          "date": "2026-06-01",
+          "rank": 2,
+          "evidence": "In accordance with Nasdaq Listing Rule 5810(c)(3)(A), we have a grace period of 180 calendar days, or until June 1, 2026, to regain compliance with Nasdaq Listing Rule 5550(a)(2)."
+        },
+        {
+          "date": "2026-06-01",
+          "rank": 2,
+          "evidence": "If, however, we do not achieve compliance with the Minimum Bid Price Requirement by June 1, 2026, we may be eligible for additional time to comply."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "In accordance with Nasdaq Listing Rule 5810(c)(3)(A), we have been provided an initial period of 180 calendar days, or until June 1, 2026 (the “Compliance Date”), to regain compliance with the Bid Price Rule.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "EFFECTIVE_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "The Reverse Stock Split was approved by the Company’s stockholders at the Company’s annual meeting of stockholders held on March 30, 2026, which authorized the Company’s board of directors to effect a reverse stock split at a ratio between 1-for-1.1 and 1-for-100. Pursuant to the Certificate of Amendment, the Reverse Stock Split became effective as of 4:01 p.m.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826001917/pharmacyte_i10q-013126.htm",
+      "filing_date": "2026-03-17",
+      "accession": "0001683168-26-001917",
+      "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826001917/0001683168-26-001917-index.htm",
+      "form": "10-Q",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-11-13",
+          "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826008705/0001683168-26-008705-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-09-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826007106/0001683168-26-007106-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-07-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826005836/0001683168-26-005836-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-03-17",
+          "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826001917/0001683168-26-001917-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-12-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316825009259/0001683168-25-009259-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-12-05",
+          "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316825008947/0001683168-25-008947-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-11-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316825008512/0001683168-25-008512-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1157075/000168316826008705/pharmacyte_8k.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "PMCB",
+      "company": "PharmaCyte Biotech, Inc.",
+      "exchange": "NASDAQ",
+      "cik": "1157075",
+      "security_class": "Common Stock",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 5.26,
+      "market_time": "2026-12-07T20:56:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "DELISTING_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": true,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "Because we effected a 1-for-5 reverse share split on February 6, 2026, within the prior one-year period, we were not eligible for the customary 180-calendar day compliance period, and Nasdaq staff issued a determination to delist our securities from the Nasdaq Capital Market.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1801834/000117891326005325/exhibit_99-1.htm",
+      "filing_date": "2026-11-23",
+      "accession": "0001178913-26-005325",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801834/000117891326005325/0001178913-26-005325-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-11-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1801834/000117891326005325/0001178913-26-005325-index.htm",
+          "classifications": [
+            "DELISTING_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1801834/000117891326005325/exhibit_99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "PRFX",
+      "company": "PRF Technologies Ltd.",
+      "exchange": "NASDAQ",
+      "cik": "1801834",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 1.63,
+      "market_time": "2026-12-07T20:56:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "EXPIRED_REVIEW",
+      "deadline": "2026-11-30",
+      "days_remaining": -8,
+      "candidate_dates": [
+        "2026-11-30"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-11-30",
+          "rank": 2,
+          "evidence": "In accordance with Nasdaq Listing Rules 5810(c)(3)(A) and 5810(c)(3)(C), the Company was provided 180 calendar days, or until November 30, 2026, to regain compliance with each rule."
+        },
+        {
+          "date": "2026-11-30",
+          "rank": 2,
+          "evidence": "On December 2, 2026, the Company received a letter from the Staff (the “Staff Determination”) indicating that the Company had not regained compliance with either the Bid Price Rule or the MVLS Rule by November 30, 2026."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": true,
+      "evidence": "In accordance with Nasdaq Listing Rules 5810(c)(3)(A) and 5810(c)(3)(C), the Company was provided 180 calendar days, or until November 30, 2026, to regain compliance with each rule.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "MENTIONED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "The Staff Determination noted that the Panel would ask the Company to present a plan to regain compliance, which may include a commitment to effect a reverse stock split if necessary. The Company is evaluating the Staff Determination and its options, including whether to request a hearing.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/793524/000149315226055703/form8-k.htm",
+      "filing_date": "2026-12-07",
+      "accession": "0001493152-26-055703",
+      "url": "https://www.sec.gov/Archives/edgar/data/793524/000149315226055703/0001493152-26-055703-index.htm",
+      "form": "8-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-12-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/793524/000149315226055703/0001493152-26-055703-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/793524/000149315226055703/form8-k.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "REFR",
+      "company": "RESEARCH FRONTIERS INC",
+      "exchange": "NASDAQ",
+      "cik": "793524",
+      "security_class": "Common Stock, par value $0.0001 per share",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 0.2226,
+      "market_time": "2026-12-07T20:55:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 349.24,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [
+        "2025-10-13"
+      ],
+      "date_evidence": [
+        {
+          "date": "2025-10-13",
+          "rank": 3,
+          "evidence": "The Company had until October 13, 2025 and subsequently was granted an additional 180-days, or until October 13, 2025, to regain compliance with the Rule."
+        },
+        {
+          "date": "2025-10-13",
+          "rank": 3,
+          "evidence": "The Company had until October 13, 2025 and subsequently was granted an additional 180-days, or until October 13, 2025, to regain compliance with the Rule."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": true,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": true,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "The Company had until October 13, 2025 and subsequently was granted an additional 180-days, or until October 13, 2025, to regain compliance with the Rule.",
+      "verified": false,
+      "reverse_split_mentioned": false,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1991261/000149315226018044/form6-k.htm",
+      "filing_date": "2026-04-20",
+      "accession": "0001493152-26-018044",
+      "url": "https://www.sec.gov/Archives/edgar/data/1991261/000149315226018044/0001493152-26-018044-index.htm",
+      "form": "6-K",
+      "conflict": true,
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-12-01",
+          "url": "https://www.sec.gov/Archives/edgar/data/1991261/000149315226054844/0001493152-26-054844-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-04-20",
+          "url": "https://www.sec.gov/Archives/edgar/data/1991261/000149315226018044/0001493152-26-018044-index.htm",
+          "classifications": [
+            "DELISTING_REVIEW",
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-04-10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1991261/000149315226016229/0001493152-26-016229-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-04-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1991261/000149315226014760/0001493152-26-014760-index.htm",
+          "classifications": [
+            "EXPIRED_REVIEW"
+          ]
+        }
+      ],
+      "split_evidence": "Multiple split descriptions",
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1991261/000149315226054844/ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "RNTZ",
+      "company": "Rantizo",
+      "exchange": "NASDAQ",
+      "cik": "1991261",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 3.41,
+      "market_time": "2026-12-03T17:14:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [
+        "2025-05-12",
+        "2025-08-20",
+        "2026-02-16"
+      ],
+      "date_evidence": [
+        {
+          "date": "2025-05-12",
+          "rank": 2,
+          "evidence": "Under Nasdaq Listing Rules, the Company has 60 calendar days to submit a plan to regain compliance and if Nasdaq accepts the Company’s plan, Nasdaq can grant the Company an exception of up to 180 calendar days from the Form 20-F’s due date, or until May 12, 2025, to regain compliance."
+        },
+        {
+          "date": "2025-08-20",
+          "rank": 1,
+          "evidence": "In accordance with Nasdaq Listing Rule 5810(c)(3)(A), the Company has been provided an initial 180 calendar day period, or until August 20, 2025, to regain compliance with the minimum bid price requirement."
+        },
+        {
+          "date": "2025-08-20",
+          "rank": 2,
+          "evidence": "On August 28, 2025, the Company received a written notice from Nasdaq (the “August 2025 Notice”) stating that, although the Company had not regained compliance with the minimum bid price requirement by August 20, 2025, in accordance with Nasdaq Listing Rule 5810(c)(3)(A), the Company is eligible for an additional 180 calendar day period, or until February 16, 2026, to regain compliance with Nasdaq Listing Rule 5550(a)(2)."
+        },
+        {
+          "date": "2026-02-16",
+          "rank": 2,
+          "evidence": "On August 28, 2025, the Company received a written notice from Nasdaq (the “August 2025 Notice”) stating that, although the Company had not regained compliance with the minimum bid price requirement by August 20, 2025, in accordance with Nasdaq Listing Rule 5810(c)(3)(A), the Company is eligible for an additional 180 calendar day period, or until February 16, 2026, to regain compliance with Nasdaq Listing Rule 5550(a)(2)."
+        }
+      ],
+      "extension_mentioned": true,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "On July 1, 2025, Nasdaq confirmed that the Company had regained compliance with the equity requirement under Listing Rule 5550(b)(1). 45 Table of Contents Minimum Bid Price On February 21, 2025, the Company received a written notice from Nasdaq stating that, based on the closing bid price of its ordinary shares for the prior 30 consecutive business days, the Company was not in compliance with the $1.00 minimum bid price requirement set forth in Nasdaq Listing Rule 5550(a)(2).",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1735556/000110465926108989/btog-20260630x20f.htm",
+      "filing_date": "2026-09-18",
+      "accession": "0001104659-26-108989",
+      "url": "https://www.sec.gov/Archives/edgar/data/1735556/000110465926108989/0001104659-26-108989-index.htm",
+      "form": "20-F",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-11-17",
+          "url": "https://www.sec.gov/Archives/edgar/data/1735556/000110465926129088/0001104659-26-129088-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/1735556/000110465926118863/0001104659-26-118863-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1735556/000110465926118508/0001104659-26-118508-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-09-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1735556/000110465926108989/0001104659-26-108989-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-08-21",
+          "url": "https://www.sec.gov/Archives/edgar/data/1735556/000110465926099708/0001104659-26-099708-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-08-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/1735556/000110465926092024/0001104659-26-092024-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1735556/000110465926129088/tm2629968d1_6k.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "SGRX",
+      "company": "SANGRIX INC.",
+      "exchange": "NASDAQ",
+      "cik": "1735556",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 2.21,
+      "market_time": "2026-12-04T18:52:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "REGAINED_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [
+        "2026-11-24",
+        "2026-12-04",
+        "2027-05-15"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-11-24",
+          "rank": 1,
+          "evidence": "As previously reported, the Decision required the Company to demonstrate compliance with the Minimum Bid Price Requirement by November 24, 2026, by maintaining a closing bid price of at least $1.00 per share for at least ten consecutive trading days."
+        },
+        {
+          "date": "2026-12-04",
+          "rank": 2,
+          "evidence": " Ongoing Compliance As stated in the Compliance Letter, the Company remains subject to the Panel’s requirement that it demonstrate compliance with the minimum $2.5 million shareholders’ equity requirement for continued listing on The Nasdaq Capital Market under Nasdaq Listing Rule 5550(b)(1) on or before December 4, 2026, pursuant to the Panel’s supplemental letter dated November 19, 2026."
+        },
+        {
+          "date": "2027-05-15",
+          "rank": 2,
+          "evidence": "In addition, as noted in the Decision, the Company is required to maintain compliance with all Nasdaq listing rules, including the Minimum Bid Price Requirement, through May 15, 2027."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "Remedy of Nasdaq Minimum Bid Price Compliance Deficiency On November 27, 2026, Silexion Therapeutics Corp., a Cayman Islands exempted company (the “ Company ”), received a letter from The Nasdaq Stock Market LLC (“ Nasdaq ”) (the “ Compliance Letter ”), on behalf of the Nasdaq Hearings Panel (the “ Panel ”), confirming that the Company has regained compliance with Nasdaq Listing Rule 5550(a)(2), which requires a listed issuer such as the Company to maintain a minimum bid price of $1.00 per share for continued listing on The Nasdaq Capital Market (the “ Minimum Bid Price Requirement ”), as required by the Panel’s decision letter dated November 13, 2026 (the “ Decision ”).",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "EFFECTIVE_REVIEW",
+      "split_ratio": "1:24",
+      "split_date": "2026-11-11",
+      "split_evidence": "As previously reported, the Company effected a 1-for-24 reverse share split on November 10, 2026, which became effective for trading purposes on November 11, 2026, and since that time, the closing bid price of the Company’s ordinary shares has been at least $1.00 per share for at least ten consecutive trading days. The Compliance Letter serves as confirmation as to the Company’s remedy of the deficiency as to which the Company had received notice from Nasdaq on September 25, 2026, due to the closing bid price of the Company’s ordinary shares having been below $1.00 for 30 consecutive trading days.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005426/zk2636510.htm",
+      "filing_date": "2026-11-30",
+      "accession": "0001178913-26-005426",
+      "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005426/0001178913-26-005426-index.htm",
+      "form": "8-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-11-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005426/0001178913-26-005426-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005294/0001178913-26-005294-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-11-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005201/0001178913-26-005201-index.htm",
+          "classifications": [
+            "DELISTING_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-11-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005191/0001178913-26-005191-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005089/0001178913-26-005089-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-09-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326004609/0001178913-26-004609-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-08-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326004138/0001178913-26-004138-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-05-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326002988/0001178913-26-002988-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-05-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326002900/0001178913-26-002900-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-05-15",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326002744/0001178913-26-002744-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2025-07-08",
+          "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891325002335/0001178913-25-002335-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005426/zk2636510.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "SLXN",
+      "company": "Silexion Therapeutics Corp",
+      "exchange": "NASDAQ",
+      "cik": "2022416",
+      "security_class": "Ordinary Shares, par value $3.24 per share",
+      "security_verified": true,
+      "followup_complete": false,
+      "market_price": 1.61,
+      "market_time": "2026-12-07T20:17:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "FOLLOWUP_INCOMPLETE",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "This reverse split consolidated every 75 shares into one new ordinary share and was aimed at meeting Nasdaq’s minimum bid price requirement of $ 1.00 per share , reducing the number of outstanding shares from approximately 44.8 million to approximately 597 thousand.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226053518/ex99-1.htm",
+      "filing_date": "2026-11-20",
+      "accession": "0001493152-26-053518",
+      "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226053518/0001493152-26-053518-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-11-20",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226053518/0001493152-26-053518-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-11-04",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226049929/0001493152-26-049929-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-07-17",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226033779/0001493152-26-033779-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW",
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-07-01",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226031591/0001493152-26-031591-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-05-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226025457/0001493152-26-025457-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226022198/0001493152-26-022198-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-05-08",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226021807/0001493152-26-021807-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2026-03-20",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226011985/0001493152-26-011985-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-02-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226006333/0001493152-26-006333-index.htm",
+          "classifications": [
+            "SPLIT_ONLY"
+          ]
+        },
+        {
+          "date": "2025-12-16",
+          "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315225027979/0001493152-25-027979-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315226053518/ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "SMX",
+      "company": "SMX (Security Matters) Public Ltd Co",
+      "exchange": "NASDAQ",
+      "cik": "1940674",
+      "security_class": "Ordinary Shares, with a nominal value of $0. 00000000012219451015625 per share",
+      "security_verified": true,
+      "followup_complete": false,
+      "market_price": 2.84,
+      "market_time": "2026-12-07T20:49:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "FOLLOWUP_INCOMPLETE"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "REGAINED_REVIEW",
+      "deadline": "2026-08-27",
+      "days_remaining": -103,
+      "candidate_dates": [
+        "2026-08-27"
+      ],
+      "date_evidence": [
+        {
+          "date": "2026-08-27",
+          "rank": 2,
+          "evidence": "Pursuant to Nasdaq Listing Rule 5810(c)(3)(A), we had until August 27, 2026 (the “Compliance Period”) to regain compliance with the Minimum Bid Price Requirement."
+        }
+      ],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": true,
+      "item_301": false,
+      "evidence": "Pursuant to Nasdaq Listing Rule 5810(c)(3)(A), we had until August 27, 2026 (the “Compliance Period”) to regain compliance with the Minimum Bid Price Requirement.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "CONFLICT_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "Multiple split descriptions",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315226049291/form20-f.htm",
+      "filing_date": "2026-10-29",
+      "accession": "0001493152-26-049291",
+      "url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315226049291/0001493152-26-049291-index.htm",
+      "form": "20-F",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315226049291/0001493152-26-049291-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-08-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315226040753/0001493152-26-040753-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-08-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315226036281/0001493152-26-036281-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-07-10",
+          "url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315226032752/0001493152-26-032752-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/2044241/000149315226049291/form20-f.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": true,
+      "ticker": "THH",
+      "company": "TryHard Holdings Ltd",
+      "exchange": "NASDAQ",
+      "cik": "2044241",
+      "security_class": "Ordinary Shares, par value US$0.0002 per share",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 1.34,
+      "market_time": "2026-12-07T15:31:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "REGAINED_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": true,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "EX-99.1 2 ea031163801ex99-1.htm PRESS RELEASE, DATED NOVEMBER 10, 2026 Exhibit 99.1 TWG Announces Regaining Compliance with Nasdaq Minimum Bid Price Requirement Lille, Nov. 10, 2026 (GLOBE NEWSWIRE) -- Top Wealth Group Holding Limited (NASDAQ: TWG) (“Top Wealth” or the “Company”), today announced that it received a letter dated November 9, 2026 from the Listing Qualifications Department of The Nasdaq Stock Market LLC (“Nasdaq”) notifying the Company that it has regained compliance with the minimum bid price requirement set forth in Nasdaq Listing Rule 5550(a)(2) for continued listing on the Nasdaq Capital Market.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "MENTIONED_REVIEW",
+      "split_ratio": "1:100",
+      "split_date": null,
+      "split_evidence": "To regain compliance, the Company effected a 1-for-100 share consolidation of its ordinary shares, and its Class A ordinary shares began trading on a post-share consolidation basis on the Nasdaq Capital Market on October 26, 2026. According to the letter, Nasdaq has determined that for the 10 consecutive business days from October 26, 2026 through November 6, 2026, the closing bid price of the Company’s Class A ordinary shares has been at US$1.00 per share or greater.",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1978057/000121390026117766/ea031163801ex99-1.htm",
+      "filing_date": "2026-11-10",
+      "accession": "0001213900-26-117766",
+      "url": "https://www.sec.gov/Archives/edgar/data/1978057/000121390026117766/0001213900-26-117766-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": false,
+      "related_filings": [
+        {
+          "date": "2026-11-10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1978057/000121390026117766/0001213900-26-117766-index.htm",
+          "classifications": [
+            "REGAINED_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/1978057/000121390026111580/0001213900-26-111580-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/1978057/000121390026111492/0001213900-26-111492-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1978057/000121390026117766/ea031163801ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "TWG",
+      "company": "Top Wealth Group Holding Ltd",
+      "exchange": "NASDAQ",
+      "cik": "1978057",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 2.22,
+      "market_time": "2026-12-07T20:59:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "The Reverse Stock Split is primarily intended to increase the per share trading price of the Common Stock in order to maintain compliance with the $1.00 minimum bid price requirement for continued listing on The Nasdaq Global Market under Nasdaq Listing Rule 5450(a)(1).",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "SCHEDULED_REVIEW",
+      "split_ratio": null,
+      "split_date": "2026-12-07",
+      "split_evidence": "The Certificate of Amendment adds a new Section 4.6 to Article IV of the Company’s Amended and Restated Certificate of Incorporation for the Reverse Stock Split. The Certificate of Amendment and the Reverse Stock Split will become effective at 12:01 a.m., Eastern Time, on December 7, 2026 (the “Effective Time”).",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2038439/000173112226001513/e8106_8-ka.htm",
+      "filing_date": "2026-12-03",
+      "accession": "0001731122-26-001513",
+      "url": "https://www.sec.gov/Archives/edgar/data/2038439/000173112226001513/0001731122-26-001513-index.htm",
+      "form": "8-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-12-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/2038439/000173112226001513/0001731122-26-001513-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/2038439/000173112226001513/e8106_8-ka.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "VWAV",
+      "company": "VisionWave Holdings, Inc.",
+      "exchange": "NASDAQ",
+      "cik": "2038439",
+      "security_class": "Common Stock, par value $0.01 per share",
+      "security_verified": true,
+      "followup_complete": true,
+      "market_price": 1.62,
+      "market_time": "2026-12-07T20:59:00Z",
+      "market_stale": false,
+      "price_status": "LAST_SESSION_CLOSE",
+      "required_gain": 0,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    },
+    {
+      "classification": "MANUAL_REVIEW",
+      "deadline": null,
+      "days_remaining": null,
+      "candidate_dates": [],
+      "date_evidence": [],
+      "extension_mentioned": false,
+      "extension_granted": false,
+      "required_price": 1.0,
+      "regained_mentioned": false,
+      "delisting_mentioned": false,
+      "delisting_warning": false,
+      "item_301": false,
+      "evidence": "Although the Company has not yet received any letter from Nasdaq regarding the non-compliance with the requirement to maintain a minimum closing bid price of $1.00 per share (the “Minimum Bid Price Requirement”), as set forth in Nasdaq Listing Rule 5550(a)(2), in 2026 so far, the Company has been closely monitoring the closing bid price of its class A ordinary shares.",
+      "verified": false,
+      "reverse_split_mentioned": true,
+      "reverse_split_status": "SCHEDULED_REVIEW",
+      "split_ratio": null,
+      "split_date": null,
+      "split_evidence": "THE BOARD OF DIRECTORS RECOMMENDS A VOTE “FOR” PROPOSAL 1, TO APPROVE THE SHARE CONSOLIDATION PROPOSAL AS DESCRIBED IN THIS PROPOSAL 1. 7 PROPOSAL 2 FIFTH AMENDED M&A PROPOSAL Proposed Adoption of the Fifth Amended M&A The Board has determined it advisable, subject to the approval of the Share Consolidation, and conditional upon the effectiveness of the Share Consolidation, and is recommending that the shareholders pass a special resolution to (i) approve and adopt the Fifth Amended and Restated Memorandum and Articles of Association of the Company (a copy of which is attached to this proxy statement as Appendix A) (the “Fifth Amended M&A”), to reflect the Share Consolidation, effective upon the Effective Date and to (ii) authorize the Company’s registered office provider to make any necessary filing with the Cayman Registrar in connection with the adoption of the Fifth Amended M&A and authorize the Board to take all further actions and execute all further documents as may be necessary",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1413745/000121390026093576/ea030323501ex99-1.htm",
+      "filing_date": "2026-08-25",
+      "accession": "0001213900-26-093576",
+      "url": "https://www.sec.gov/Archives/edgar/data/1413745/000121390026093576/0001213900-26-093576-index.htm",
+      "form": "6-K",
+      "newer_uncertain_filing": true,
+      "related_filings": [
+        {
+          "date": "2026-08-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1413745/000121390026093576/0001213900-26-093576-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        },
+        {
+          "date": "2026-05-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/1413745/000121390026061040/0001213900-26-061040-index.htm",
+          "classifications": [
+            "MANUAL_REVIEW"
+          ]
+        }
+      ],
+      "split_source_url": "https://www.sec.gov/Archives/edgar/data/1413745/000121390026093576/ea030323501ex99-1.htm",
+      "historical_split_mentioned": true,
+      "historical_extension_mentioned": false,
+      "ticker": "YDKG",
+      "company": "Yueda Digital Holding",
+      "exchange": "NASDAQ",
+      "cik": "1413745",
+      "security_class": "",
+      "security_verified": false,
+      "followup_complete": true,
+      "market_price": 0.7425,
+      "market_time": "2026-11-25T19:10:00Z",
+      "market_stale": true,
+      "price_status": "STALE",
+      "required_gain": 34.68,
+      "market_source": "Alpaca IEX",
+      "review_reasons": [
+        "SECURITY_UNVERIFIED",
+        "PRICE_STALE_OR_MISSING"
+      ],
+      "eligible_for_priority_review": false,
+      "theoretical_split_price": null
+    }
+  ],
+  "test_only": false,
+  "publication_ready": true,
+  "publication_mode": "review_only"
+}
