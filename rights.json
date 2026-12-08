@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "updated": "2026-12-08T09:57:26.985930+00:00",
+  "coverage_complete": false,
+  "verified": false,
+  "source": "SEC recent filings",
+  "stats": {
+    "scanned": 0,
+    "total": 0,
+    "errors": 0
+  },
+  "items": []
+}
