@@ -47,12 +47,27 @@ jobs:
             if len(hits)>=3: break
            return hits
 
+          def parse_entry(e):
+           title=e.title.get_text(strip=True) if e.title else ''
+           category=e.find('category')
+           form=(category.get('term','') if category else '') or title.split(' - ')[0].strip()
+           link=e.find('link',href=True)
+           url=link['href'] if link else ''
+           from urllib.parse import urlsplit
+           path=urlsplit(url).path
+           m=re.search(r'/Archives/edgar/data/(\d+)/',path,re.I)
+           if not m: m=re.search(r'\((\d{1,10})\)',title)
+           return form.strip().upper(),m.group(1).lstrip('0') if m else '',url
           def selftest():
+           for title in ('8-K - Example (123456) (Filer)','8-K - Example (0000123456) (Filer)'):
+            e=BeautifulSoup(f'<entry><title>{title}</title><category term="8-K"/><link href="https://www.sec.gov/Archives/edgar/data/123456/abc-index.htm"/></entry>','xml').entry
+            assert parse_entry(e)==('8-K','123456','https://www.sec.gov/Archives/edgar/data/123456/abc-index.htm')
+           assert parse_entry(BeautifulSoup('<entry><title>6-K - Example (123456)</title></entry>','xml').entry)[:2]==('6-K','123456')
            assert extract('rights','The business combination was approved. Each right will convert into one tenth of a share at closing.')
            assert not extract('rights','The merger was approved. Each warrant may be exercised.')
            assert extract('fda','The FDA assigned a PDUFA target action date of January 12, 2027.')
            assert not extract('fda','The company reported revenue.')
-           print('4 synthetic tests passed')
+           print('7 synthetic tests passed')
           def fetch(url):
            for i in range(3):
             try:
@@ -68,21 +83,23 @@ jobs:
             cik=str(x.get('cik') or '').lstrip('0'); symbol=x.get('ticker') or x.get('symbol')
             if cik and symbol: by.setdefault(cik,[]).append(x)
            # SEC current Atom feed, bounded recent scan; never imply complete coverage.
-           rows=[]; errors=[]; seen=set(); scanned=0
+           rows=[]; errors=[]; seen=set(); scanned=0; received=0; skipped={}; documents=0
+           def skip(reason): skipped[reason]=skipped.get(reason,0)+1
            for start in (0,100,200):
             soup=BeautifulSoup(fetch(f'https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&count=100&start={start}&output=atom'),'xml')
             entries=soup.find_all('entry')
             if not entries: raise RuntimeError('Empty SEC feed')
             for e in entries:
-             title=e.title.get_text(); form=title.split(' - ')[0].strip(); m=re.search(r'\((\d{10})\)',title)
-             if form not in FORMS or not m: continue
-             cik=m.group(1).lstrip('0'); stocks=by.get(cik,[])
-             if not stocks: continue
+             received+=1
+             form,cik,link=parse_entry(e)
+             if form not in FORMS: skip('form'); continue
+             if not cik: skip('missing_cik'); continue
+             stocks=by.get(cik,[])
+             if not stocks: skip('unmatched_cik'); continue
              if kind=='rights': stocks=[x for x in stocks if x.get('security_type')=='RIGHT' or x.get('security_type_candidate')=='RIGHT']
              else: stocks=[x for x in stocks if x.get('security_type_candidate') in ('COMMON_STOCK','ORDINARY_SHARE','ADR_ADS') or x.get('security_type') in ('COMMON_STOCK','ORDINARY_SHARE','ADR_ADS')]
-             if not stocks: continue
-             link=e.find('link',href=True)['href'];
-             if not link.startswith('https://www.sec.gov/Archives/') or link in seen: continue
+             if not stocks: skip('security_type'); continue
+             if not link.startswith('https://www.sec.gov/Archives/') or link in seen: skip('link_or_duplicate'); continue
              seen.add(link)
              try:
               page=BeautifulSoup(fetch(link),'html.parser'); table=page.find('table',class_='tableFile'); docs=[]
@@ -97,13 +114,16 @@ jobs:
               scanned+=1
               for u in docs[:4]:
                text=BeautifulSoup(fetch(u),'html.parser').get_text(' ',strip=True)
+               documents+=1
                for evidence in extract(kind,text):
                 for x in stocks:
                  rows.append({'ticker':x.get('ticker') or x.get('symbol'),'company':x.get('company'),'exchange':x.get('exchange'),'classification':'MANUAL_REVIEW','verified':False,'form':form,'url':u,'evidence':evidence,'filing_updated':e.updated.get_text() if e.updated else None})
              except Exception as ex: errors.append({'url':link,'error':str(ex)[:200]})
+           print(kind, 'received',received,'scanned',scanned,'documents',documents,'skipped',skipped,flush=True)
+           if not scanned or not documents: raise RuntimeError('Zero documents scanned; publication blocked')
            if errors: raise RuntimeError(f'{kind}: {len(errors)} document errors; retaining previous snapshot: {errors[:3]}')
            unique={(r['ticker'],r['url'],r['evidence']):r for r in rows}
-           out={'version':1,'updated':dt.datetime.now(UTC).isoformat(),'coverage_complete':False,'verified':False,'source':'SEC recent filings','stats':{'scanned':scanned,'total':len(unique),'errors':0},'items':list(unique.values())}
+           out={'version':2,'updated':dt.datetime.now(UTC).isoformat(),'coverage_complete':False,'verified':False,'source':'SEC recent filings','stats':{'received':received,'documents':documents,'skipped':skipped,'scanned':scanned,'total':len(unique),'errors':0},'items':list(unique.values())}
            Path(kind+'.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
            print(kind, out['stats'])
           if __name__=='__main__':
@@ -135,6 +155,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for kind in rights fda; do
             if [ -f "/tmp/catalyst-data/$kind.json" ]; then
+              python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["version"]==2 and d["stats"]["scanned"]>0 and d["stats"]["documents"]>0' "/tmp/catalyst-data/$kind.json"
               cp "/tmp/catalyst-data/$kind.json" "$kind.json"
               git add "$kind.json"
             fi
