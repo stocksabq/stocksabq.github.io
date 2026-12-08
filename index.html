@@ -177,7 +177,7 @@ grid-template-columns:repeat(4,minmax(0,1fr))
 
 <nav>
 <a href="./">الرئيسية</a>
-<a href="radar.html">الاندماجات</a>
+<a href="/radar.html">الاندماجات</a>
 <a href="#compliance">الامتثال</a>
 <a href="#rights">الحقوق</a>
 <a href="#fda">FDA</a>
@@ -193,7 +193,7 @@ grid-template-columns:repeat(4,minmax(0,1fr))
 
 <div class="grid">
 
-<a class="card radar-card" href="radar.html">
+<a class="card radar-card" href="/radar.html">
 <div class="icon">🤝</div>
 <h2>الاندماجات</h2>
 <span class="badge">متاح الآن</span>
@@ -204,7 +204,7 @@ grid-template-columns:repeat(4,minmax(0,1fr))
 <a class="card radar-card" href="#compliance">
 <div class="icon">📊</div>
 <h2>الامتثال</h2>
-<span class="badge pending">قيد التطوير</span>
+<span class="badge pending">رصد للمراجعة</span>
 <p>متابعة مهل الامتثال ومتطلبات استمرار الإدراج.</p>
 <span class="tag">فتح القسم ←</span>
 </a>
@@ -228,24 +228,7 @@ grid-template-columns:repeat(4,minmax(0,1fr))
 </div>
 
 <section class="card panel" id="compliance">
-<h2>📊 رادار مهل الامتثال</h2>
-<span class="badge pending">قيد التطوير</span>
-<p>نعمل على تطوير نظام لرصد مهل الامتثال للشركات المدرجة في السوق الأمريكي.</p>
-<p>البيانات التي سيعرضها الرادار:</p>
-<p>
-• رمز السهم<br>
-• سعر التداول<br>
-• الموعد النهائي للامتثال<br>
-• الأيام المتبقية<br>
-• حالة الامتثال<br>
-• التجميع العكسي<br>
-• مصدر الإفصاح الرسمي
-</p>
-<p class="source">
-المصدر المرجعي:
-<a href="https://listingcenter.nasdaq.com/" target="_blank" rel="noopener noreferrer">Nasdaq</a>
-</p>
-<a href="#">العودة للرئيسية ↑</a>
+<h2>📊 رادار مهل الامتثال</h2><div id="complianceResults" aria-live="polite">جاري تحميل البيانات…</div><a href="#">العودة للرئيسية ↑</a>
 </section>
 
 <section class="card panel" id="rights">
@@ -290,9 +273,12 @@ grid-template-columns:repeat(4,minmax(0,1fr))
 
 <section class="card">
 <h2>🔍 البحث عن سهم</h2>
-<p>ابحث عن السهم في بيانات رادار ستوك سبق.</p>
-<input id="symbol" placeholder="رمز السهم مثل BRZE" autocapitalize="characters">
+<p>ابحث بالرمز أو اسم الشركة في دليل الأسهم وبيانات رادار ستوك سبق.</p>
+<input id="symbol" placeholder="رمز السهم أو اسم الشركة مثل AAPL" autocapitalize="characters">
 <button onclick="searchStock()">البحث داخل ستوك سبق</button>
+<button id="refreshData" type="button">تحديث البيانات</button>
+<button id="showFavorites" type="button">★ المفضلة</button>
+<p id="dataStatus" class="source" aria-live="polite"></p>
 <div id="stockResult" aria-live="polite"></div>
 </section>
 
@@ -335,82 +321,56 @@ STOCKSABQ © 2026<br><br>
 
 <script>
 
-async function searchStock(){
-
-const symbol=document.getElementById('symbol').value.trim().toUpperCase();
+let compliance=[], complianceMeta=null, directory=[], radar=[], states={}, loading=null, favorites=new Set();
+try { favorites=new Set(JSON.parse(localStorage.getItem('stocksabq-favorites')||'[]')); } catch(e) {}
 const result=document.getElementById('stockResult');
-
-result.replaceChildren();
-
-if(!/^[A-Z0-9.-]{1,15}$/.test(symbol)){
-result.textContent='أدخل رمز السهم الصحيح.';
-return;
+const ticker=x=>String(x.ticker||x.symbol||'').toUpperCase();
+function element(tag,text,parent){const n=document.createElement(tag);n.textContent=text;parent.appendChild(n);return n;}
+async function loadData(force=false){
+ if(loading)return loading;
+ if(!force&&states.directory==='ok'&&states.radar==='ok'&&states.compliance==='ok')return;
+ loading=(async()=>{
+ const status=document.getElementById('dataStatus');status.textContent='جاري تحميل البيانات…';
+ await Promise.all([['directory','stocks-directory.json'],['radar','radar.json'],['compliance','compliance.json']].map(async ([key,file])=>{
+ try {const response=await fetch('/'+file+'?t='+Date.now());if(!response.ok)throw Error('HTTP '+response.status);const d=await response.json();if(!Array.isArray(d.items)||d.test_only===true)throw Error('invalid data');
+ if(key==='radar'&&(d.publication_ready===false||d.stats?.publication_ready===false))throw Error('not published');
+ if(key==='compliance'){if(d.version!==4||d.radar!=='compliance'||d.publication_ready!==true||d.test_only!==false||d.manual_verification_required!==true||typeof d.coverage_partial!=='boolean'||!d.items.every(x=>x.verified===false))throw Error('invalid compliance');compliance=d.items;complianceMeta=d;}else if(key==='directory')directory=d.items;else radar=d.items;states[key]='ok';
+ }catch(e){states[key]='error';if(key==='compliance'){compliance=[];complianceMeta=null;}else if(key==='directory')directory=[];else radar=[];}
+ }));
+ status.textContent=(states.directory==='ok'?'الدليل: '+directory.length.toLocaleString('en-US'):'تعذر تحميل الدليل')+' | '+(states.radar==='ok'?'الرادار: '+radar.length:'تعذر تحميل الرادار')+' | '+(states.compliance==='ok'?'الامتثال: '+compliance.length:'الامتثال غير متاح');renderCompliance();
+ })();try{await loading;}finally{loading=null;}
 }
-
-result.textContent='جاري البحث...';
-
-try{
-
-const response=await fetch('radar.json?t='+Date.now());
-
-if(!response.ok){
-throw new Error('Data unavailable');
+const splitLabels={NOT_MENTIONED:'لم يرد ذكر التجميع في الإفصاحات المفحوصة',MENTIONED_REVIEW:'ذُكر التجميع ويحتاج إلى مراجعة',SCHEDULED_REVIEW:'تجميع مجدول للمراجعة',EFFECTIVE_REVIEW:'تنفيذ التجميع للمراجعة',CANCELLED_REVIEW:'إلغاء التجميع للمراجعة',CONFLICT_REVIEW:'تعارض في معلومات التجميع'};
+function renderComplianceRows(parent,rows){
+ if(states.compliance!=='ok'){element('p','بيانات الامتثال غير متاحة؛ لا يعني ذلك عدم وجود مهل.',parent);return;}
+ element('p','نتائج مرشحة للمراجعة وليست مؤكدة. '+(complianceMeta.coverage_partial?'التغطية غير مكتملة.':'لم يبلغ المحرك عن نقص في التغطية.')+' آخر تحديث: '+(complianceMeta.updated||'غير متاح'),parent);
+ if(!rows.length)element('p','لا توجد نتائج مطابقة في البيانات المنشورة.',parent);
+ const labels={DEADLINE_CANDIDATE:'مهلة قريبة مرشحة',LATER_DEADLINE:'مهلة لاحقة',EXPIRED_REVIEW:'مهلة منتهية للمراجعة',REGAINED_REVIEW:'استعادة امتثال للمراجعة',DELISTING_REVIEW:'شطب للمراجعة',MANUAL_REVIEW:'مراجعة يدوية'};
+ for(const x of rows){const c=element('div','',parent);c.className='stock-row';element('h2',ticker(x)+' — '+(x.company||''),c);
+ for(const [k,v] of [['الحالة',labels[x.classification]||'مراجعة'],['المهلة المرصودة',x.deadline],['السعر المطلوب',x.required_price==null?null:'$'+x.required_price],['تمديد المهلة',x.extension_granted===true?'ورد منح تمديد — للمراجعة':x.extension_mentioned===true?'ورد ذكر تمديد — للمراجعة':'لم يرصد تمديد'],['تحذير الشطب',x.delisting_warning===true?'ورد تحذير في الإفصاح':'لم يرصد تحذير'],['الأيام المتبقية وقت الفحص',x.days_remaining],['السعر وقت الفحص',x.market_price==null?null:'$'+x.market_price],['وقت السعر',x.market_time],['حالة السعر',x.market_stale===false?'غير مصنف قديمًا وقت الفحص':'قديم أو مفقود'],['التجميع (للمراجعة)',splitLabels[x.reverse_split_status]||'غير مؤكد'],['النسبة',x.split_ratio],['تاريخ التجميع',x.split_date]])element('p',k+': '+(v??'غير متاح'),c);
+ const details=element('details','',c);element('summary','عرض نص الدليل الأصلي داخل الموقع',details);element('p',x.evidence||'لا يوجد نص دليل متاح.',details);if(x.split_evidence)element('p',x.split_evidence,details);try{const u=new URL(x.evidence_url||x.url);if(u.protocol==='https:'&&['www.sec.gov','sec.gov'].includes(u.hostname)){const a=element('a','الإفصاح الرسمي SEC',c);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch(e){}
+ }
 }
-
-const data=await response.json();
-
-const matches=(data.items||[]).filter(
-item=>String(item.ticker||'').toUpperCase()===symbol
-);
-
-result.replaceChildren();
-
-if(!matches.length){
-result.textContent='السهم غير موجود في بيانات رادار الاندماجات الحالية.';
-return;
+function renderCompliance(){const p=document.getElementById('complianceResults');p.replaceChildren();renderComplianceRows(p,compliance);}
+function showStock(symbol){
+ result.replaceChildren();const d=directory.find(x=>ticker(x)===symbol);const rows=radar.filter(x=>ticker(x)===symbol);const base=d||rows[0]||compliance.find(x=>ticker(x)===symbol);if(!base){element('p','لا توجد بيانات متاحة لهذا الرمز.',result);return;}
+ element('h2',symbol+' — '+(base.company||''),result);element('p','البورصة: '+(base.exchange||'غير متاحة'),result);
+ const star=element('button',favorites.has(symbol)?'★ إزالة من المفضلة':'☆ إضافة للمفضلة',result);star.onclick=()=>{if(favorites.has(symbol))favorites.delete(symbol);else favorites.add(symbol);try{localStorage.setItem('stocksabq-favorites',JSON.stringify([...favorites]));}catch(e){}showStock(symbol);};
+ element('h2','الاندماجات والاستحواذات',result);
+ if(!rows.length)element('p',states.radar==='ok'?'لا يوجد إفصاح مطابق في الرادار الحالي.':'بيانات الرادار غير متاحة.',result);
+ for(const item of rows){const card=element('div','',result);card.className='stock-row';
+ for(const [label,value] of [['سعر السوق',item.market_price==null?null:'$'+item.market_price],['وقت السعر',item.market_time],['حالة السعر',item.market_stale===false?'حديث وفق معيار الرادار':'قديم أو غير مؤكد'],['سعر العرض المرشح',item.candidate_offer==null?null:'$'+item.candidate_offer],['الفجوة المحتملة',item.market_stale===false&&item.gap!=null?item.gap+'%':null],['موعد التصويت',item.vote_date],['موعد الإغلاق',item.closing_date]])element('p',label+': '+(value??'غير متاح'),card);
+ element('p','العرض يحتاج إلى مراجعة الإفصاح؛ لا يمثل فرصة مؤكدة.',card);
+ if(item.evidence)element('p',String(item.evidence),card);
+ try{const u=new URL(item.url);if(u.protocol==='https:'&&(u.hostname==='www.sec.gov'||u.hostname==='sec.gov')){const link=element('a','الإفصاح الرسمي SEC',card);link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';}}catch(e){}
+ }
+ element('h2','الامتثال',result);renderComplianceRows(result,compliance.filter(x=>ticker(x)===symbol));element('p','حقوق SPAC ومحفزات FDA: لا تتوفر بيانات مرتبطة بهذا البحث حاليًا.',result);
 }
-
-matches.forEach(item=>{
-
-const card=document.createElement('div');
-card.className='stock-row';
-
-const title=document.createElement('h2');
-title.textContent=item.ticker+' — '+(item.company||'');
-card.appendChild(title);
-
-function addLine(label,value){
-const p=document.createElement('p');
-p.textContent=label+value;
-card.appendChild(p);
-}
-
-addLine('سعر السوق: $',item.market_price??'غير متاح');
-
-addLine('سعر العرض المرشح: ',item.candidate_offer==null?'غير متاح':'$'+item.candidate_offer);
-
-addLine('الفجوة المحتملة: ',item.gap==null?'غير متاحة':item.gap+'%');
-
-addLine('درجة الدليل: ',item.confidence_score==null?'غير متاحة':item.confidence_score+'/100');
-
-addLine('حالة السعر: ',item.market_stale===false?'حديث وفق معيار الرادار':'قديم أو غير مؤكد');
-
-addLine('التحقق: ','تحتاج الصفقة إلى مراجعة');
-
-const link=document.createElement('a');
-link.href='radar.html';
-link.textContent='عرض رادار الاندماجات';
-card.appendChild(link);
-
-result.appendChild(card);
-
-});
-
-}catch(error){
-result.textContent='تعذر تحميل بيانات الرادار. حاول مرة أخرى.';
-}
-
-}
+async function searchStock(){const q=document.getElementById('symbol').value.trim().toUpperCase();result.replaceChildren();if(!q){element('p','أدخل رمز السهم أو اسم الشركة.',result);return;}await loadData();const all=new Map();for(const x of [...compliance,...radar,...directory])if(ticker(x))all.set(ticker(x),x);if(all.has(q)){showStock(q);return;}const matches=[...all.values()].filter(x=>ticker(x).includes(q)||String(x.company||'').toUpperCase().includes(q)).sort((a,b)=>Number(ticker(b).startsWith(q))-Number(ticker(a).startsWith(q))).slice(0,40);if(!matches.length)element('p','لا توجد نتائج في البيانات المتاحة.',result);for(const x of matches){const b=element('button',ticker(x)+' — '+(x.company||''),result);b.onclick=()=>showStock(ticker(x));}}
+document.getElementById('symbol').addEventListener('keydown',e=>{if(e.key==='Enter')searchStock();});
+document.getElementById('refreshData').onclick=async()=>{await loadData(true);if(document.getElementById('symbol').value.trim())searchStock();};
+document.getElementById('showFavorites').onclick=async()=>{await loadData();result.replaceChildren();element('h2','المفضلة',result);if(!favorites.size)element('p','لا توجد أسهم مفضلة بعد.',result);for(const symbol of favorites){const b=element('button',symbol,result);b.onclick=()=>showStock(symbol);}};
+loadData();
 
 function calculate(){
 
