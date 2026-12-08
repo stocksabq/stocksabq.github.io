@@ -1,0 +1,73 @@
+name: Update StockSabq Compliance
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: stocksabq-compliance-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        ref: main
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+    - name: Install tools
+      run: pip install requests beautifulsoup4 python-dateutil lxml 'exchange-calendars>=4.8,<5'
+        pyyaml
+    - name: Run existing V4 engine
+      env:
+        SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        ALPACA_KEY: ${{ secrets.ALPACA_API_KEY }}
+        ALPACA_SECRET: ${{ secrets.ALPACA_SECRET_KEY }}
+      run: |
+        python - <<'PYCODE'
+        import yaml, subprocess, os
+        from pathlib import Path
+        s=yaml.safe_load(Path('.github/workflows/test-compliance-v4.yml').read_text())
+        step=next(x for x in s['jobs']['test']['steps'] if x.get('name')=='StockSabq Compliance V4 engine')
+        subprocess.run(['bash','-e','-o','pipefail','-c',step['run']],check=True,env={**os.environ,'SELF_TEST_ONLY':'0'})
+        PYCODE
+    - name: Validate review-only data
+      run: |
+        python - <<'PYCODE'
+        import json, math
+        from pathlib import Path
+        from datetime import datetime, timezone
+        from urllib.parse import urlparse
+        def validate(d):
+            assert d['version']==4 and d['radar']=='compliance'
+            assert d['manual_verification_required'] is True
+            assert isinstance(d['coverage_partial'],bool) and isinstance(d['items'],list)
+            s=d['statistics']
+            assert s['synthetic_tests']==29 and s['listed_companies']>0
+            assert s.get('search_pages',0)>0 and s.get('recent_feeds',0)==2
+            assert s['compliance_candidates']==len(d['items'])
+            assert abs((datetime.now(timezone.utc)-datetime.fromisoformat(d['updated'])).total_seconds())<7200
+            for r in d['items']:
+                assert r['verified'] is False and r['exchange'] in {'NASDAQ','NYSE','NYSE AMERICAN'}
+                assert r['ticker'] and urlparse(r['url']).scheme=='https' and urlparse(r['url']).hostname in {'www.sec.gov','sec.gov'}
+                p=r['market_price']; assert p is None or (math.isfinite(p) and p>0)
+            return dict(d,test_only=False,publication_ready=True,publication_mode='review_only')
+        if __name__=='__main__':
+            d=validate(json.loads(Path('compliance-v4-test.json').read_text()))
+            Path('compliance.json').write_text(json.dumps(d,ensure_ascii=False,indent=2))
+        PYCODE
+    - name: Publish compliance only
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add compliance.json
+        if git diff --cached --quiet; then exit 0; fi
+        git commit -m "Update compliance review data"
+        for attempt in 1 2 3; do
+          git pull --rebase origin main
+          if git push origin HEAD:main; then exit 0; fi
+          sleep 5
+        done
+        exit 1
