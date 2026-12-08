@@ -1,54 +1,43 @@
 {
   "version": 2,
-  "updated": "2026-12-08T12:52:03.340967+00:00",
+  "updated": "2026-12-08T14:50:07.618272+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 115,
+    "documents": 161,
     "skipped": {
-      "unmatched_cik": 4,
-      "form": 231,
-      "security_type": 5
+      "form": 195,
+      "unmatched_cik": 17,
+      "security_type": 6
     },
-    "scanned": 60,
-    "total": 3,
+    "scanned": 82,
+    "total": 2,
     "errors": 0
   },
   "items": [
     {
-      "ticker": "IMRN",
-      "company": "Immuron Limited - American Depositary Shares",
+      "ticker": "GOSS",
+      "company": "Gossamer Bio, Inc. - Common Stock",
       "exchange": "NASDAQ",
       "classification": "MANUAL_REVIEW",
       "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1660046/000121390026127427/ea031477001ex99-1.htm",
-      "evidence": "enue $5.8m Up 10% United States Sales Revenue $1.8m Up 7% Up 13% in $USD Gross Profit Margin 64.5% 0.9% decline1 Net Profit $(3.8)m $1.4m improvement Cash $9.0m $6.2m2 improvement FY26 Financial Achievements 1. Gross Profit Margin was slightly lower due to sales mx with a higher percentage of sales coming from Australia which has a lower margin than the United States 2. $3.0 million was held in Term Deposits on 30 June 2025 (30 June 2026: Nil) 4 FDA approval IMM-529 IND Travelan® n=851 trial completed New U.S. Department of Defense subaward New product launch in Australia Strategic reset aimed at profitability and reduced cash burn Engaged Pullan Consulting to support partnering IMM-529 FY26 Clinical Achievements and Operational Highlights 5 Immuron strategic reset provides clearer path to profitability Immuron has taken a strategic decision to partner clinical assets IMM-124E and IMM-529 for development and commercialization. • IMM-124E is eligible for an end of Phase 2 meeting with the U.S. FDA (indication: traveler's diarrhea) • Lumanity1 peak U.S. sales estimate of US$102 million • IMM-529 h",
-      "filing_updated": "2026-12-07T21:33:11-05:00"
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1728117/000172811726000132/goss-20261207.htm",
+      "evidence": "d therein, the Company issued (i) pre-funded warrants (the “Second Closing Pre-Funded Warrants”) exercisable for an aggregate of 11,936,840 shares of the Company’s Common Stock, par value $0.0001 per share (“Common Stock), at a purchase price of $10.4718 per Second Closing Pre-Funded Warrant (representing a per share price of Common Stock of $10.4798 less the exercise price of $0.008 per Second Closing Pre-Funded Warrant) and (ii) warrants (the “FDA Approval Warrants”) exercisable for an aggregate of 6,684,509 shares of Common Stock (based on a per share price of Common Stock of $14.96), or, in lieu thereof, pre-funded warrants. The aggregate gross proceeds to the Company in the Second Closing were approximately $125.0 million, before deducting placement agent fees and offering expenses and assuming no exercise of the FDA Approval Warrants. The disclosures set forth under Items 1.01 and 3.02 of the Company’s Current Report on Form 8-K filed on August 21, 2026, including with respect to the terms of the securities and the exemption from registration under the Securities Act of 1933, as amended, a",
+      "filing_updated": "2026-12-08T08:02:39-05:00"
     },
     {
-      "ticker": "IMRN",
-      "company": "Immuron Limited - American Depositary Shares",
+      "ticker": "GOSS",
+      "company": "Gossamer Bio, Inc. - Common Stock",
       "exchange": "NASDAQ",
       "classification": "MANUAL_REVIEW",
       "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1660046/000121390026127427/ea031477001ex99-1.htm",
-      "evidence": "se 2 clinical study 7 IMM-529 Deal Potential Year Licensor / Asset Owner Licensee / Acquirer Licensed Asset Financial terms (public) Stage at deal Status update (as of March 2026) 2024 Seres Therapeutics Nestlé Health Science VOWST (SER-109) business (oral microbiota spores) Asset sale signed Aug 2024 (public reporting indicates deal structure included upfront and additional payments; exact totals vary by source and filings). (BioSpace) Marketed FDA approved (Apr 2023) and commercialized by Nestlé Health Science; global rights consolidated under Nestlé via the 2024 transaction. (U.S. Food and Drug Administration) 2023 Destiny Pharma Sebela Pharmaceuticals NTCD-M3 (non toxigenic C. difficile strain, live biotherapeutic) Upfront $1M; up to $570M milestones (incl. $19M development and up to $550M sales) plus royalties. (FT Markets) Phase 3 ready Phase 3 preparation continues, including work on a more patient friendly capsule formulation and regulatory alignment on Phase 3 design. (AMR Bio) 2021 Seres Therapeutics Nestlé Health Science SER-109 (later VOWST) $175M upfront; $125M on FDA approval; up t",
-      "filing_updated": "2026-12-07T21:33:11-05:00"
-    },
-    {
-      "ticker": "IMRN",
-      "company": "Immuron Limited - American Depositary Shares",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1660046/000121390026127427/ea031477001ex99-1.htm",
-      "evidence": "ela Pharmaceuticals NTCD-M3 (non toxigenic C. difficile strain, live biotherapeutic) Upfront $1M; up to $570M milestones (incl. $19M development and up to $550M sales) plus royalties. (FT Markets) Phase 3 ready Phase 3 preparation continues, including work on a more patient friendly capsule formulation and regulatory alignment on Phase 3 design. (AMR Bio) 2021 Seres Therapeutics Nestlé Health Science SER-109 (later VOWST) $175M upfront; $125M on FDA approval; up to $225M sales milestones; profit share structure. (Business Wire) Phase 3 Became FDA approved Apr 2023; subsequently commercialized and later moved into the 2024 asset sale to Nestlé (row above). (U.S. Food and Drug Administration) 2018 Rebiotix Ferring Pharmaceuticals RBX2660 (later REBYOTA), microbiota suspension Acquisition (terms not fully disclosed publicly). (Ferring Global) Phase 3 FDA approved Nov 2022 for prevention of recurrent CDI; marketed as REBYOTA. (Ferring Global) 2017 Summit Therapeutics Eurofarma Ridinilazole (small molecule antibiotic) $2.5M upfront; up to $25M milestones plus royalties. (BioSpace) Phase 2/3 Phase 3 p",
-      "filing_updated": "2026-12-07T21:33:11-05:00"
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1728117/000172811726000132/goss-20261207.htm",
+      "evidence": "$0.008 per Second Closing Pre-Funded Warrant) and (ii) warrants (the “FDA Approval Warrants”) exercisable for an aggregate of 6,684,509 shares of Common Stock (based on a per share price of Common Stock of $14.96), or, in lieu thereof, pre-funded warrants. The aggregate gross proceeds to the Company in the Second Closing were approximately $125.0 million, before deducting placement agent fees and offering expenses and assuming no exercise of the FDA Approval Warrants. The disclosures set forth under Items 1.01 and 3.02 of the Company’s Current Report on Form 8-K filed on August 21, 2026, including with respect to the terms of the securities and the exemption from registration under the Securities Act of 1933, as amended, are incorporated herein by reference. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. GOSSAMER BIO, INC. Date: December 8, 2026 By: /s/ Bryan Giraudo Bryan Giraudo Chief Financial Officer and Chief Operating Officer",
+      "filing_updated": "2026-12-08T08:02:39-05:00"
     }
   ]
 }
