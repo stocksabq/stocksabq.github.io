@@ -1,43 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-08T14:50:07.618272+00:00",
+  "updated": "2026-12-08T16:48:24.145452+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 161,
+    "documents": 8,
     "skipped": {
-      "form": 195,
-      "unmatched_cik": 17,
-      "security_type": 6
+      "form": 285,
+      "unmatched_cik": 6,
+      "security_type": 4
     },
-    "scanned": 82,
-    "total": 2,
+    "scanned": 5,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "GOSS",
-      "company": "Gossamer Bio, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1728117/000172811726000132/goss-20261207.htm",
-      "evidence": "d therein, the Company issued (i) pre-funded warrants (the “Second Closing Pre-Funded Warrants”) exercisable for an aggregate of 11,936,840 shares of the Company’s Common Stock, par value $0.0001 per share (“Common Stock), at a purchase price of $10.4718 per Second Closing Pre-Funded Warrant (representing a per share price of Common Stock of $10.4798 less the exercise price of $0.008 per Second Closing Pre-Funded Warrant) and (ii) warrants (the “FDA Approval Warrants”) exercisable for an aggregate of 6,684,509 shares of Common Stock (based on a per share price of Common Stock of $14.96), or, in lieu thereof, pre-funded warrants. The aggregate gross proceeds to the Company in the Second Closing were approximately $125.0 million, before deducting placement agent fees and offering expenses and assuming no exercise of the FDA Approval Warrants. The disclosures set forth under Items 1.01 and 3.02 of the Company’s Current Report on Form 8-K filed on August 21, 2026, including with respect to the terms of the securities and the exemption from registration under the Securities Act of 1933, as amended, a",
-      "filing_updated": "2026-12-08T08:02:39-05:00"
-    },
-    {
-      "ticker": "GOSS",
-      "company": "Gossamer Bio, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1728117/000172811726000132/goss-20261207.htm",
-      "evidence": "$0.008 per Second Closing Pre-Funded Warrant) and (ii) warrants (the “FDA Approval Warrants”) exercisable for an aggregate of 6,684,509 shares of Common Stock (based on a per share price of Common Stock of $14.96), or, in lieu thereof, pre-funded warrants. The aggregate gross proceeds to the Company in the Second Closing were approximately $125.0 million, before deducting placement agent fees and offering expenses and assuming no exercise of the FDA Approval Warrants. The disclosures set forth under Items 1.01 and 3.02 of the Company’s Current Report on Form 8-K filed on August 21, 2026, including with respect to the terms of the securities and the exemption from registration under the Securities Act of 1933, as amended, are incorporated herein by reference. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. GOSSAMER BIO, INC. Date: December 8, 2026 By: /s/ Bryan Giraudo Bryan Giraudo Chief Financial Officer and Chief Operating Officer",
-      "filing_updated": "2026-12-08T08:02:39-05:00"
-    }
-  ]
+  "items": []
 }
