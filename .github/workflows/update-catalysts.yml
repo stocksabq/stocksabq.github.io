@@ -1,0 +1,148 @@
+name: Update StockSabq Catalysts
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: stocksabq-catalysts
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [rights, fda]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 lxml
+      - name: Scan SEC and validate
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          set -euo pipefail
+          test -n "$SEC_CONTACT"
+          cat > /tmp/catalysts.py <<'PYTHON'
+          import os,json,re,time,datetime as dt,urllib.request,concurrent.futures
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          UTC=dt.timezone.utc
+          FORMS={'8-K','6-K','DEFM14A','S-4','S-4/A','F-4','F-4/A','425'}
+          PAT={'rights':re.compile(r'\b(?:business combination|merger)\b',re.I),'fda':re.compile(r'\b(?:PDUFA|Prescription Drug User Fee Act|FDA approval|FDA approved|complete response letter|FDA action date)\b',re.I)}
+          RIGHT=re.compile(r'\b(?:right to receive|each right|rights will convert|rights entitle)\b',re.I)
+          STATUS=re.compile(r'\b(?:approved|closing|close|completed|terminated|termination|consummation)\b',re.I)
+          def extract(kind,text):
+           text=' '.join(text.split()); hits=[]
+           for m in PAT[kind].finditer(text):
+            s=text[max(0,m.start()-450):m.end()+650]
+            if kind=='rights' and not (RIGHT.search(s) and STATUS.search(s)): continue
+            if s not in hits: hits.append(s)
+            if len(hits)>=3: break
+           return hits
+
+          def selftest():
+           assert extract('rights','The business combination was approved. Each right will convert into one tenth of a share at closing.')
+           assert not extract('rights','The merger was approved. Each warrant may be exercised.')
+           assert extract('fda','The FDA assigned a PDUFA target action date of January 12, 2027.')
+           assert not extract('fda','The company reported revenue.')
+           print('4 synthetic tests passed')
+          def fetch(url):
+           for i in range(3):
+            try:
+             time.sleep(.25)
+             with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':os.environ['SEC_CONTACT'],'Accept-Encoding':'identity'}),timeout=35) as r: return r.read()
+            except Exception:
+             if i==2: raise
+             time.sleep(2**i)
+          def run(kind):
+           directory=json.loads(Path('stocks-directory.json').read_text())['items']; by={}
+           for x in directory:
+            if str(x.get('exchange','')).upper() not in {'NASDAQ','NYSE','NYSE AMERICAN'}: continue
+            cik=str(x.get('cik') or '').lstrip('0'); symbol=x.get('ticker') or x.get('symbol')
+            if cik and symbol: by.setdefault(cik,[]).append(x)
+           # SEC current Atom feed, bounded recent scan; never imply complete coverage.
+           rows=[]; errors=[]; seen=set(); scanned=0
+           for start in (0,100,200):
+            soup=BeautifulSoup(fetch(f'https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&count=100&start={start}&output=atom'),'xml')
+            entries=soup.find_all('entry')
+            if not entries: raise RuntimeError('Empty SEC feed')
+            for e in entries:
+             title=e.title.get_text(); form=title.split(' - ')[0].strip(); m=re.search(r'\((\d{10})\)',title)
+             if form not in FORMS or not m: continue
+             cik=m.group(1).lstrip('0'); stocks=by.get(cik,[])
+             if not stocks: continue
+             if kind=='rights': stocks=[x for x in stocks if x.get('security_type')=='RIGHT' or x.get('security_type_candidate')=='RIGHT']
+             else: stocks=[x for x in stocks if x.get('security_type_candidate') in ('COMMON_STOCK','ORDINARY_SHARE','ADR_ADS') or x.get('security_type') in ('COMMON_STOCK','ORDINARY_SHARE','ADR_ADS')]
+             if not stocks: continue
+             link=e.find('link',href=True)['href'];
+             if not link.startswith('https://www.sec.gov/Archives/') or link in seen: continue
+             seen.add(link)
+             try:
+              page=BeautifulSoup(fetch(link),'html.parser'); table=page.find('table',class_='tableFile'); docs=[]
+              if table:
+               for tr in table.find_all('tr'):
+                cells=tr.find_all('td'); a=tr.find('a',href=True)
+                if len(cells)>=4 and a and (cells[3].get_text(strip=True) in FORMS or cells[3].get_text(strip=True).startswith('EX-99')):
+                 from urllib.parse import urljoin
+                 u=urljoin(link,a['href']); u=u.replace('/ix?doc=','');
+                 if u.startswith('https://www.sec.gov/Archives/') and u.endswith(('.htm','.html','.txt')): docs.append(u)
+              if not docs: raise RuntimeError('No supported document')
+              scanned+=1
+              for u in docs[:4]:
+               text=BeautifulSoup(fetch(u),'html.parser').get_text(' ',strip=True)
+               for evidence in extract(kind,text):
+                for x in stocks:
+                 rows.append({'ticker':x.get('ticker') or x.get('symbol'),'company':x.get('company'),'exchange':x.get('exchange'),'classification':'MANUAL_REVIEW','verified':False,'form':form,'url':u,'evidence':evidence,'filing_updated':e.updated.get_text() if e.updated else None})
+             except Exception as ex: errors.append({'url':link,'error':str(ex)[:200]})
+           if errors: raise RuntimeError(f'{kind}: {len(errors)} document errors; retaining previous snapshot: {errors[:3]}')
+           unique={(r['ticker'],r['url'],r['evidence']):r for r in rows}
+           out={'version':1,'updated':dt.datetime.now(UTC).isoformat(),'coverage_complete':False,'verified':False,'source':'SEC recent filings','stats':{'scanned':scanned,'total':len(unique),'errors':0},'items':list(unique.values())}
+           Path(kind+'.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+           print(kind, out['stats'])
+          if __name__=='__main__':
+           import sys
+           selftest()
+           if len(sys.argv)>1: run(sys.argv[1])
+          PYTHON
+          python /tmp/catalysts.py "$KIND"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.kind }}-data
+          path: ${{ matrix.kind }}.json
+          if-no-files-found: error
+  publish:
+    needs: scan
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-data'
+          path: /tmp/catalyst-data
+          merge-multiple: true
+      - name: Publish successful snapshots only
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for kind in rights fda; do
+            if [ -f "/tmp/catalyst-data/$kind.json" ]; then
+              cp "/tmp/catalyst-data/$kind.json" "$kind.json"
+              git add "$kind.json"
+            fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update StockSabq catalyst snapshots'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
