@@ -1,20 +1,32 @@
 {
   "version": 2,
-  "updated": "2026-12-09T11:27:12.622129+00:00",
+  "updated": "2026-12-09T13:08:06.651932+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 22,
+    "documents": 86,
     "skipped": {
-      "form": 273,
-      "security_type": 8,
-      "unmatched_cik": 4
+      "form": 230,
+      "unmatched_cik": 9,
+      "security_type": 14
     },
-    "scanned": 15,
-    "total": 0,
+    "scanned": 47,
+    "total": 1,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "ALDX",
+      "company": "Aldeyra Therapeutics, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341235/000119312526491550/aldx-20261207.htm",
+      "evidence": "tion (FDA) in connection with the Formal Dispute Resolution Request (FDRR), submitted by Aldeyra on October 26, 2026, appealing the FDA’s decision not to approve the New Drug Application of reproxalap for the treatment of dry eye disease. Per the FDA’s information request, further information is required for the Office of New Drugs (OND) to render a decision on the FDRR. On December 8, 2026, Aldeyra responded to the information request. Based on Prescription Drug User Fee Act timelines for FDRRs, the OND should respond to the FDRR within 30 days of receipt of Aldeyra's response. Pending any further interim responses, including further information requests, Aldeyra expects OND to render a decision on the FDRR by approximately January 7, 2027. Forward-Looking Statements This Current Report on Form 8-K contains forward-looking statements. Any statements about Aldeyra’s expectations, beliefs, plans, predictions, forecasts, objectives, assumptions, or future events or performance are not historical facts and may be forward-looking. These statements are often, but not always, made through the use of words or phrases su",
+      "filing_updated": "2026-12-09T07:03:56-05:00"
+    }
+  ]
 }
