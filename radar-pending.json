@@ -2087,44 +2087,12 @@
     "price_state": "STALE"
   },
   {
-    "ticker": "RPID",
-    "company": "RAPID MICRO BIOSYSTEMS, INC.",
-    "exchange": "Nasdaq",
-    "type": "SC TO-T/A",
-    "url": "https://www.sec.gov/Archives/edgar/data/1380106/000119312526487737/0001193125-26-487737-index.htm",
-    "date": "2026-12-04T08:01:10-05:00"
-  },
-  {
-    "ticker": "ENS",
-    "company": "EnerSys",
-    "exchange": "NYSE",
-    "type": "SC TO-T/A",
-    "url": "https://www.sec.gov/Archives/edgar/data/1289308/000119312526487689/0001193125-26-487689-index.htm",
-    "date": "2026-12-04T07:02:40-05:00"
-  },
-  {
-    "ticker": "RPID",
-    "company": "RAPID MICRO BIOSYSTEMS, INC.",
-    "exchange": "Nasdaq",
-    "type": "SC 14D9/A",
-    "url": "https://www.sec.gov/Archives/edgar/data/1380106/000110465926134616/0001104659-26-134616-index.htm",
-    "date": "2026-12-04T09:00:40-05:00"
-  },
-  {
     "ticker": "CHRW",
     "company": "C. H. ROBINSON WORLDWIDE, INC.",
     "exchange": "Nasdaq",
     "type": "S-4/A",
     "url": "https://www.sec.gov/Archives/edgar/data/1043277/000114036126047296/0001140361-26-047296-index.htm",
     "date": "2026-12-08T08:26:27-05:00"
-  },
-  {
-    "ticker": "HWC",
-    "company": "HANCOCK WHITNEY CORP",
-    "exchange": "Nasdaq",
-    "type": "S-4",
-    "url": "https://www.sec.gov/Archives/edgar/data/750577/000114036126047061/0001140361-26-047061-index.htm",
-    "date": "2026-12-04T17:22:20-05:00"
   },
   {
     "ticker": "SUNE",
