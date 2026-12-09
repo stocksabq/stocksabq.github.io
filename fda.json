@@ -1,32 +1,42 @@
 {
   "version": 2,
-  "updated": "2026-12-09T13:08:06.651932+00:00",
+  "updated": "2026-12-09T15:25:24.383192+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 86,
+    "documents": 25,
     "skipped": {
-      "form": 230,
-      "unmatched_cik": 9,
-      "security_type": 14
+      "form": 284,
+      "security_type": 1
     },
-    "scanned": 47,
-    "total": 1,
+    "scanned": 15,
+    "total": 2,
     "errors": 0
   },
   "items": [
     {
-      "ticker": "ALDX",
-      "company": "Aldeyra Therapeutics, Inc. - Common Stock",
+      "ticker": "OKYO",
+      "company": "OKYO Pharma Limited - Ordinary Shares",
       "exchange": "NASDAQ",
       "classification": "MANUAL_REVIEW",
       "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1341235/000119312526491550/aldx-20261207.htm",
-      "evidence": "tion (FDA) in connection with the Formal Dispute Resolution Request (FDRR), submitted by Aldeyra on October 26, 2026, appealing the FDA’s decision not to approve the New Drug Application of reproxalap for the treatment of dry eye disease. Per the FDA’s information request, further information is required for the Office of New Drugs (OND) to render a decision on the FDRR. On December 8, 2026, Aldeyra responded to the information request. Based on Prescription Drug User Fee Act timelines for FDRRs, the OND should respond to the FDRR within 30 days of receipt of Aldeyra's response. Pending any further interim responses, including further information requests, Aldeyra expects OND to render a decision on the FDRR by approximately January 7, 2027. Forward-Looking Statements This Current Report on Form 8-K contains forward-looking statements. Any statements about Aldeyra’s expectations, beliefs, plans, predictions, forecasts, objectives, assumptions, or future events or performance are not historical facts and may be forward-looking. These statements are often, but not always, made through the use of words or phrases su",
-      "filing_updated": "2026-12-09T07:03:56-05:00"
+      "form": "6-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1849296/000149315226055954/ex99-1.htm",
+      "evidence": "cutive Officer and Director of Callisto Pharmaceuticals, Inc. from May 2003 until January 2013. 8 Notice of OKYO Pharma Limited AGM 2026 Prior to his involvement with Callisto and Synergy, Dr Jacob was at Monsanto/G.D. Searle, where he was Director of Glycobiology and a Monsanto Science Fellow, specialising in the field of Glycobiology and drug discovery. Dr Jacob holds over 30 patents and is the co-inventor of two pharmaceutical drugs which are FDA approved. Dr Jacob earned a B.S. cum laude in Chemistry from the University of Missouri, St. Louis and holds a Ph.D. in Biochemistry from the University of Wisconsin, Madison. Resolution 4 – re-election of Mr John Brancaccio as a Director Mr Brancaccio retires and offers himself for re-election. Mr Brancaccio, a retired CPA, is a financial executive with extensive international and domestic experience in the pharmaceutical and biotechnology sectors for privately and publicly held companies. From 2000 to 2002, Mr Brancaccio was the Chief Financial Officer/Chief Operating Officer of Eline Group, an entertainment and media company. From May 2002 until M",
+      "filing_updated": "2026-12-09T09:00:06-05:00"
+    },
+    {
+      "ticker": "OKYO",
+      "company": "OKYO Pharma Limited - Ordinary Shares",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "6-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1849296/000149315226055954/ex99-1.htm",
+      "evidence": "ng microRNA technology; and Executive Chairman and founder of Accustem Sciences plc; and founder of BioVitas Capital Ltd. Resolution 6 – re-election of Mr Bernard Denoyer as a Director Mr Denoyer retires and offers himself for re-election. Bernard F. Denoyer has 49 years of financial management experience including his service as Senior Vice President, Finance and Secretary of development stage Synergy Pharmaceuticals, Inc., from July 2008 until FDA approval and his retirement in June 2017. Between 2004 and January 2013 Mr Denoyer concurrently served as Principal Financial Officer of Synergy’s former parent company, Callisto Pharmaceuticals, Inc. From October 2000 to December 2003, Mr Denoyer was an independent consultant. Prior to this, Mr Denoyer served as Chief Financial Officer and Senior Vice President of META Group, Inc. Mr Denoyer earned his CPA with Ernst & Young in 1975. He received a Master’s Certificate of Accounting from the Kellogg Graduate School of Management in 1974, an MBA in Finance with honours from Columbia Business School in 1972 and a BA in Economics from Fairfield Universi",
+      "filing_updated": "2026-12-09T09:00:06-05:00"
     }
   ]
 }
