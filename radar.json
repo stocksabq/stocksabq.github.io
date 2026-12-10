@@ -1,9 +1,9 @@
 {
   "version": 11,
-  "updated": "2026-12-09T23:31:39.546500+00:00",
+  "updated": "2026-12-10T02:08:46.657214+00:00",
   "statistics": {
     "feeds": 10,
-    "available_filings": 243,
+    "available_filings": 242,
     "scanned": 120,
     "documents_read": 216,
     "evidence_documents": 6,
@@ -13,7 +13,7 @@
     "fresh_potential_opportunities": 0,
     "confirmed_opportunities": 0,
     "stale_prices": 108,
-    "pending_filings": 123,
+    "pending_filings": 122,
     "total": 108,
     "errors": 0,
     "fresh_prices": 0,
@@ -3573,5 +3573,5 @@
   "engine_version": "11.1",
   "test_only": false,
   "publication_mode": "production",
-  "published_at": "2026-12-09T23:31:41.219489+00:00"
+  "published_at": "2026-12-10T02:08:48.121131+00:00"
 }

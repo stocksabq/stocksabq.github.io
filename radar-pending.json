@@ -1150,8 +1150,8 @@
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 3.05,
-    "market_time": "2026-12-09T21:24:00Z",
+    "market_price": 3.13,
+    "market_time": "2026-12-09T21:52:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -1176,14 +1176,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 3.05,
-    "market_time": "2026-12-09T21:24:00Z",
+    "market_price": 3.13,
+    "market_time": "2026-12-09T21:52:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -1208,14 +1208,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 3.05,
-    "market_time": "2026-12-09T21:24:00Z",
+    "market_price": 3.13,
+    "market_time": "2026-12-09T21:52:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -1240,7 +1240,7 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "TANH",
@@ -2005,14 +2005,6 @@
     "type": "SC 14D9/A",
     "url": "https://www.sec.gov/Archives/edgar/data/1380106/000110465926135827/0001104659-26-135827-index.htm",
     "date": "2026-12-09T10:38:28-05:00"
-  },
-  {
-    "ticker": "RPID",
-    "company": "RAPID MICRO BIOSYSTEMS, INC.",
-    "exchange": "Nasdaq",
-    "type": "SC 14D9/A",
-    "url": "https://www.sec.gov/Archives/edgar/data/1380106/000110465926134616/0001104659-26-134616-index.htm",
-    "date": "2026-12-04T09:00:40-05:00"
   },
   {
     "ticker": "CHRW",
