@@ -1,20 +1,66 @@
 {
   "version": 2,
-  "updated": "2026-12-10T12:20:45.989952+00:00",
+  "updated": "2026-12-10T14:45:06.422655+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 66,
+    "documents": 164,
     "skipped": {
-      "form": 249,
-      "security_type": 12,
-      "unmatched_cik": 3
+      "form": 185,
+      "unmatched_cik": 5,
+      "security_type": 21,
+      "link_or_duplicate": 1
     },
-    "scanned": 36,
-    "total": 0,
+    "scanned": 88,
+    "total": 4,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "PVLA",
+      "company": "Palvella Therapeutics, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526492652/pvla-ex99_1.htm",
+      "evidence": "ncreasing real-world use of rapamycin in leading academic centers Rapamycin has not been approved by the FDA or any regulatory authority for the treatment of epidermal nevi. QTORIN Rapamycin: Clinical Development Plan Leveraging the QTORIN™ Rapamycin Program Palvella plans to initiate a Phase 2 study in mid-2027 QTORIN™ 3.9% rapamycin Open IND with FDA Drug supply ready to deploy to clinic Planned 505(b)(2) pathway sNDA planned, subject to prior FDA approval of QTORIN™ rapamycin QTORIN™ Rapamycin Rare Serious Strong Scientific & Biologic Rationale Commercially Attractive No FDA-Approved Therapies Progressive and symptomatic lesions associated with substantial psychosocial burden >30k U.S. patients1 Somatic mutations drive disease progression through mTOR pathway overactivity Surgery and laser risk scarring and recurrence Microcystic LMs, Cutaneous VMs, Clinically Significant Angiokeratomas mTOR-Driven Epidermal Nevi Significant unmet medical need Multi-billion-dollar U.S. TAM Optimizing likelihood of clinical success Opportunity to be first-in-disease and standard of care Published Case Studies ",
+      "filing_updated": "2026-12-10T07:30:19-05:00"
+    },
+    {
+      "ticker": "PVLA",
+      "company": "Palvella Therapeutics, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526492652/pvla-ex99_1.htm",
+      "evidence": "TORIN™ rapamycin has the potential to be first-in-class SoC 1. Palvella internal and third-party estimates, Zhang et al. (2026). Summary Wes Kaupinen Founder & Chief Executive Officer Deep Pipeline in Serious, Rare Skin Diseases and Vascular Anomalies Phase 3 PRODUCT CANDIDATE DISEASE ESTIMATED U.S. PREVALENCE1 CLINICAL STATUS Preclinical Phase 1 Phase 2 UPCOMING MILESTONES QTORIN™ Rapamycin 3.9% anhydrous gel Microcystic Lymphatic Malformations PDUFA: Feb 28, 2027 Clinically Significant Angiokeratomas Phase 2 data expected 2H 2027 Cutaneous Venous Malformations >75,000 Phase 3 trial initiation announcement expected Dec. 2026 QTORIN™ Pitavastatin Disseminated Superficial Actinic Porokeratosis (DSAP) PDUFA: Feb 28, 2027 Phase 2 Completed Phase 2 Ongoing Phase 2 Planned >30,000 FDA DESIGNATIONS Breakthrough Therapy Fast Track Orphan Fast Track Phase 2 trial initiation announcement expected Dec. 2026 >50,000 >50,000 FDA meeting expected 1H 2027 QTORIN™ Docetaxel mTOR-Driven Epidermal Nevi Phase 2 Planned >30,000 Phase 2 trial initiation expected mid-2027 Extramammary Paget’s Disease (EMPD) >",
+      "filing_updated": "2026-12-10T07:30:19-05:00"
+    },
+    {
+      "ticker": "PVLA",
+      "company": "Palvella Therapeutics, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526492652/pvla-ex99_1.htm",
+      "evidence": " PRODUCT CANDIDATE DISEASE ESTIMATED U.S. PREVALENCE1 CLINICAL STATUS Preclinical Phase 1 Phase 2 UPCOMING MILESTONES QTORIN™ Rapamycin 3.9% anhydrous gel Microcystic Lymphatic Malformations PDUFA: Feb 28, 2027 Clinically Significant Angiokeratomas Phase 2 data expected 2H 2027 Cutaneous Venous Malformations >75,000 Phase 3 trial initiation announcement expected Dec. 2026 QTORIN™ Pitavastatin Disseminated Superficial Actinic Porokeratosis (DSAP) PDUFA: Feb 28, 2027 Phase 2 Completed Phase 2 Ongoing Phase 2 Planned >30,000 FDA DESIGNATIONS Breakthrough Therapy Fast Track Orphan Fast Track Phase 2 trial initiation announcement expected Dec. 2026 >50,000 >50,000 FDA meeting expected 1H 2027 QTORIN™ Docetaxel mTOR-Driven Epidermal Nevi Phase 2 Planned >30,000 Phase 2 trial initiation expected mid-2027 Extramammary Paget’s Disease (EMPD) >10,000 Fast Track Planned Planned Planned Announcements expected 2027+ Additional New QTORIN™ Programs Serious, rare diseases TBD Planned Under FDA Review 1. Clarity Pharma, Trinity Life Sciences, MedaCorp, and ZS Associates. PALVELLA (pɑlʋelːɑ, Finnish): TO ",
+      "filing_updated": "2026-12-10T07:30:19-05:00"
+    },
+    {
+      "ticker": "PVLA",
+      "company": "Palvella Therapeutics, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526492652/pvla-ex99_2.htm",
+      "evidence": " mTOR inhibition. Based on published epidemiological and genetic studies, mTOR-driven epidermal nevi are estimated to affect more than 30,000 individuals in the U.S. Palvella plans to initiate a Phase 2 clinical study of QTORIN™ rapamycin in mTOR-driven epidermal nevi in mid-2027. The Company intends to pursue regulatory approval under the 505(b)(2) pathway, with an anticipated supplemental New Drug Application (sNDA) submission subject to prior FDA approval of QTORIN™ rapamycin in other clinical indications. Webcast Conference Call Details Palvella will host a conference call and live audiovisual webcast today at 8:30 a.m. ET to discuss QTORIN™ rapamycin for the treatment of mTOR-driven epidermal nevi. The call will be presentation-only. To access the live webcast with slides, please click here or visit the “Events & Presentations” section of the Company’s website at www.palvellatx.com . A replay will be available approximately two hours after the call and archived on the website for 90 days. About Palvella Therapeutics Founded and led by rare disease biotech veterans, Palvella Therapeutics, In",
+      "filing_updated": "2026-12-10T07:30:19-05:00"
+    }
+  ]
 }
