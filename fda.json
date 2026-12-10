@@ -1,20 +1,54 @@
 {
   "version": 2,
-  "updated": "2026-12-10T18:14:55.044566+00:00",
+  "updated": "2026-12-10T20:12:59.204151+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 12,
+    "documents": 4,
     "skipped": {
-      "form": 289,
+      "form": 290,
       "security_type": 2,
-      "unmatched_cik": 3
+      "unmatched_cik": 6
     },
-    "scanned": 6,
-    "total": 0,
+    "scanned": 2,
+    "total": 3,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "COCH",
+      "company": "Envoy Medical, Inc. - Class A Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1840877/000121390026128315/ea031503401ex99-1.htm",
+      "evidence": "027 to 1H 2028 • Concentrated implant and management base for efficient commercialization • Anticipated ASP of at least $30K • Gross margin potential of 80%+ at scale. Sources: Grand View Research (2026); Sorkin 2013; CMS NCD 50.3; Form 10-K (Mar 23, 2026); Form 10-Q (Nov 5, 2026); Envoy press release (Nov 17, 2026). TAM, ASP and gross margin: Envoy internal calculation and estimates, details in appendix. Acclaim CI is investigational and is not FDA approved. 3 01 Envoy Overview ENVOY MEDICAL CONFIDENTIAL CAUTION — Investigational device. Not yet FDA-approved. ENVOY MEDICAL CONFIDENTIAL ENVOY MEDICAL AT A GLANCE A hearing health company focused on providing innovative medical technologies across the hearing loss spectrum, and the developer of Acclaim® CI, a first-of-its-kind fully implanted cochlear implant. Acclaim® CI (investigational) First-of-its-kind fully implanted cochlear implant; Breakthrough Device Designation (2019) Pivotal trial fully enrolled 56 patients at seven U.S. sites; two of four PMA modules submitted; FDA decision anticipated 2H 2027 – 1H 2028 Esteem®, FDA-approved 2010 The ",
+      "filing_updated": "2026-12-10T13:52:00-05:00"
+    },
+    {
+      "ticker": "COCH",
+      "company": "Envoy Medical, Inc. - Class A Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1840877/000121390026128315/ea031503401ex99-1.htm",
+      "evidence": "l fully enrolled; study visits on time. 2H 2027 FDA decision anticipated Modular PMA: two of four modules submitted; remaining modules targeted for Q2 2027 (1H 2028 if a panel review is requested). ~1,000 On Envoy's proven sensor platform Sensor technology used in Envoy's FDA- approved Esteem® device, on the market since 2010.. FUNDED PLAN $14.6M of cash, no debt, and up to $48M of milestone-linked warrant proceeds tied to the PMA submission and FDA approval. At the February 2026 financing, full exercise was projected to fund the Company beyond the FDA decision and into commercialization. Sources: Goman & Lin 2016; Grand View Research (2026); Cochlear Ltd. FY26 results; Envoy press releases (Feb 12, Jul 14, Oct 12, Nov 17, 2026); Form 10-K (Mar 23, 2026); FForm 10-Q (Nov 5, 2026) TAM: Envoy internal calculation, details in appendix. Reimbursement benefits of Breakthrough designation are not finalized; warrant exercise is not guaranteed. 6 CAUTION — Investigational device. Not yet FDA-approved. ENVOY MEDICAL CONFIDENTIAL RECENT HIGHLIGHTS Clinical, regulatory and corporate milestones in 2026. Cli",
+      "filing_updated": "2026-12-10T13:52:00-05:00"
+    },
+    {
+      "ticker": "COCH",
+      "company": "Envoy Medical, Inc. - Class A Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1840877/000121390026128315/ea031503401ex99-1.htm",
+      "evidence": "r 100% To hear 24 hours a day 100% Wanted an invisible, fully implanted device 90% ADDRESSABLE MARKET Many participants had previously declined traditional cochlear implants due to the required use of an external processor, underscoring the potential for Acclaim CI to expand the addressable market. Source: Envoy Medical press release (Apr 28, 2026). Survey of Stage 1 participants; interim and preliminary. Acclaim CI is investigational and is not FDA approved. 13 CAUTION — Investigational device. Not yet FDA-approved. ENVOY MEDICAL CONFIDENTIAL FCIs: AN EXCITING OPPORTUNITY Although first introduced almost 50 years ago, today's cochlear implants still have essentially the same design: an implant paired with a bulky external processor. Current CIs have significant shortcomings • Not designed for 24/7 hearing; externals come off to sleep, shower or swim • Interfere with helmets and hats; not conducive to certain environments • Visible, bulky head-worn components and magnets; costly to replace over time • Microphone behind the ear bypasses the natural ear and blocks headphones and earbuds A fully im",
+      "filing_updated": "2026-12-10T13:52:00-05:00"
+    }
+  ]
 }
