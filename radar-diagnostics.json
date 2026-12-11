@@ -1,14 +1,20 @@
 {
-  "market_requests": 10,
-  "market_http_errors": {},
+  "market_requests": 20,
+  "market_http_errors": {
+    "400": 6
+  },
   "market_network_errors": 0,
-  "market_failed_batches": 0,
-  "market_recovered_batches": 0,
-  "market_missing_symbols": [],
-  "market_symbols_requested": 229,
-  "market_symbols_received": 229,
+  "market_failed_batches": 6,
+  "market_recovered_batches": 5,
+  "market_missing_symbols": [
+    "CFTR-PA"
+  ],
+  "market_symbols_requested": 238,
+  "market_symbols_received": 237,
   "market_credentials_missing": false,
-  "isolated_symbols": {},
+  "isolated_symbols": {
+    "CFTR-PA": "400"
+  },
   "unresolved_symbols": [],
   "circuit_breaker": null,
   "invalid_bars": [],
