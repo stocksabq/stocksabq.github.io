@@ -3058,22 +3058,6 @@
     "price_state": "STALE"
   },
   {
-    "ticker": "RPID",
-    "company": "RAPID MICRO BIOSYSTEMS, INC.",
-    "exchange": "Nasdaq",
-    "type": "SC TO-T/A",
-    "url": "https://www.sec.gov/Archives/edgar/data/1380106/000119312526491621/0001193125-26-491621-index.htm",
-    "date": "2026-12-09T09:52:28-05:00"
-  },
-  {
-    "ticker": "RPID",
-    "company": "RAPID MICRO BIOSYSTEMS, INC.",
-    "exchange": "Nasdaq",
-    "type": "SC 14D9/A",
-    "url": "https://www.sec.gov/Archives/edgar/data/1380106/000110465926135827/0001104659-26-135827-index.htm",
-    "date": "2026-12-09T10:38:28-05:00"
-  },
-  {
     "ticker": "HWC",
     "company": "HANCOCK WHITNEY CORP",
     "exchange": "Nasdaq",
