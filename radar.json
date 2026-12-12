@@ -1,9 +1,9 @@
 {
   "version": 11,
-  "updated": "2026-12-11T22:31:27.977865+00:00",
+  "updated": "2026-12-12T00:22:22.374277+00:00",
   "statistics": {
     "feeds": 10,
-    "available_filings": 275,
+    "available_filings": 277,
     "scanned": 120,
     "documents_read": 218,
     "evidence_documents": 9,
@@ -12,12 +12,12 @@
     "potential_opportunities": 0,
     "fresh_potential_opportunities": 0,
     "confirmed_opportunities": 0,
-    "stale_prices": 140,
-    "pending_filings": 155,
-    "total": 140,
+    "stale_prices": 141,
+    "pending_filings": 157,
+    "total": 141,
     "errors": 0,
     "fresh_prices": 0,
-    "last_session_prices": 77,
+    "last_session_prices": 78,
     "extended_session_prices": 0,
     "historical_reference_gaps": 1,
     "unknown_price_review": 0,
@@ -34,8 +34,8 @@
       "market_missing_symbols": [
         "CFTR-PA"
       ],
-      "market_symbols_requested": 238,
-      "market_symbols_received": 237,
+      "market_symbols_requested": 239,
+      "market_symbols_received": 238,
       "market_credentials_missing": false,
       "isolated_symbols": {
         "CFTR-PA": "400"
@@ -2606,6 +2606,38 @@
       "price_state": "LAST_SESSION_CLOSE"
     },
     {
+      "ticker": "NTWO",
+      "company": "Newbury Street II Acquisition Corp",
+      "exchange": "Nasdaq",
+      "market_price": 10.965,
+      "market_time": "2026-12-11T20:59:00Z",
+      "market_stale": true,
+      "candidate_offer": null,
+      "all_candidates": [],
+      "status": "AGREEMENT_MENTION",
+      "vote_date": null,
+      "closing_date": null,
+      "target_verified": false,
+      "verified": false,
+      "gap": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/2028027/000118518526005986/0001185185-26-005986-index.htm",
+      "evidence": null,
+      "evidence_url": null,
+      "classification": "OFFER_REVIEW",
+      "date": "2026-12-11T17:30:28-05:00",
+      "type": "S-4/A",
+      "deal_status": "AGREEMENT_MENTION",
+      "price_evidence": null,
+      "premium": null,
+      "indicative_premium": null,
+      "market_source": "Alpaca IEX",
+      "confidence_score": 0,
+      "deal_price": null,
+      "verification_reason": "NO_UNIQUE_OFFER",
+      "reference_gap": null,
+      "price_state": "LAST_SESSION_CLOSE"
+    },
+    {
       "ticker": "ADT",
       "company": "ADT Inc.",
       "exchange": "NYSE",
@@ -4612,5 +4644,5 @@
   "engine_version": "11.1",
   "test_only": false,
   "publication_mode": "production",
-  "published_at": "2026-12-11T22:31:28.717274+00:00"
+  "published_at": "2026-12-12T00:22:22.792543+00:00"
 }
