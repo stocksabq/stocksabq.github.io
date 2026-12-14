@@ -1,22 +1,55 @@
 {
   "version": 2,
-  "updated": "2026-12-14T12:24:39.167310+00:00",
+  "updated": "2026-12-14T14:43:14.480330+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 87,
+    "documents": 197,
     "skipped": {
-      "form": 230,
-      "security_type": 17,
-      "unmatched_cik": 5
+      "form": 163,
+      "security_type": 27,
+      "unmatched_cik": 4
     },
-    "scanned": 48,
-    "total": 1,
+    "scanned": 106,
+    "total": 4,
     "errors": 0
   },
   "items": [
+    {
+      "ticker": "CAPR",
+      "company": "Capricor Therapeutics, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926136787/capr-ex99d1.htm",
+      "evidence": " who has resigned as President, Chief Executive Officer and a director. The company plans to enter into a consulting agreement with Dr. Marbán to support the transition. Capricor’s near-term priority is advancing Deramiocel toward potential approval, and the company has focused its resources accordingly. Capricor plans to request a Type A meeting with the U.S. Food and Drug Administration (FDA) to align on a path forward following receipt of the Complete Response Letter, and is evaluating all available regulatory avenues, including potential pathways that build on its existing clinical data. To support that work, the company is reducing its workforce by approximately 45%, which it expects to result in annualized cost savings of approximately $13.5 million to $14.5 million in base salaries and associated employee benefits and to extend its cash runway, while retaining the clinical, manufacturing, quality and regulatory capabilities that support Deramiocel. Capricor expects to share further updates as it prepares for the Type A meeting. “It is a privilege to lead Capricor, and I am grateful for the trust and ",
+      "filing_updated": "2026-12-14T09:04:47-05:00"
+    },
+    {
+      "ticker": "CAPR",
+      "company": "Capricor Therapeutics, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926136787/capr-ex99d1.htm",
+      "evidence": "of Capricor’s product candidates; the initiation, conduct, size, timing and results of clinical trials; the pace of enrollment of clinical trials; plans regarding regulatory filings, future research and clinical trials; regulatory developments involving products, including future interactions with regulatory authorities and the ability to obtain regulatory approvals or otherwise bring products to market; the contents of, and our response to, the Complete Response Letter and the timing of any resubmission to the FDA; manufacturing capabilities; dates for regulatory meetings; the potential that required regulatory inspections may be delayed or not be successful, which would delay or prevent product approval; revenue and reimbursement estimates; projected terms of definitive agreements, our financial position, cash runway and planned cost reductions, our leadership transition and planned reduction in workforce, including its timing and related charges, our possible uses of existing cash and investment resources; results of securities litigation; statements regarding our litigation with Nippon Shinyaku Co., Ltd",
+      "filing_updated": "2026-12-14T09:04:47-05:00"
+    },
+    {
+      "ticker": "CAPR",
+      "company": "Capricor Therapeutics, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926136785/capr-20261209x8k.htm",
+      "evidence": "e “Plan”) including a termination of the Company's lease with ARE-SD Region No. 39 Owner, LLC (“ARE”) for the Company's facility located at 9625 Towne Centre Drive, San Diego, California (the “ARE Lease”) and a reduction in the Company's workforce of approximately 45%, or 140 employees. Affected employees were notified on December 9, 2026, and their terminations are expected to be effective on or about February 8, 2027. The reduction follows the Complete Response Letter the U.S. Food and Drug Administration (\"FDA\") issued on November 20, 2026 for the Company's Biologics License Application for Deramiocel. The workforce reduction is intended to reduce operating expenses and extend the Company's cash runway while keeping the core capabilities it needs to pursue its regulatory path for Deramiocel, including the Company's continued engagement with FDA. ​ Eligible employees may receive cash severance upon entering into an effective separation agreement that includes a general release of claims against the Company. The Company estimated that it will incur aggregate charges of approximately $2.2 million to $2.5 mi",
+      "filing_updated": "2026-12-14T09:04:08-05:00"
+    },
     {
       "ticker": "EYPT",
       "company": "EyePoint, Inc. - Common Stock",

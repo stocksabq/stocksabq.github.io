@@ -1,20 +1,43 @@
 {
   "version": 2,
-  "updated": "2026-12-11T21:48:32.627538+00:00",
+  "updated": "2026-12-14T14:41:26.359817+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 6,
+    "documents": 1,
     "skipped": {
-      "form": 255,
-      "security_type": 35,
-      "unmatched_cik": 7
+      "form": 163,
+      "security_type": 132,
+      "unmatched_cik": 4
     },
-    "scanned": 3,
-    "total": 0,
+    "scanned": 1,
+    "total": 2,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "FVNNR",
+      "company": "Future Vision II Acquisition Corporation - Right",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2010653/000182912626013408/futurevision2_8k.htm",
+      "evidence": " a Business Combination pursuant to the Articles (including the liquidation of the Company if it fails to consummate a Business Combination by such date). At the option of the Sponsor, at any time prior to payment in full of the principal balance of the Note, the Sponsor may elect to convert all or any portion of the unpaid principal balance of the Note into units of the Company at a conversion price of $10.00 per unit upon the consummation of a Business Combination, subject to an aggregate conversion cap of $1,500,000 across all working capital and extension loans with a similar conversion feature. Such conversion units will be identical to the private placement units issued to the Sponsor simultaneously with the Company’s initial public offering. In the event the Company does not consummate a Business Combination by the expiration of its prescribed timeframe and liquidates, the Note will be forgiven and the Sponsor will have no right to receive payment thereunder, having waived any claim against the Trust Account. The foregoing description of the Note does not purport to be complete and is qualified i",
+      "filing_updated": "2026-12-14T09:36:41-05:00"
+    },
+    {
+      "ticker": "FVNNR",
+      "company": "Future Vision II Acquisition Corporation - Right",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2010653/000182912626013408/futurevision2_8k.htm",
+      "evidence": "into units of the Company at a conversion price of $10.00 per unit upon the consummation of a Business Combination, subject to an aggregate conversion cap of $1,500,000 across all working capital and extension loans with a similar conversion feature. Such conversion units will be identical to the private placement units issued to the Sponsor simultaneously with the Company’s initial public offering. In the event the Company does not consummate a Business Combination by the expiration of its prescribed timeframe and liquidates, the Note will be forgiven and the Sponsor will have no right to receive payment thereunder, having waived any claim against the Trust Account. The foregoing description of the Note does not purport to be complete and is qualified in its entirety by reference to the full text of the Note, a copy of which is filed as Exhibit 10.1 to this Current Report on Form 8-K and is incorporated herein by reference. Item 3.02 Unregistered Sales of Equity Securities. The disclosure set forth in Item 2.03 of this Current Report on Form 8-K with respect to the issuance of the Note and the conversi",
+      "filing_updated": "2026-12-14T09:36:41-05:00"
+    }
+  ]
 }
