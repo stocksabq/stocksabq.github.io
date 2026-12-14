@@ -9,8 +9,8 @@
   "market_missing_symbols": [
     "ATH-PA"
   ],
-  "market_symbols_requested": 244,
-  "market_symbols_received": 243,
+  "market_symbols_requested": 242,
+  "market_symbols_received": 241,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "ATH-PA": "400"
