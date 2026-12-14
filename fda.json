@@ -1,19 +1,32 @@
 {
   "version": 2,
-  "updated": "2026-12-11T23:47:13.532434+00:00",
+  "updated": "2026-12-14T12:24:39.167310+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 4,
+    "documents": 87,
     "skipped": {
-      "form": 296,
-      "unmatched_cik": 1
+      "form": 230,
+      "security_type": 17,
+      "unmatched_cik": 5
     },
-    "scanned": 3,
-    "total": 0,
+    "scanned": 48,
+    "total": 1,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "EYPT",
+      "company": "EyePoint, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1314102/000119312526495226/eypt-ex99_1.htm",
+      "evidence": "setts, with a commercial manufacturing facility in Northbridge, Massachusetts. Vorolanib is licensed to EyePoint exclusively by Equinox Sciences, a Betta Pharmaceuticals affiliate, for the localized treatment of all ophthalmic diseases outside of China, Macao, Hong Kong and Taiwan. DURAVYU ™ has been conditionally accepted by the FDA as the proprietary name for EYP-1901. DURAVYU is an investigational product; it has not been approved by the FDA. FDA approval and the timeline for potential approval is uncertain. Forward Looking Statements EYEPOINT SAFE HARBOR STATEMENTS UNDER THE PRIVATE SECURITIES LITIGATION ACT OF 1995: To the extent any statements made in this press release deal with information that is not historical, these are forward-looking statements under the Private Securities Litigation Reform Act of 1995. Such statements include, but are not limited to, statements regarding our cash runway; expectations regarding our strategic prioritization, including our workforce reduction, capital allocation strategy and estimated annual savings; our plans to conclude our Wet AMD program; expectat",
+      "filing_updated": "2026-12-14T07:05:15-05:00"
+    }
+  ]
 }
