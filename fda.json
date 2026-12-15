@@ -1,87 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-15T13:09:47.561700+00:00",
+  "updated": "2026-12-15T15:21:44.795707+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 110,
+    "documents": 33,
     "skipped": {
-      "form": 226,
-      "security_type": 13,
-      "unmatched_cik": 5
+      "form": 274,
+      "unmatched_cik": 3,
+      "security_type": 5
     },
-    "scanned": 56,
-    "total": 6,
+    "scanned": 18,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "PVLA",
-      "company": "Palvella Therapeutics, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526496727/pvla-ex99_1.htm",
-      "evidence": "pproximately 40 participants, each serving as their own control; primary endpoint is Overall cVM-IGA at Week 24, rated live by the clinician, with blinded photographic assessment by an Independent Endpoint Assessment Committee as the key secondary endpoint Palvella plans to seek approval of QTORIN™ rapamycin in cutaneous venous malformations through a supplemental NDA (sNDA) under the 505(b)(2) pathway, supported by VIRTA and following potential FDA approval in microcystic lymphatic malformations In the completed Phase 2 TOIVA study, 73% of participants improved on the Overall cVM-IGA at Week 12 as assessed live by the treating clinician (nominal p<0.001), including 67% rated \"Much Improved\" or \"Very Much Improved\" QTORIN™ rapamycin has the potential to become the first FDA-approved therapy and standard of care for the estimated more than 75,000 diagnosed patients with cutaneous venous malformations in the U.S. RADNOR, Pa., December 15, 2026 (GLOBE NEWSWIRE) — Palvella Therapeutics, Inc. (Nasdaq: PVLA) (“Palvella” or the “Company”), a clinical-stage biopharmaceutical company focused on developin",
-      "filing_updated": "2026-12-15T07:30:15-05:00"
-    },
-    {
-      "ticker": "PVLA",
-      "company": "Palvella Therapeutics, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526496727/pvla-ex99_1.htm",
-      "evidence": "nge from baseline of 1.5; nominal p<0.001), including 67% (10/15) rated \"Much Improved\" (+2) or \"Very Much Improved\" (+3), and no participants (0/15) worsened. All treatment-related adverse events were mild or moderate, with no drug-related serious adverse events reported, and systemic rapamycin levels were below the lower limit of quantification of a standard commercial assay (2 ng/mL) in all participants at all timepoints. Subject to potential FDA approval in microcystic lymphatic malformations (PDUFA target action date of February 28, 2027) and the results from VIRTA, Palvella plans to pursue approval under the 505(b)(2) regulatory pathway through a supplemental NDA (sNDA) for QTORIN™ rapamycin in cutaneous VMs. QTORIN™ rapamycin has been granted FDA Fast Track Designation for the treatment of venous malformations. About Palvella Therapeutics Founded and led by rare disease biotech veterans, Palvella Therapeutics, Inc. (Nasdaq: PVLA) is a clinical-stage biopharmaceutical company focused on developing and commercializing novel therapies to treat patients living with serious, rare skin diseases",
-      "filing_updated": "2026-12-15T07:30:15-05:00"
-    },
-    {
-      "ticker": "PVLA",
-      "company": "Palvella Therapeutics, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526496727/pvla-ex99_1.htm",
-      "evidence": " 67% (10/15) rated \"Much Improved\" (+2) or \"Very Much Improved\" (+3), and no participants (0/15) worsened. All treatment-related adverse events were mild or moderate, with no drug-related serious adverse events reported, and systemic rapamycin levels were below the lower limit of quantification of a standard commercial assay (2 ng/mL) in all participants at all timepoints. Subject to potential FDA approval in microcystic lymphatic malformations (PDUFA target action date of February 28, 2027) and the results from VIRTA, Palvella plans to pursue approval under the 505(b)(2) regulatory pathway through a supplemental NDA (sNDA) for QTORIN™ rapamycin in cutaneous VMs. QTORIN™ rapamycin has been granted FDA Fast Track Designation for the treatment of venous malformations. About Palvella Therapeutics Founded and led by rare disease biotech veterans, Palvella Therapeutics, Inc. (Nasdaq: PVLA) is a clinical-stage biopharmaceutical company focused on developing and commercializing novel therapies to treat patients living with serious, rare skin diseases and vascular anomalies for which there are no",
-      "filing_updated": "2026-12-15T07:30:15-05:00"
-    },
-    {
-      "ticker": "NRIX",
-      "company": "Nurix Therapeutics, Inc. - Common stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1549595/000154959526000061/ashinvestordeckfinalrevi.htm",
-      "evidence": "ng Nurix's Immunology Pipeline 01 02 03 04 Nirav Shah, M.D. Medical College of Wisconsin Introducing Arati V. Rao, M.D., Chief Medical Officer 20+ years in hematology and oncology EXPERIENCE Pfizer VP, Late-Stage Clinical Development and global franchise head for a PD-1/VEGF bispecific antibody Seagen Led early development of antibody-drug conjugates and immunotherapies Kite/Gilead Led global Tecartus regulatory submissions, supporting its first FDA approval in R/R mantle cell lymphoma Duke University Associate Professor, practicing hematologist-oncologist and NIH-funded investigator MANDATE Lead clinical development, including bexobrutideg's registrational program with Roche and the broader Nurix oncology pipeline. 7 John Northcott, Chief Commercial Officer EXPERIENCE Pharmacyclics Chief Commercial Officer (2015–2019); led Imbruvica launches across leukemia and lymphoma indications Arvinas Chief Commercial Officer (2022–2025) Nektar Lexicon Chief Commercial Officer (2019–2022) Chief Commercial Officer (2013–2015) Genentech/ Roche International Business Leader, Avastin®, Roche Pharmaceuticals MA",
-      "filing_updated": "2026-12-15T06:20:06-05:00"
-    },
-    {
-      "ticker": "NVS",
-      "company": "Novartis AG Common Stock",
-      "exchange": "NYSE",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1114448/000117184326008043/f6k_121526.htm",
-      "evidence": " No. 1-15024) ____________________ Novartis AG (Name of Registrant) Lichtstrasse 35 4056 Basel Switzerland (Address of Principal Executive Offices) ____________________ Indicate by check mark whether the registrant files or will file annual reports under cover of Form 20-F or Form 40-F: Form 20-F: ☒ Form 40-F: ☐ Novartis International AG CH-4002 Basel Switzerland https://www.novartis.com https://x.com/novartisnews PRESS RELEASE Novartis receives FDA approval for Khondaya ® (ianalumab), first targeted treatment for Sjögren's disease Ad hoc announcement pursuant to Art. 53 LR · Sjögren’s is the second most prevalent rheumatic autoimmune disease with no FDA-approved treatments until Khondaya, approved for adults with severe disease 1,2 · Khondaya achieved statistically significant reductions in disease activity with a favorable safety profile in clinical trials 2,3 · Novel dual mechanism of action depletes B cells and inhibits their activation and survival via BAFF-R blockade 4 · Novartis advancing broad ianalumab program with multiple pivotal studies across B-cell driven diseases, including ITP, S",
-      "filing_updated": "2026-12-15T06:05:05-05:00"
-    },
-    {
-      "ticker": "NVS",
-      "company": "Novartis AG Common Stock",
-      "exchange": "NYSE",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1114448/000117184326008043/f6k_121526.htm",
-      "evidence": "yet often overlooked population. 11 \"This approval marks an important milestone for the Sjögren's community,\" says Janet Church, President and CEO of the Sjögren's Foundation. \"For the first time, certain people living with Sjögren's have an FDA-approved disease-modifying therapy. It represents meaningful progress for patients who have long awaited systemic therapy options that go beyond symptom management.\" Clinical data supporting approval The FDA approval is based on the findings from NEPTUNUS-1 and NEPTUNUS-2, the first ever global Phase III trials to demonstrate a statistically significant reduction in Sjögren's disease activity as measured by EULAR Sjögren’s Syndrome Disease Activity Index (ESSDAI). 2,3,12,13 The improvement in the overall population was driven by the results seen in the subgroup of patients with baseline ESSDAI >13. 2,14 In the pooled NEPTUNUS subgroup with baseline ESSDAI >13, the change from baseline in ESSDAI score at Week 48 was -2.8 points (95% CI: -4.8, -0.8) compared to placebo. 2,14 The o verall incidence of adverse events and serious adverse events was comparable",
-      "filing_updated": "2026-12-15T06:05:05-05:00"
-    }
-  ]
+  "items": []
 }
