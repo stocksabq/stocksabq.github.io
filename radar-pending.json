@@ -2565,7 +2565,7 @@
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
     "market_price": 3.04,
-    "market_time": "2026-12-16T21:52:00Z",
+    "market_time": "2026-12-16T21:58:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -2590,14 +2590,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
     "market_price": 3.04,
-    "market_time": "2026-12-16T21:52:00Z",
+    "market_time": "2026-12-16T21:58:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -2622,14 +2622,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
     "market_price": 3.04,
-    "market_time": "2026-12-16T21:52:00Z",
+    "market_time": "2026-12-16T21:58:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -2654,7 +2654,7 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "GDHG",
