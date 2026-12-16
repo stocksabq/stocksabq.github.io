@@ -1,20 +1,32 @@
 {
   "version": 2,
-  "updated": "2026-12-16T11:29:33.461360+00:00",
+  "updated": "2026-12-16T12:27:58.397822+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 39,
+    "documents": 74,
     "skipped": {
-      "form": 266,
-      "security_type": 10,
-      "unmatched_cik": 4
+      "form": 241,
+      "unmatched_cik": 5,
+      "security_type": 17
     },
-    "scanned": 20,
-    "total": 0,
+    "scanned": 37,
+    "total": 1,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "EYPT",
+      "company": "EyePoint, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1314102/000119312526498454/eypt-ex99_1.htm",
+      "evidence": "setts, with a commercial manufacturing facility in Northbridge, Massachusetts. Vorolanib is licensed to EyePoint exclusively by Equinox Sciences, a Betta Pharmaceuticals affiliate, for the localized treatment of all ophthalmic diseases outside of China, Macao, Hong Kong and Taiwan. DURAVYU ™ has been conditionally accepted by the FDA as the proprietary name for EYP-1901. DURAVYU is an investigational product; it has not been approved by the FDA. FDA approval and the timeline for potential approval is uncertain. Forward Looking Statements EYEPOINT SAFE HARBOR STATEMENTS UNDER THE PRIVATE SECURITIES LITIGATION ACT OF 1995: To the extent any statements made in this press release deal with information that is not historical, these are forward-looking statements under the Private Securities Litigation Reform Act of 1995. Such statements include, but are not limited to, statements regarding our cash runway; expectations regarding our strategic prioritization, including workforce reductions and associated operational adjustments, capital allocation strategy, estimated annual savings and estimated one-t",
+      "filing_updated": "2026-12-16T07:05:39-05:00"
+    }
+  ]
 }
