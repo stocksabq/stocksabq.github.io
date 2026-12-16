@@ -1,19 +1,54 @@
 {
   "version": 2,
-  "updated": "2026-12-16T21:23:30.335266+00:00",
+  "updated": "2026-12-16T22:19:54.135831+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 31,
+    "documents": 56,
     "skipped": {
-      "form": 270,
-      "unmatched_cik": 8
+      "form": 261,
+      "unmatched_cik": 6,
+      "security_type": 2
     },
-    "scanned": 22,
-    "total": 0,
+    "scanned": 31,
+    "total": 3,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "NDRA",
+      "company": "ENDRA Life Sciences Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "S-4/A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1681682/000119312526499567/ndra-20261216.htm",
+      "evidence": ", the Combined Company is not expected to continue ENDRA’s DAT strategy, in which case it would liquidate any remaining cryptocurrency held by ENDRA. ENDRA has experienced financial and operating challenges and has a history of losses from operations. As of September 30, 2026, ENDRA had an accumulated deficit of $113.1 million. It has only generated limited revenues to date and its first clinical product, the TAEUS liver device, has not received FDA approval. For more information about the material challenges facing ENDRA, please see “ Risks Related to ENDRA’s Business ” beginning on page 66 of this proxy statement/prospectus . Kruger Merger Sub LLC 3600 Green Court, Suite 350 Ann Arbor, MI 48105 (734) 335-0468 Merger Sub is a direct, wholly owned subsidiary of ENDRA and was formed solely for the purpose of carrying out the Merger. 10 Table of Contents Renergen Limited Sandton Gate, Second Floor 25 Minerva Avenue, Glenadrienne Sandton, 2196, South Africa Renergen is a South African energy company focused on the exploration, development and commercialization of helium and liquefied natural gas (“",
+      "filing_updated": "2026-12-16T17:16:06-05:00"
+    },
+    {
+      "ticker": "NDRA",
+      "company": "ENDRA Life Sciences Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "S-4/A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1681682/000119312526499567/ndra-20261216.htm",
+      "evidence": " to developing and manufacturing its TAEUS applications and their capabilities to serve its needs, including quality control, quality assurance and qualified personnel. In addition, for any future applications of its TAEUS technology, ENDRA currently expects to depend on OEMs to acquire CE marks for the device or devices that they develop and manufacture which are necessary to permit marketing of those devices in the EU followed by corresponding FDA approval; however, receiving a CE mark does not guarantee approval or an expedited approval process by the FDA. An OEM may not be able to successfully develop and manufacture products based on TAEUS technology, may not devote sufficient time and resources to support these efforts or may fail in gaining the required regulatory approvals of TAEUS applications. The failure by an OEM to perform in accordance with its expectations would substantially harm the value of ENDRA’s TAEUS technology, brand and business. ENDRA will need to develop marketing and distribution capabilities both internally and through its relationships with third parties in order to ",
+      "filing_updated": "2026-12-16T17:16:06-05:00"
+    },
+    {
+      "ticker": "NDRA",
+      "company": "ENDRA Life Sciences Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "S-4/A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1681682/000119312526499567/ndra-20261216.htm",
+      "evidence": "Os”) as well as consultants that support the implementation of our clinical and non-clinical studies; • manufacturing and packaging costs in connection with conducting clinical trials; • formulation, research and development expenses related to our TAEUS technology; and • costs for sponsored research. Although we have paused clinical activity to preserve operating costs, we are continuing the development of TAEUS and expect to continue to pursue FDA approval and, accordingly, plan to incur research and development expenses for the foreseeable future as we expect to continue the development of TAEUS and pursue FDA approval. At this time, due to the inherently unpredictable nature of clinical development and regulatory approvals, we are unable to estimate with certainty the costs we will incur and the timelines we will require in our continued development efforts. Sales and Marketing Expenses Sales and marketing expenses consist primarily of headcount and consulting costs. We have significantly reduced our sales and marketing expenses as part of our cost reduction measures. In the event we obtain ",
+      "filing_updated": "2026-12-16T17:16:06-05:00"
+    }
+  ]
 }
