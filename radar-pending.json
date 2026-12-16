@@ -1694,38 +1694,6 @@
     "price_state": "LAST_SESSION_CLOSE"
   },
   {
-    "ticker": "BTQ",
-    "company": "BTQ Technologies Corp.",
-    "exchange": "Nasdaq",
-    "market_price": 1.37,
-    "market_time": "2026-12-15T20:59:00Z",
-    "market_stale": true,
-    "candidate_offer": null,
-    "all_candidates": [],
-    "status": "STATUS_UNCONFIRMED",
-    "vote_date": null,
-    "closing_date": null,
-    "target_verified": false,
-    "verified": false,
-    "gap": null,
-    "url": "https://www.sec.gov/Archives/edgar/data/1821866/000106299326006528/0001062993-26-006528-index.htm",
-    "evidence": null,
-    "evidence_url": null,
-    "classification": "OFFER_REVIEW",
-    "date": "2026-12-14T20:04:18-05:00",
-    "type": "6-K",
-    "deal_status": "STATUS_UNCONFIRMED",
-    "price_evidence": null,
-    "premium": null,
-    "indicative_premium": null,
-    "market_source": "Alpaca IEX",
-    "confidence_score": 0,
-    "deal_price": null,
-    "verification_reason": "NO_UNIQUE_OFFER",
-    "reference_gap": null,
-    "price_state": "LAST_SESSION_CLOSE"
-  },
-  {
     "ticker": "LZ",
     "company": "LEGALZOOM.COM, INC.",
     "exchange": "Nasdaq",
@@ -2127,11 +2095,43 @@
     "price_state": "LAST_SESSION_CLOSE"
   },
   {
+    "ticker": "BTQ",
+    "company": "BTQ Technologies Corp.",
+    "exchange": "Nasdaq",
+    "market_price": 1.4,
+    "market_time": "2026-12-16T14:11:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "STATUS_UNCONFIRMED",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
+    "url": "https://www.sec.gov/Archives/edgar/data/1821866/000106299326006528/0001062993-26-006528-index.htm",
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "OFFER_REVIEW",
+    "date": "2026-12-14T20:04:18-05:00",
+    "type": "6-K",
+    "deal_status": "STATUS_UNCONFIRMED",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "NO_UNIQUE_OFFER",
+    "reference_gap": null,
+    "price_state": "EXTENDED_SESSION_REVIEW"
+  },
+  {
     "ticker": "SAN",
     "company": "Banco Santander, S.A.",
     "exchange": "NYSE",
-    "market_price": 10.755,
-    "market_time": "2026-12-15T20:59:00Z",
+    "market_price": 10.64,
+    "market_time": "2026-12-16T14:10:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -2156,14 +2156,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "LAST_SESSION_CLOSE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "SAN",
     "company": "Banco Santander, S.A.",
     "exchange": "NYSE",
-    "market_price": 10.755,
-    "market_time": "2026-12-15T20:59:00Z",
+    "market_price": 10.64,
+    "market_time": "2026-12-16T14:10:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -2188,7 +2188,7 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "LAST_SESSION_CLOSE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "NTH",
@@ -2387,8 +2387,8 @@
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.99,
-    "market_time": "2026-12-16T13:15:00Z",
+    "market_price": 2.92,
+    "market_time": "2026-12-16T14:11:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -2419,8 +2419,8 @@
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.99,
-    "market_time": "2026-12-16T13:15:00Z",
+    "market_price": 2.92,
+    "market_time": "2026-12-16T14:11:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -2451,8 +2451,8 @@
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.99,
-    "market_time": "2026-12-16T13:15:00Z",
+    "market_price": 2.92,
+    "market_time": "2026-12-16T14:11:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -4069,6 +4069,22 @@
     "date": "2026-12-14T09:08:35-05:00"
   },
   {
+    "ticker": "VYLR",
+    "company": "Vylor Inc.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2128626/000119312526498698/0001193125-26-498698-index.htm",
+    "date": "2026-12-16T09:52:27-05:00"
+  },
+  {
+    "ticker": "KITT",
+    "company": "Nauticus Robotics, Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849820/000184982026000185/0001849820-26-000185-index.htm",
+    "date": "2026-12-16T09:18:57-05:00"
+  },
+  {
     "ticker": "SYY",
     "company": "SYSCO CORP",
     "exchange": "NYSE",
@@ -4139,14 +4155,6 @@
     "type": "8-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1658678/000119312526498451/0001193125-26-498451-index.htm",
     "date": "2026-12-16T07:05:14-05:00"
-  },
-  {
-    "ticker": "GANX",
-    "company": "Gain Therapeutics, Inc.",
-    "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1819411/000110465926137565/0001104659-26-137565-index.htm",
-    "date": "2026-12-16T06:45:30-05:00"
   },
   {
     "ticker": "XTIA",
@@ -4227,14 +4235,6 @@
     "type": "8-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1770501/000149315226056897/0001493152-26-056897-index.htm",
     "date": "2026-12-15T17:23:51-05:00"
-  },
-  {
-    "ticker": "ALL",
-    "company": "ALLSTATE CORP",
-    "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/0000899051-26-000166-index.htm",
-    "date": "2026-12-15T17:01:33-05:00"
   },
   {
     "ticker": "OGI",
@@ -4437,6 +4437,22 @@
     "date": "2026-12-15T16:30:11-05:00"
   },
   {
+    "ticker": "BSBR",
+    "company": "Banco Santander (Brasil) S.A.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1471055/000129281426005550/0001292814-26-005550-index.htm",
+    "date": "2026-12-15T16:17:05-05:00"
+  },
+  {
+    "ticker": "LICN",
+    "company": "Lichen International Ltd",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1876766/000118518526006055/0001185185-26-006055-index.htm",
+    "date": "2026-12-15T16:15:46-05:00"
+  },
+  {
     "ticker": "CX",
     "company": "CEMEX SAB DE CV",
     "exchange": "NYSE",
@@ -4571,21 +4587,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1434265/000143426526000181/0001434265-26-000181-index.htm",
     "date": "2026-12-15T15:47:19-05:00"
-  },
-  {
-    "ticker": "GMAB",
-    "company": "GENMAB A/S",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1434265/000143426526000179/0001434265-26-000179-index.htm",
-    "date": "2026-12-15T15:40:13-05:00"
-  },
-  {
-    "ticker": "RUBI",
-    "company": "Rubico Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1943421/000117184326008062/0001171843-26-008062-index.htm",
-    "date": "2026-12-15T14:30:05-05:00"
   }
 ]
