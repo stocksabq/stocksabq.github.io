@@ -3829,6 +3829,22 @@
     "date": "2026-12-14T09:08:35-05:00"
   },
   {
+    "ticker": "FLEX",
+    "company": "FLEX LTD.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000054/0000866374-26-000054-index.htm",
+    "date": "2026-12-15T18:50:53-05:00"
+  },
+  {
+    "ticker": "FFAI",
+    "company": "FARADAY FUTURE INTELLIGENT ELECTRIC INC.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1805521/000121390026129816/0001213900-26-129816-index.htm",
+    "date": "2026-12-15T18:17:51-05:00"
+  },
+  {
     "ticker": "MTN",
     "company": "VAIL RESORTS INC",
     "exchange": "NYSE",
@@ -3965,12 +3981,12 @@
     "date": "2026-12-15T16:16:46-05:00"
   },
   {
-    "ticker": "JPM",
-    "company": "JPMORGAN CHASE & CO",
-    "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/0001193125-26-497514-index.htm",
-    "date": "2026-12-15T16:15:31-05:00"
+    "ticker": "WBUY",
+    "company": "WEBUY GLOBAL LTD",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946703/000121390026129803/0001213900-26-129803-index.htm",
+    "date": "2026-12-15T17:33:14-05:00"
   },
   {
     "ticker": "BMA",
@@ -4149,12 +4165,36 @@
     "date": "2026-12-15T08:00:34-05:00"
   },
   {
+    "ticker": "AAPG",
+    "company": "ASCENTAGE PHARMA GROUP INTERNATIONAL",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2023311/000121390026129474/0001213900-26-129474-index.htm",
+    "date": "2026-12-15T08:00:21-05:00"
+  },
+  {
+    "ticker": "UZX",
+    "company": "Linkage Global Inc",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969401/000121390026129476/0001213900-26-129476-index.htm",
+    "date": "2026-12-15T08:00:21-05:00"
+  },
+  {
     "ticker": "RYAAY",
     "company": "RYANAIR HOLDINGS PLC",
     "exchange": "Nasdaq",
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1038683/000165495426010542/0001654954-26-010542-index.htm",
     "date": "2026-12-15T07:55:28-05:00"
+  },
+  {
+    "ticker": "KEP",
+    "company": "KOREA ELECTRIC POWER CORP",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/887225/000119312526496737/0001193125-26-496737-index.htm",
+    "date": "2026-12-15T07:50:50-05:00"
   },
   {
     "ticker": "JD",
@@ -4267,29 +4307,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495426010534/0001654954-26-010534-index.htm",
     "date": "2026-12-15T06:29:09-05:00"
-  },
-  {
-    "ticker": "MT",
-    "company": "ArcelorMittal",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000123/0001243429-26-000123-index.htm",
-    "date": "2026-12-15T06:20:27-05:00"
-  },
-  {
-    "ticker": "NVO",
-    "company": "NOVO NORDISK A S",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/353278/000117184326008048/0001171843-26-008048-index.htm",
-    "date": "2026-12-15T06:17:19-05:00"
-  },
-  {
-    "ticker": "DFSC",
-    "company": "DEFSEC Technologies Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1889823/000127956926001152/0001279569-26-001152-index.htm",
-    "date": "2026-12-15T06:12:05-05:00"
   }
 ]
