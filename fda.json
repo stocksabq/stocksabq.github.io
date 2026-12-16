@@ -1,32 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-16T15:27:27.507555+00:00",
+  "updated": "2026-12-16T16:18:29.886399+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 84,
+    "documents": 13,
     "skipped": {
-      "form": 236,
-      "security_type": 6,
-      "unmatched_cik": 12
+      "form": 287,
+      "security_type": 3,
+      "unmatched_cik": 2
     },
-    "scanned": 46,
-    "total": 1,
+    "scanned": 8,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "IRON",
-      "company": "Disc Medicine, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1816736/000119312526498524/iron-ex99_1.htm",
-      "evidence": "eps DISC-3405 RESTORE-PV update Initial data from Phase 1b in sickle cell disease Closing Remarks and Q&A Session Summary and Next Steps Supported by a strong cash position with runway into 2030 Program Summary Next Steps Bitopertin Heme Synthesis Modulation APOLLO met both co-primary and all secondary endpoints Similar benefit observed across adult and adolescent populations NDA resubmission expected by end of 2026, followed by communication of PDUFA action date FDA decision expected by mid-2027, followed by potential commercial launch MAA submission expected in H2 2027 Selcodebart Hepcidin Suppression RALLY-MF Phase 2 data show consistently strong anemia response rates across MF subpopulations RALLY-IBD Phase 2 study ongoing Initiation of ELEVATE-nTD and ELEVATE-TD by mid-2027 Initial RALLY-IBD Phase 2 data expected in 2027 DISC-3405 Hepcidin Induction Updated RESTORE-PV Phase 2 data support up to Q4W dosing interval Initial SCD Phase 1b data provide evidence of proposed mechanistic engagement RESTORE-PV topline data expected in H1 2027 PV Phase 3 initiation expected in H2 2027 Addition",
-      "filing_updated": "2026-12-16T08:04:07-05:00"
-    }
-  ]
+  "items": []
 }
