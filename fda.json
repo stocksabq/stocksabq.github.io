@@ -1,22 +1,55 @@
 {
   "version": 2,
-  "updated": "2026-12-16T12:27:58.397822+00:00",
+  "updated": "2026-12-16T13:41:20.317053+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 74,
+    "documents": 135,
     "skipped": {
-      "form": 241,
-      "unmatched_cik": 5,
-      "security_type": 17
+      "form": 194,
+      "unmatched_cik": 12,
+      "security_type": 21
     },
-    "scanned": 37,
-    "total": 1,
+    "scanned": 73,
+    "total": 4,
     "errors": 0
   },
   "items": [
+    {
+      "ticker": "IRON",
+      "company": "Disc Medicine, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1816736/000119312526498524/iron-ex99_1.htm",
+      "evidence": "eps DISC-3405 RESTORE-PV update Initial data from Phase 1b in sickle cell disease Closing Remarks and Q&A Session Summary and Next Steps Supported by a strong cash position with runway into 2030 Program Summary Next Steps Bitopertin Heme Synthesis Modulation APOLLO met both co-primary and all secondary endpoints Similar benefit observed across adult and adolescent populations NDA resubmission expected by end of 2026, followed by communication of PDUFA action date FDA decision expected by mid-2027, followed by potential commercial launch MAA submission expected in H2 2027 Selcodebart Hepcidin Suppression RALLY-MF Phase 2 data show consistently strong anemia response rates across MF subpopulations RALLY-IBD Phase 2 study ongoing Initiation of ELEVATE-nTD and ELEVATE-TD by mid-2027 Initial RALLY-IBD Phase 2 data expected in 2027 DISC-3405 Hepcidin Induction Updated RESTORE-PV Phase 2 data support up to Q4W dosing interval Initial SCD Phase 1b data provide evidence of proposed mechanistic engagement RESTORE-PV topline data expected in H1 2027 PV Phase 3 initiation expected in H2 2027 Addition",
+      "filing_updated": "2026-12-16T08:04:07-05:00"
+    },
+    {
+      "ticker": "HRMY",
+      "company": "Harmony Biosciences Holdings, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-ex99d2.htm",
+      "evidence": "urelis | All rights reserved. KEY TAKEAWAY Strong Epilepsy Franchise with Potential For Additional BD Deals Acute Seizure Medication VALTOCO® COMMERCIAL • FDA-approved diazepam nasal spray for seizure clusters • Patients 2 years of age and older • 100% Overlap with Future EPX-100 HCP Targets Chronic Rare Epilepsies EPX-100 PHASE 3 • ARGUS in Dravet syndrome and LIGHTHOUSE in Lennox-Gastaut syndrome • Topline data expected in mid-2027 • Potential PDUFA in 2028 Longer-Term Innovation CBS-104 RESEARCH • Cell replacement therapy for refractory epilepsy • Research collaboration with CiRC Biosciences EPX-100 and CBS-104 are investigational and have not been approved by the FDA. Well-positioned across the continuum of epilepsy care, from acute seizure medication to chronic management EPX-100: One of Most Advanced 5-HT2 (Serotonin) Agonist Programs in DEEs 11 ESTABLISHED 5-HT2 (SEROTONIN) AGONIST MECHANISM OF ACTION ONGOING PHASE 3 TRIALS IN LENNOX-GASTAUT SYNDROME & DRAVET SYNDROME TLD expected mid-2027; Anticipated PDUFA dates in 2028 SAFETY: POTENTIAL TO OFFER A UNIQUE RISK/BENEFIT PROPOSITION",
+      "filing_updated": "2026-12-16T07:30:16-05:00"
+    },
+    {
+      "ticker": "HRMY",
+      "company": "Harmony Biosciences Holdings, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-ex99d2.htm",
+      "evidence": "tion with CiRC Biosciences EPX-100 and CBS-104 are investigational and have not been approved by the FDA. Well-positioned across the continuum of epilepsy care, from acute seizure medication to chronic management EPX-100: One of Most Advanced 5-HT2 (Serotonin) Agonist Programs in DEEs 11 ESTABLISHED 5-HT2 (SEROTONIN) AGONIST MECHANISM OF ACTION ONGOING PHASE 3 TRIALS IN LENNOX-GASTAUT SYNDROME & DRAVET SYNDROME TLD expected mid-2027; Anticipated PDUFA dates in 2028 SAFETY: POTENTIAL TO OFFER A UNIQUE RISK/BENEFIT PROPOSITION No additional laboratory or special safety monitoring BID DOSING REGIMEN Convenient for patients and caregivers Phase 3 Topline Data Expected Mid-2027 Harmony Biosciences | Acquisition of Neurelis | All rights reserved. EPX-100: 18-month Data from the OLE part of Phase 3 ARGUS study in DS 12 DATA PRESENTED AT AMERICAN EPILEPSY SOCIETY (AES) MEETING (DEC 2026) IN PATIENTS EXPOSED TO EPX-100 FOR AT LEAST 18- MONTHS: • Seizure reduction: ~57% median reduction in countable motor seizures per 28 days (CMS-28) compared to Baseline. • Responder rates: Around 60% of participa",
+      "filing_updated": "2026-12-16T07:30:16-05:00"
+    },
     {
       "ticker": "EYPT",
       "company": "EyePoint, Inc. - Common Stock",
