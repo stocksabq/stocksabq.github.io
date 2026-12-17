@@ -1,88 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-17T14:32:12.389934+00:00",
+  "updated": "2026-12-17T15:25:44.119832+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 156,
+    "documents": 46,
     "skipped": {
-      "form": 193,
-      "unmatched_cik": 6,
-      "security_type": 18,
-      "link_or_duplicate": 1
+      "form": 263,
+      "unmatched_cik": 8,
+      "security_type": 3
     },
-    "scanned": 82,
-    "total": 6,
+    "scanned": 26,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "DRTS",
-      "company": "Alpha Tau Medical Ltd. - Ordinary Shares",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1871321/000121390026130299/ea0315807-6k_alpha.htm",
-      "evidence": "316 Alpha Tau Medical Ltd. (Exact Name of Registrant as Specified in Its Charter) Kiryat HaMada St. 5 Jerusalem, Israel 9777605 +972 (3) 577-4115 (Address of principal executive offices) Indicate by check mark whether the registrant files or will file annual reports under cover of Form 20-F or Form 40-F. Form 20-F ☒ Form 40-F ☐ CONTENTS On December 17, 2026, Alpha Tau Medical Ltd. (the “Company”) issued a press release titled “Alpha Tau Receives FDA Approval to Initiate First Alpha DaRT® Clinical Trial for Recurrent Brain Metastases.” A copy of this press release is attached to this Form 6-K as Exhibit 99.1. 1 EXHIBIT INDEX Exhibit No. Description 99.1 Press release dated December 17, 2026. 2 SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, as amended, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. Alpha Tau Medical Ltd. Date: December 17, 2026 By: /s/ Uzi Sofer Uzi Sofer Chief Executive Officer 3",
-      "filing_updated": "2026-12-17T08:30:25-05:00"
-    },
-    {
-      "ticker": "DRTS",
-      "company": "Alpha Tau Medical Ltd. - Ordinary Shares",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1871321/000121390026130299/ea031580701ex99-1.htm",
-      "evidence": "EX-99.1 2 ea031580701ex99-1.htm PRESS RELEASE DATED DECEMBER 17, 2026 Exhibit 99.1 Alpha Tau Receives FDA Approval to Initiate First Alpha DaRT ® Clinical Trial for Recurrent Brain Metastases – Approval of multi-center OUTSMART pilot study marks Alpha Tau’s sixth currently active U.S. IDE – – Study to enroll up to 10 U.S. patients whose brain metastases recurred after radiation and who are not amenable to surgery – – Over 200,000 new cases of brain metastases are diagnosed in the U.S. each year, with an estimated 20% failure rate of current standard of care radiation treatment – JERUSALEM, Dec. 17, 2026 -- Alpha Tau Medical Ltd. (“Alpha Tau”, or the “Company”) (NASDAQ/TASE: DRTS, DRTSW), the developer of the innovative alpha-radiation cancer therapy Alph",
-      "filing_updated": "2026-12-17T08:30:25-05:00"
-    },
-    {
-      "ticker": "NXTC",
-      "company": "NextCure, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1661059/000119312526500385/d190678dex992.htm",
-      "evidence": "ng Greater China) license to develop, manufacture and commercialize AVR-001, which we in-licensed from Hansoh. The IL-23 pathway is one of the most extensively validated targets in immunology, and injectable monoclonal antibodies that inhibit IL-23 signaling have become established therapies for moderate-to-severe plaque psoriasis and have also demonstrated clinical benefit in psoriatic arthritis and inflammatory bowel disease. In 2026, the U.S. FDA approved the first oral IL-23 receptor-targeted therapy for the treatment of adults with moderate-to-severe plaque psoriasis who are candidates for systemic therapy or phototherapy, validating the potential of oral IL-23-targeted therapies as a new treatment modality. While this approval expands therapeutic options for patients who prefer an oral treatment, we believe there remains an opportunity to develop differentiated oral IL-23 therapies with alternative dosing regimens and product profiles. We believe an oral therapy that combines efficacy approaching that demonstrated by injectable IL-23-targeted therapies with the convenience of once-weekly o",
-      "filing_updated": "2026-12-17T08:17:21-05:00"
-    },
-    {
-      "ticker": "NXTC",
-      "company": "NextCure, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1661059/000119312526500385/d190678dex992.htm",
-      "evidence": "L-23 pathway has been extensively validated as a therapeutic target. Initial therapies targeted the shared p40 subunit of IL-12 and IL-23, including ustekinumab. More recently, selective inhibitors targeting the IL-23-specific p19 subunit, including guselkumab, risankizumab and tildrakizumab, have demonstrated substantial clinical efficacy and favorable long-term safety across plaque psoriasis and additional IL-23-mediated diseases. In 2026, the FDA approved the first oral IL-23-targeted therapy for adults with moderate-to-severe plaque psoriasis who are candidates for systemic therapy or phototherapy, establishing oral IL-23 inhibition as a clinically validated therapeutic approach. Clinical benefits have also been demonstrated for IL-23 pathway inhibition in psoriatic arthritis and inflammatory bowel disease. Although both injectable biologics and the recently approved oral IL-23 therapy provide effective treatment options, we believe there remains an opportunity to develop differentiated therapies within the class. AVR-001 is an orally administered peptide designed to selectively antagonize t",
-      "filing_updated": "2026-12-17T08:17:21-05:00"
-    },
-    {
-      "ticker": "NXTC",
-      "company": "NextCure, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1661059/000119312526500385/d190678dex992.htm",
-      "evidence": "produced lower skin-clearance rates than the leading injectable IL-23 biologics. Apremilast, a phosphodiesterase 4 inhibitor, offers an established oral treatment option but has comparatively modest efficacy. Deucravacitinib, an oral selective TYK2 inhibitor, has expanded the range of targeted oral therapies but has not demonstrated the skin-clearance rates reported in pivotal trials of the leading injectable IL-23 inhibitors. In March 2026, the FDA approved icotrokinra, an oral peptide IL-23 receptor antagonist, for moderate-to-severe plaque psoriasis. Icotrokinra is administered once daily upon waking on an empty stomach with water, and patients are instructed to wait at least 30 minutes before eating. We believe there remains an opportunity for oral therapy that provides high levels of efficacy and favorable tolerability together with a differentiated and convenient dosing regimen. However, the efficacy, safety, tolerability and dosing advantages of AVR-001 relative to approved therapies will need to be established in future clinical trials. To date, no head-to-head clinical trials comparing ",
-      "filing_updated": "2026-12-17T08:17:21-05:00"
-    },
-    {
-      "ticker": "DCOY",
-      "company": "Decoy Therapeutics Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1615219/000119312526500289/dcoy-ex99_1.htm",
-      "evidence": "r of Quality Adjusted Life-Years (QALY) foregone in the case of mortality. Efficacy assumed equal to Xocova. Total Addressable Market (TAM) Based on documented frequency of exposure across all covered viruses, total patients under the designated label, and a maximum price assumed to be equal to ‘Value per Course’. Detailed assumptions and support available upon request. 4 B A2 DCOY605 CLINICAL PATH Efficient Clinical Path Based on Precedent from FDA Approved PEP Drug. Xocova’s SCORPIO PEP study sets FDA precedent for PEP trial design which can be optimized for Decoy’s target indication. 1 Post-transplant and other severe immunocompromised, COPD Group E (high exacerbation) 2 Xocova SCORPIO PEP design in FDA’s Review Documents: https://www.accessdata.fda.gov/drugsatfda_docs/NDA/2026/220442Orig1s000OtherR.pdf Ph 1 Ph 2a Ph 2b/3 Registrational Trial SAD MAD Safety PK/PD Challenge Study(ies) Human POC Dose/Therapeutic Index Duration of protection High-Risk1 Pan-Coronavirus PEP Accepted Primary Endpoint: Prevention of infection post-exposure Household ‘Ring PEP’ design2 President: SCORPIO PEP (N=2,387",
-      "filing_updated": "2026-12-17T07:02:13-05:00"
-    }
-  ]
+  "items": []
 }
