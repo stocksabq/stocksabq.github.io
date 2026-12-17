@@ -1,5 +1,5 @@
 {
-  "market_requests": 22,
+  "market_requests": 21,
   "market_http_errors": {
     "400": 6
   },
@@ -9,8 +9,8 @@
   "market_missing_symbols": [
     "ANG-PD"
   ],
-  "market_symbols_requested": 276,
-  "market_symbols_received": 275,
+  "market_symbols_requested": 273,
+  "market_symbols_received": 272,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "ANG-PD": "400"

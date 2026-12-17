@@ -4445,36 +4445,12 @@
     "date": "2026-12-15T17:24:44-05:00"
   },
   {
-    "ticker": "SMTK",
-    "company": "SmartKem, Inc.",
-    "exchange": "Nasdaq",
-    "type": "S-4/A",
-    "url": "https://www.sec.gov/Archives/edgar/data/1817760/000110465926136994/0001104659-26-136994-index.htm",
-    "date": "2026-12-14T17:03:38-05:00"
-  },
-  {
-    "ticker": "DASH",
-    "company": "DoorDash, Inc.",
-    "exchange": "Nasdaq",
-    "type": "S-4",
-    "url": "https://www.sec.gov/Archives/edgar/data/1792789/000114036126048031/0001140361-26-048031-index.htm",
-    "date": "2026-12-14T16:38:04-05:00"
-  },
-  {
     "ticker": "BRN",
     "company": "BARNWELL INDUSTRIES INC",
     "exchange": "NYSE",
     "type": "DEFM14A",
     "url": "https://www.sec.gov/Archives/edgar/data/10048/000114036126048185/0001140361-26-048185-index.htm",
     "date": "2026-12-15T17:08:29-05:00"
-  },
-  {
-    "ticker": "INSM",
-    "company": "INSMED Inc",
-    "exchange": "Nasdaq",
-    "type": "PREM14A",
-    "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126047921/0001140361-26-047921-index.htm",
-    "date": "2026-12-14T09:08:35-05:00"
   },
   {
     "ticker": "AZO",
