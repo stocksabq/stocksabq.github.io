@@ -1,0 +1,112 @@
+name: Test StockSabq Catalysts V3
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: stocksabq-catalysts-v3-test
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        kind:
+        - rights
+        - fda
+    steps:
+    - uses: actions/checkout@v5
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+    - run: pip install beautifulsoup4 lxml
+    - name: Scan SEC and validate
+      env:
+        SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        KIND: ${{ matrix.kind }}
+      run: "set -euo pipefail\ntest -n \"$SEC_CONTACT\"\ncat > /tmp/catalysts.py <<'PYTHON'\n\
+        import os,json,re,time,datetime as dt,urllib.request,concurrent.futures\n\
+        from pathlib import Path\nfrom bs4 import BeautifulSoup\nUTC=dt.timezone.utc\n\
+        FORMS={'8-K','6-K','DEFM14A','S-4','S-4/A','8-K/A','6-K/A','F-4','F-4/A','425'}\n\
+        PAT={'rights':re.compile(r'\\b(?:business combination|merger)\\b',re.I),'fda':re.compile(r'\\\
+        b(?:PDUFA|Prescription Drug User Fee Act|FDA approval|FDA approved|complete\
+        \ response letter|FDA action date)\\b',re.I)}\nRIGHT=re.compile(r'\\b(?:right\
+        \ to receive|each right|rights will convert|rights entitle)\\b',re.I)\nSTATUS=re.compile(r'\\\
+        b(?:approved|closing|close|completed|terminated|termination|consummation)\\\
+        b',re.I)\ndef extract(kind,text):\n text=' '.join(text.split()); hits=[]\n\
+        \ for m in PAT[kind].finditer(text):\n  s=text[max(0,m.start()-450):m.end()+650]\n\
+        \  if kind=='rights' and not (RIGHT.search(s) and STATUS.search(s)): continue\n\
+        \  if s not in hits: hits.append(s)\n  if len(hits)>=3: break\n return hits\n\
+        \ndef parse_entry(e):\n title=e.title.get_text(strip=True) if e.title else\
+        \ ''\n category=e.find('category')\n form=title.split(' - ')[0].strip().upper()\n\
+        \ if form not in FORMS:\n  form=(category.get('term','') if category is not\
+        \ None else '').strip().upper()\n link=e.find('link',href=True)\n url=link['href']\
+        \ if link else ''\n from urllib.parse import urlsplit\n path=urlsplit(url).path\n\
+        \ m=re.search(r'/Archives/edgar/data/(\\d+)/',path,re.I)\n if not m: m=re.search(r'\\\
+        ((\\d{1,10})\\)',title)\n return form.strip().upper(),m.group(1).lstrip('0')\
+        \ if m else '',url\ndef selftest():\n for title in ('8-K - Example (123456)\
+        \ (Filer)','8-K - Example (0000123456) (Filer)'):\n  e=BeautifulSoup(f'<entry><title>{title}</title><category\
+        \ term=\"8-K\"/><link href=\"https://www.sec.gov/Archives/edgar/data/123456/abc-index.htm\"\
+        /></entry>','xml').entry\n  assert parse_entry(e)==('8-K','123456','https://www.sec.gov/Archives/edgar/data/123456/abc-index.htm')\n\
+        \ assert parse_entry(BeautifulSoup('<entry><title>6-K - Example (123456)</title></entry>','xml').entry)[:2]==('6-K','123456')\n\
+        \ assert extract('rights','The business combination was approved. Each right\
+        \ will convert into one tenth of a share at closing.')\n assert not extract('rights','The\
+        \ merger was approved. Each warrant may be exercised.')\n assert extract('fda','The\
+        \ FDA assigned a PDUFA target action date of January 12, 2027.')\n assert\
+        \ not extract('fda','The company reported revenue.')\n assert parse_entry(BeautifulSoup('<entry><title>8-K\
+        \ - Example (123456) (Filer)</title><category term=\"Filer\"/><link href=\"\
+        https://www.sec.gov/Archives/edgar/data/123456/abc-index.htm\"/></entry>','xml').entry)[0]=='8-K'\n\
+        \ assert parse_entry(BeautifulSoup('<entry><title>Unknown</title><category\
+        \ term=\"6-K\"/></entry>','xml').entry)[0]=='6-K'\n print('9 synthetic tests\
+        \ passed')\ndef fetch(url):\n for i in range(3):\n  try:\n   time.sleep(.25)\n\
+        \   with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':os.environ['SEC_CONTACT'],'Accept-Encoding':'identity'}),timeout=35)\
+        \ as r: return r.read()\n  except Exception:\n   if i==2: raise\n   time.sleep(2**i)\n\
+        def run(kind):\n directory=json.loads(Path('stocks-directory.json').read_text())['items'];\
+        \ by={}\n for x in directory:\n  if str(x.get('exchange','')).upper() not\
+        \ in {'NASDAQ','NYSE','NYSE AMERICAN'}: continue\n  cik=str(x.get('cik') or\
+        \ '').lstrip('0'); symbol=x.get('ticker') or x.get('symbol')\n  if cik and\
+        \ symbol: by.setdefault(cik,[]).append(x)\n # SEC current Atom feed, bounded\
+        \ recent scan; never imply complete coverage.\n rows=[]; errors=[]; seen=set();\
+        \ scanned=0; received=0; skipped={}; documents=0\n def skip(reason): skipped[reason]=skipped.get(reason,0)+1\n\
+        \ from urllib.parse import urlencode\n forms=('8-K','6-K','DEFM14A','S-4','F-4','425')\
+        \ if kind=='rights' else ('8-K','6-K')\n for requested in forms:\n  soup=BeautifulSoup(fetch('https://www.sec.gov/cgi-bin/browse-edgar?'+urlencode({'action':'getcurrent','type':requested,'count':100,'output':'atom','owner':'exclude'})),'xml')\n\
+        \  entries=soup.find_all('entry')\n  print('FEED',requested,'entries',len(entries),flush=True)\n\
+        \  if not entries: continue\n  for e in entries:\n   received+=1\n   form,cik,link=parse_entry(e)\n\
+        \   if form not in FORMS:\n    if skipped.get('form',0)<5: print('UNRECOGNIZED\
+        \ FORM',repr(form),repr(e.title.get_text() if e.title else ''),flush=True)\n\
+        \    skip('form'); continue\n   if not cik: skip('missing_cik'); continue\n\
+        \   stocks=by.get(cik,[])\n   if not stocks: skip('unmatched_cik'); continue\n\
+        \   if kind=='rights': stocks=[x for x in stocks if x.get('security_type')=='RIGHT'\
+        \ or x.get('security_type_candidate')=='RIGHT']\n   else: stocks=[x for x\
+        \ in stocks if x.get('security_type_candidate') in ('COMMON_STOCK','ORDINARY_SHARE','ADR_ADS')\
+        \ or x.get('security_type') in ('COMMON_STOCK','ORDINARY_SHARE','ADR_ADS')]\n\
+        \   if not stocks: skip('security_type'); continue\n   if not link.startswith('https://www.sec.gov/Archives/')\
+        \ or link in seen: skip('link_or_duplicate'); continue\n   seen.add(link)\n\
+        \   try:\n    page=BeautifulSoup(fetch(link),'html.parser'); table=page.find('table',class_='tableFile');\
+        \ docs=[]\n    if table:\n     for tr in table.find_all('tr'):\n      cells=tr.find_all('td');\
+        \ a=tr.find('a',href=True)\n      if len(cells)>=4 and a and (cells[3].get_text(strip=True)\
+        \ in FORMS or cells[3].get_text(strip=True).startswith('EX-99')):\n      \
+        \ from urllib.parse import urljoin\n       u=urljoin(link,a['href']); u=u.replace('/ix?doc=','').replace('/ixviewer/doc/action?doc=','');\n\
+        \       if u.startswith('https://www.sec.gov/Archives/') and u.endswith(('.htm','.html','.txt')):\
+        \ docs.append(u)\n    if not docs: raise RuntimeError('No supported document')\n\
+        \    scanned+=1\n    for u in docs[:4]:\n     text=BeautifulSoup(fetch(u),'html.parser').get_text('\
+        \ ',strip=True)\n     documents+=1\n     for evidence in extract(kind,text):\n\
+        \      for x in stocks:\n       rows.append({'ticker':x.get('ticker') or x.get('symbol'),'company':x.get('company'),'exchange':x.get('exchange'),'classification':'MANUAL_REVIEW','verified':False,'form':form,'url':u,'evidence':evidence,'filing_updated':e.updated.get_text()\
+        \ if e.updated else None})\n   except Exception as ex: errors.append({'url':link,'error':str(ex)[:200]})\n\
+        \ print(kind, 'received',received,'scanned',scanned,'documents',documents,'skipped',skipped,flush=True)\n\
+        \ \n print('DOCUMENT ERRORS',len(errors),errors[:5],flush=True)\n unique={(r['ticker'],r['url'],r['evidence']):r\
+        \ for r in rows}\n out={'version':3,'test_only':True,'updated':dt.datetime.now(UTC).isoformat(),'coverage_complete':False,'verified':False,'source':'SEC\
+        \ recent filings','stats':{'received':received,'documents':documents,'skipped':skipped,'scanned':scanned,'total':len(unique),'errors':len(errors),'error_samples':errors[:10]},'items':list(unique.values())}\n\
+        \ Path(kind+'-v3-test.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\n\
+        \ print(kind, out['stats'])\n if not scanned or not documents: raise RuntimeError('Zero\
+        \ documents scanned; test failed')\nif __name__=='__main__':\n import sys\n\
+        \ selftest()\n if len(sys.argv)>1: run(sys.argv[1])\nPYTHON\npython /tmp/catalysts.py\
+        \ \"$KIND\"\n"
+    - uses: actions/upload-artifact@v4
+      with:
+        name: ${{ matrix.kind }}-v3-test
+        path: ${{ matrix.kind }}-v3-test.json
+        if-no-files-found: warn
+      if: ${{ always() }}
