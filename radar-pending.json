@@ -4613,6 +4613,22 @@
     "date": "2026-12-15T17:08:29-05:00"
   },
   {
+    "ticker": "NMTC",
+    "company": "NEUROONE MEDICAL TECHNOLOGIES Corp",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1500198/000121390026130282/0001213900-26-130282-index.htm",
+    "date": "2026-12-17T08:00:41-05:00"
+  },
+  {
+    "ticker": "FDS",
+    "company": "FACTSET RESEARCH SYSTEMS INC",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1013237/000162828026079909/0001628280-26-079909-index.htm",
+    "date": "2026-12-17T07:05:24-05:00"
+  },
+  {
     "ticker": "NPWR",
     "company": "Net Power Inc.",
     "exchange": "NYSE",
@@ -4635,6 +4651,14 @@
     "type": "8-K",
     "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008122/0001171843-26-008122-index.htm",
     "date": "2026-12-16T17:30:16-05:00"
+  },
+  {
+    "ticker": "AUUD",
+    "company": "AUDDIA INC.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1554818/000168316826009590/0001683168-26-009590-index.htm",
+    "date": "2026-12-16T17:15:17-05:00"
   },
   {
     "ticker": "ROG",
@@ -4661,12 +4685,36 @@
     "date": "2026-12-16T17:00:28-05:00"
   },
   {
-    "ticker": "LVWR",
-    "company": "LiveWire Group, Inc.",
+    "ticker": "NIVF",
+    "company": "NewGen Global Ltd",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1981662/000121390026130281/0001213900-26-130281-index.htm",
+    "date": "2026-12-17T08:00:16-05:00"
+  },
+  {
+    "ticker": "RADX",
+    "company": "Radiopharm Theranostics Ltd",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1949257/000121390026130278/0001213900-26-130278-index.htm",
+    "date": "2026-12-17T08:00:16-05:00"
+  },
+  {
+    "ticker": "BGSI",
+    "company": "Boyd Group Services Inc.",
     "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000148/0001898795-26-000148-index.htm",
-    "date": "2026-12-16T16:40:16-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2091467/000119312526500367/0001193125-26-500367-index.htm",
+    "date": "2026-12-17T08:00:03-05:00"
+  },
+  {
+    "ticker": "AUST",
+    "company": "Austin Gold Corp.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1817740/000106299326006588/0001062993-26-006588-index.htm",
+    "date": "2026-12-17T07:03:10-05:00"
   },
   {
     "ticker": "SKHY",
@@ -4805,12 +4853,36 @@
     "date": "2026-12-16T16:32:03-05:00"
   },
   {
+    "ticker": "PRFX",
+    "company": "PRF Technologies Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1801834/000117891326005744/0001178913-26-005744-index.htm",
+    "date": "2026-12-16T16:15:12-05:00"
+  },
+  {
     "ticker": "MTEK",
     "company": "Maris Tech Ltd.",
     "exchange": "Nasdaq",
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1872964/000118518526006075/0001185185-26-006075-index.htm",
     "date": "2026-12-16T16:13:59-05:00"
+  },
+  {
+    "ticker": "TMCR",
+    "company": "Metals Royalty Co Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926137876/0001104659-26-137876-index.htm",
+    "date": "2026-12-16T16:10:20-05:00"
+  },
+  {
+    "ticker": "JL",
+    "company": "J-Long Group Ltd",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1948436/000121390026130135/0001213900-26-130135-index.htm",
+    "date": "2026-12-16T16:07:00-05:00"
   },
   {
     "ticker": "PAM",
@@ -4821,6 +4893,14 @@
     "date": "2026-12-16T16:06:38-05:00"
   },
   {
+    "ticker": "ELLO",
+    "company": "Ellomay Capital Ltd.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/946394/000121390026130134/0001213900-26-130134-index.htm",
+    "date": "2026-12-16T16:06:16-05:00"
+  },
+  {
     "ticker": "BTCT",
     "company": "BTC Digital Ltd.",
     "exchange": "Nasdaq",
@@ -4829,12 +4909,28 @@
     "date": "2026-12-16T16:05:32-05:00"
   },
   {
+    "ticker": "CCTG",
+    "company": "CCSC Technology International Holdings Ltd",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1931717/000121390026130128/0001213900-26-130128-index.htm",
+    "date": "2026-12-16T16:05:01-05:00"
+  },
+  {
     "ticker": "ARGX",
     "company": "ARGENX SE",
     "exchange": "Nasdaq",
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1697862/000110465926137865/0001104659-26-137865-index.htm",
     "date": "2026-12-16T16:00:59-05:00"
+  },
+  {
+    "ticker": "BCS",
+    "company": "BARCLAYS PLC",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/312069/000165495426010583/0001654954-26-010583-index.htm",
+    "date": "2026-12-16T14:13:04-05:00"
   },
   {
     "ticker": "GMAB",
@@ -4853,12 +4949,28 @@
     "date": "2026-12-16T13:38:53-05:00"
   },
   {
+    "ticker": "STM",
+    "company": "STMicroelectronics N.V.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001106/0000947871-26-001106-index.htm",
+    "date": "2026-12-16T13:03:28-05:00"
+  },
+  {
     "ticker": "CRGO",
     "company": "Freightos Ltd",
     "exchange": "Nasdaq",
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1927719/000110465926137767/0001104659-26-137767-index.htm",
     "date": "2026-12-16T12:23:51-05:00"
+  },
+  {
+    "ticker": "HAFN",
+    "company": "Hafnia Ltd",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1815779/000114036126048276/0001140361-26-048276-index.htm",
+    "date": "2026-12-16T12:12:44-05:00"
   },
   {
     "ticker": "COOT",
@@ -4875,6 +4987,14 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1434265/000143426526000184/0001434265-26-000184-index.htm",
     "date": "2026-12-16T11:48:07-05:00"
+  },
+  {
+    "ticker": "STM",
+    "company": "STMicroelectronics N.V.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001103/0000947871-26-001103-index.htm",
+    "date": "2026-12-16T11:44:58-05:00"
   },
   {
     "ticker": "MT",
@@ -5051,101 +5171,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/2016337/000121390026129929/0001213900-26-129929-index.htm",
     "date": "2026-12-16T08:05:14-05:00"
-  },
-  {
-    "ticker": "VVVV",
-    "company": "vVARDIS Holding AG",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1907709/000095010326019329/0000950103-26-019329-index.htm",
-    "date": "2026-12-16T08:04:38-05:00"
-  },
-  {
-    "ticker": "BTQ",
-    "company": "BTQ Technologies Corp.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1821866/000127956926001164/0001279569-26-001164-index.htm",
-    "date": "2026-12-16T08:01:20-05:00"
-  },
-  {
-    "ticker": "PMA",
-    "company": "PMA Graphene Technology Group Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1956166/000149315226056960/0001493152-26-056960-index.htm",
-    "date": "2026-12-16T08:00:20-05:00"
-  },
-  {
-    "ticker": "SRAD",
-    "company": "Sportradar Group AG",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1836470/000110465926137609/0001104659-26-137609-index.htm",
-    "date": "2026-12-16T08:00:18-05:00"
-  },
-  {
-    "ticker": "RADX",
-    "company": "Radiopharm Theranostics Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1949257/000121390026129928/0001213900-26-129928-index.htm",
-    "date": "2026-12-16T08:00:09-05:00"
-  },
-  {
-    "ticker": "AIFU",
-    "company": "AIFU Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1413855/000121390026129926/0001213900-26-129926-index.htm",
-    "date": "2026-12-16T08:00:09-05:00"
-  },
-  {
-    "ticker": "DEFT",
-    "company": "Defi Technologies, Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1888274/000127956926001163/0001279569-26-001163-index.htm",
-    "date": "2026-12-16T07:59:17-05:00"
-  },
-  {
-    "ticker": "PUK",
-    "company": "PRUDENTIAL PLC",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1116578/000165495426010572/0001654954-26-010572-index.htm",
-    "date": "2026-12-16T07:44:46-05:00"
-  },
-  {
-    "ticker": "HSBC",
-    "company": "HSBC HOLDINGS PLC",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010570/0001654954-26-010570-index.htm",
-    "date": "2026-12-16T07:27:08-05:00"
-  },
-  {
-    "ticker": "AIIO",
-    "company": "ROBO.AI INC.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1932737/000121390026129914/0001213900-26-129914-index.htm",
-    "date": "2026-12-16T07:16:16-05:00"
-  },
-  {
-    "ticker": "ELBM",
-    "company": "Electra Battery Materials Corp",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1907184/000117184326008078/0001171843-26-008078-index.htm",
-    "date": "2026-12-16T07:15:04-05:00"
-  },
-  {
-    "ticker": "KNOP",
-    "company": "KNOT Offshore Partners LP",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1564180/000110465926137575/0001104659-26-137575-index.htm",
-    "date": "2026-12-16T07:00:22-05:00"
   }
 ]
