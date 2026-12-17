@@ -1,20 +1,32 @@
 {
   "version": 2,
-  "updated": "2026-12-17T11:21:02.252300+00:00",
+  "updated": "2026-12-17T12:20:51.819430+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 45,
+    "documents": 81,
     "skipped": {
-      "unmatched_cik": 2,
-      "form": 271,
-      "security_type": 4
+      "form": 243,
+      "security_type": 14,
+      "unmatched_cik": 1
     },
-    "scanned": 23,
-    "total": 0,
+    "scanned": 42,
+    "total": 1,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "DCOY",
+      "company": "Decoy Therapeutics Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1615219/000119312526500289/dcoy-ex99_1.htm",
+      "evidence": "r of Quality Adjusted Life-Years (QALY) foregone in the case of mortality. Efficacy assumed equal to Xocova. Total Addressable Market (TAM) Based on documented frequency of exposure across all covered viruses, total patients under the designated label, and a maximum price assumed to be equal to ‘Value per Course’. Detailed assumptions and support available upon request. 4 B A2 DCOY605 CLINICAL PATH Efficient Clinical Path Based on Precedent from FDA Approved PEP Drug. Xocova’s SCORPIO PEP study sets FDA precedent for PEP trial design which can be optimized for Decoy’s target indication. 1 Post-transplant and other severe immunocompromised, COPD Group E (high exacerbation) 2 Xocova SCORPIO PEP design in FDA’s Review Documents: https://www.accessdata.fda.gov/drugsatfda_docs/NDA/2026/220442Orig1s000OtherR.pdf Ph 1 Ph 2a Ph 2b/3 Registrational Trial SAD MAD Safety PK/PD Challenge Study(ies) Human POC Dose/Therapeutic Index Duration of protection High-Risk1 Pan-Coronavirus PEP Accepted Primary Endpoint: Prevention of infection post-exposure Household ‘Ring PEP’ design2 President: SCORPIO PEP (N=2,387",
+      "filing_updated": "2026-12-17T07:02:13-05:00"
+    }
+  ]
 }
