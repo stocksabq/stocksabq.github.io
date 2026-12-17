@@ -1,20 +1,87 @@
 {
   "version": 2,
-  "updated": "2026-12-16T22:19:27.849265+00:00",
+  "updated": "2026-12-17T13:42:37.379844+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 9,
+    "documents": 5,
     "skipped": {
-      "form": 261,
-      "security_type": 29,
-      "unmatched_cik": 6
+      "form": 203,
+      "security_type": 91,
+      "unmatched_cik": 3
     },
-    "scanned": 4,
-    "total": 0,
+    "scanned": 3,
+    "total": 6,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "MKLYR",
+      "company": "McKinley Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2067592/000121390026130286/ea0314209-8k425_mckinley.htm",
+      "evidence": "nder an effective registration statement or Rule 144. Following an event of default under the Additional Notes, a holder may accelerate its Additional Note at the greater of 115% of outstanding principal amount of the Additional Notes and an as-converted value, plus other amounts owed. Default interest then accrues at 18% per year. Commitment Shares As consideration for the execution of Purchase Agreement and the funding of the Bridge Notes, the Merger Notes and the Additional Notes, concurrently with the initial closing, Space-Eyes issued to the Purchasers such number of shares of its common stock which following the effective time of the Merger, will be cancelled and converted into the right to receive 3,594,775 shares of common stock of McKinley (the “Commitment Shares”). The Commitment Shares are to be included in the registration statement on Form S-4 filed in connection with the Merger, and each Purchaser’s sales of Commitment Shares are subject to a daily volume limitation equal to 15% of the daily trading volume of the common stock. Registration Rights At the initial closing, McKin",
+      "filing_updated": "2026-12-17T08:07:24-05:00"
+    },
+    {
+      "ticker": "MKLYR",
+      "company": "McKinley Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2067592/000121390026130286/ea0314209-8k425_mckinley.htm",
+      "evidence": "cipal amount of the Additional Notes and an as-converted value, plus other amounts owed. Default interest then accrues at 18% per year. Commitment Shares As consideration for the execution of Purchase Agreement and the funding of the Bridge Notes, the Merger Notes and the Additional Notes, concurrently with the initial closing, Space-Eyes issued to the Purchasers such number of shares of its common stock which following the effective time of the Merger, will be cancelled and converted into the right to receive 3,594,775 shares of common stock of McKinley (the “Commitment Shares”). The Commitment Shares are to be included in the registration statement on Form S-4 filed in connection with the Merger, and each Purchaser’s sales of Commitment Shares are subject to a daily volume limitation equal to 15% of the daily trading volume of the common stock. Registration Rights At the initial closing, McKinley and Space-Eyes entered into a registration rights agreement (the “Initial Registration Rights Agreement”) with the Purchasers pursuant to which the Purchasers are entitled to certain resale regi",
+      "filing_updated": "2026-12-17T08:07:24-05:00"
+    },
+    {
+      "ticker": "MKLYR",
+      "company": "McKinley Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2067592/000121390026130286/ea0314209-8k425_mckinley.htm",
+      "evidence": "e Merger Notes and the Additional Notes, concurrently with the initial closing, Space-Eyes issued to the Purchasers such number of shares of its common stock which following the effective time of the Merger, will be cancelled and converted into the right to receive 3,594,775 shares of common stock of McKinley (the “Commitment Shares”). The Commitment Shares are to be included in the registration statement on Form S-4 filed in connection with the Merger, and each Purchaser’s sales of Commitment Shares are subject to a daily volume limitation equal to 15% of the daily trading volume of the common stock. Registration Rights At the initial closing, McKinley and Space-Eyes entered into a registration rights agreement (the “Initial Registration Rights Agreement”) with the Purchasers pursuant to which the Purchasers are entitled to certain resale registration rights with respect to (i) shares of common stock issuable on conversion of the Bridge Notes and the Merger Notes; (ii) shares issued or issuable as interest or principal on the Merger Notes; and (iii) shares issuable on exercise of the Brid",
+      "filing_updated": "2026-12-17T08:07:24-05:00"
+    },
+    {
+      "ticker": "MKLYR",
+      "company": "McKinley Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2067592/000121390026130284/ea0314209-8k425_mckinley.htm",
+      "evidence": "nder an effective registration statement or Rule 144. Following an event of default under the Additional Notes, a holder may accelerate its Additional Note at the greater of 115% of outstanding principal amount of the Additional Notes and an as-converted value, plus other amounts owed. Default interest then accrues at 18% per year. Commitment Shares As consideration for the execution of Purchase Agreement and the funding of the Bridge Notes, the Merger Notes and the Additional Notes, concurrently with the initial closing, Space-Eyes issued to the Purchasers such number of shares of its common stock which following the effective time of the Merger, will be cancelled and converted into the right to receive 3,594,775 shares of common stock of McKinley (the “Commitment Shares”). The Commitment Shares are to be included in the registration statement on Form S-4 filed in connection with the Merger, and each Purchaser’s sales of Commitment Shares are subject to a daily volume limitation equal to 15% of the daily trading volume of the common stock. Registration Rights At the initial closing, McKin",
+      "filing_updated": "2026-12-17T08:05:38-05:00"
+    },
+    {
+      "ticker": "MKLYR",
+      "company": "McKinley Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2067592/000121390026130284/ea0314209-8k425_mckinley.htm",
+      "evidence": "cipal amount of the Additional Notes and an as-converted value, plus other amounts owed. Default interest then accrues at 18% per year. Commitment Shares As consideration for the execution of Purchase Agreement and the funding of the Bridge Notes, the Merger Notes and the Additional Notes, concurrently with the initial closing, Space-Eyes issued to the Purchasers such number of shares of its common stock which following the effective time of the Merger, will be cancelled and converted into the right to receive 3,594,775 shares of common stock of McKinley (the “Commitment Shares”). The Commitment Shares are to be included in the registration statement on Form S-4 filed in connection with the Merger, and each Purchaser’s sales of Commitment Shares are subject to a daily volume limitation equal to 15% of the daily trading volume of the common stock. Registration Rights At the initial closing, McKinley and Space-Eyes entered into a registration rights agreement (the “Initial Registration Rights Agreement”) with the Purchasers pursuant to which the Purchasers are entitled to certain resale regi",
+      "filing_updated": "2026-12-17T08:05:38-05:00"
+    },
+    {
+      "ticker": "MKLYR",
+      "company": "McKinley Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2067592/000121390026130284/ea0314209-8k425_mckinley.htm",
+      "evidence": "e Merger Notes and the Additional Notes, concurrently with the initial closing, Space-Eyes issued to the Purchasers such number of shares of its common stock which following the effective time of the Merger, will be cancelled and converted into the right to receive 3,594,775 shares of common stock of McKinley (the “Commitment Shares”). The Commitment Shares are to be included in the registration statement on Form S-4 filed in connection with the Merger, and each Purchaser’s sales of Commitment Shares are subject to a daily volume limitation equal to 15% of the daily trading volume of the common stock. Registration Rights At the initial closing, McKinley and Space-Eyes entered into a registration rights agreement (the “Initial Registration Rights Agreement”) with the Purchasers pursuant to which the Purchasers are entitled to certain resale registration rights with respect to (i) shares of common stock issuable on conversion of the Bridge Notes and the Merger Notes; (ii) shares issued or issuable as interest or principal on the Merger Notes; and (iii) shares issuable on exercise of the Brid",
+      "filing_updated": "2026-12-17T08:05:38-05:00"
+    }
+  ]
 }
