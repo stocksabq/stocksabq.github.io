@@ -1,32 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-18T12:21:40.504507+00:00",
+  "updated": "2026-12-18T13:38:34.621968+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 39,
+    "documents": 64,
     "skipped": {
-      "form": 265,
-      "security_type": 9,
-      "unmatched_cik": 2
+      "form": 252,
+      "security_type": 6,
+      "unmatched_cik": 3
     },
-    "scanned": 24,
-    "total": 1,
+    "scanned": 39,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "ELDN",
-      "company": "Eledon Pharmaceuticals, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526501862/d190299d8k.htm",
-      "evidence": " to the terms of the Agreement, Breakthrough T1D will provide funding up to $20.0 million (the “Award”) based on the achievement of certain milestones related to the Development Plan. The Company expects to receive an upfront Award of $2.0 million in connection with execution of the Agreement. In accordance with the Agreement, the Company has agreed to pay Breakthrough T1D an aggregate maximum not to exceed $80.0 million that is only due upon an FDA approval milestone and the achievement of specified annual net sales thresholds. The Agreement expires on the date on which the Company has paid all of the payments due to Breakthrough T1D pursuant to the Agreement. Either party may terminate the Agreement: (i) for cause by providing the other party with written notice and allowing the other party 30 days to cure such breach and (ii) without cause by providing 90 days’ written notice to the other party. The foregoing summary of the terms of the Agreement is subject to, and qualified in its entirety by reference to, the full text of the Agreement, a copy of which will be filed as an exhibit to the Com",
-      "filing_updated": "2026-12-17T21:58:20-05:00"
-    }
-  ]
+  "items": []
 }
