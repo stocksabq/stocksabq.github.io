@@ -1,18 +1,31 @@
 {
   "version": 2,
-  "updated": "2026-12-17T23:14:28.365209+00:00",
+  "updated": "2026-12-18T11:20:45.228416+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 9,
+    "documents": 22,
     "skipped": {
-      "form": 293
+      "form": 281,
+      "security_type": 7
     },
-    "scanned": 7,
-    "total": 0,
+    "scanned": 12,
+    "total": 1,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "ELDN",
+      "company": "Eledon Pharmaceuticals, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526501862/d190299d8k.htm",
+      "evidence": " to the terms of the Agreement, Breakthrough T1D will provide funding up to $20.0 million (the “Award”) based on the achievement of certain milestones related to the Development Plan. The Company expects to receive an upfront Award of $2.0 million in connection with execution of the Agreement. In accordance with the Agreement, the Company has agreed to pay Breakthrough T1D an aggregate maximum not to exceed $80.0 million that is only due upon an FDA approval milestone and the achievement of specified annual net sales thresholds. The Agreement expires on the date on which the Company has paid all of the payments due to Breakthrough T1D pursuant to the Agreement. Either party may terminate the Agreement: (i) for cause by providing the other party with written notice and allowing the other party 30 days to cure such breach and (ii) without cause by providing 90 days’ written notice to the other party. The foregoing summary of the terms of the Agreement is subject to, and qualified in its entirety by reference to, the full text of the Agreement, a copy of which will be filed as an exhibit to the Com",
+      "filing_updated": "2026-12-17T21:58:20-05:00"
+    }
+  ]
 }
