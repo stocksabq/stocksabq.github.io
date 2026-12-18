@@ -1,20 +1,54 @@
 {
   "version": 2,
-  "updated": "2026-12-18T19:29:35.077924+00:00",
+  "updated": "2026-12-18T20:18:53.486312+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 12,
+    "documents": 4,
     "skipped": {
-      "form": 282,
-      "unmatched_cik": 9,
-      "security_type": 1
+      "form": 283,
+      "unmatched_cik": 12,
+      "security_type": 2
     },
-    "scanned": 8,
-    "total": 0,
+    "scanned": 3,
+    "total": 3,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "ONCO",
+      "company": "Onconetix, Inc.  - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "S-4",
+      "url": "https://www.sec.gov/Archives/edgar/data/1782107/000121390026130849/ea0315176-s4_onconetix.htm",
+      "evidence": "etix, introduced Target C, a psychedelics therapeutics company and Target D, a clinical stage endocrine therapeutics company. After initial discussions and diligence, Onconetix and its board passed on Targets B, C and D due to concerns about these companies’ prospects for growth, and total addressable market size. 42 Onconetix decided to focus its efforts on exploring a potential transaction with Ocuvex, an ophthalmology-focused company with one FDA approved product for ocular hypertension and glaucoma and multiple Phase III products. In early April 2025, the parties executed and announced a non-binding letter of intent, and between April and July 2025, the parties worked to negotiate and finalize definitive agreements. On July 16, 2025, Onconetix and Ocuvex announced their entry into a definitive merger agreement, pursuant to which Onconetix would acquire all of the issued and outstanding equity interests of Ocuvex and, in consideration for their equity interests, Ocuvex equity holders would receive newly-issued shares of Onconetix common stock equal to 90% of the issued and outstanding equity ",
+      "filing_updated": "2026-12-18T14:48:12-05:00"
+    },
+    {
+      "ticker": "ONCO",
+      "company": "Onconetix, Inc.  - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "S-4",
+      "url": "https://www.sec.gov/Archives/edgar/data/1782107/000121390026130849/ea0315176-s4_onconetix.htm",
+      "evidence": "tates, we need to comply with numerous and varying regulatory requirements of other countries regarding safety and efficacy and governing, among other things, clinical trials, marketing authorization, commercial sales and distribution of our product candidates. For example, in the EU, we must obtain authorization of a clinical trial application, or CTA, in each member state in which we intend to conduct a clinical trial. Whether or not we obtain FDA approval for a drug, we would need to obtain the necessary approvals by the comparable regulatory authorities of foreign countries before we can commence clinical trials or marketing of the drug in those countries. The approval process varies from country to country and can involve additional product testing and additional administrative review periods. The time required to obtain approval in other countries might differ from and be longer than that required to obtain FDA approval. Regulatory approval in one country does not ensure regulatory approval in another, but a failure or delay in obtaining regulatory approval in one country may negatively im",
+      "filing_updated": "2026-12-18T14:48:12-05:00"
+    },
+    {
+      "ticker": "ONCO",
+      "company": "Onconetix, Inc.  - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "S-4",
+      "url": "https://www.sec.gov/Archives/edgar/data/1782107/000121390026130849/ea0315176-s4_onconetix.htm",
+      "evidence": " would need to obtain the necessary approvals by the comparable regulatory authorities of foreign countries before we can commence clinical trials or marketing of the drug in those countries. The approval process varies from country to country and can involve additional product testing and additional administrative review periods. The time required to obtain approval in other countries might differ from and be longer than that required to obtain FDA approval. Regulatory approval in one country does not ensure regulatory approval in another, but a failure or delay in obtaining regulatory approval in one country may negatively impact the regulatory process in others. 124 Further, some countries outside of the United States, including the EU member states, Switzerland and the United Kingdom, have also adopted data protection laws and regulations, which impose significant compliance obligations. In the EU, the collection and use of personal health data is governed by the provisions of the General Data Protection Regulation, or GDPR. The GDPR became effective on May 25, 2018, repealing its predecesso",
+      "filing_updated": "2026-12-18T14:48:12-05:00"
+    }
+  ]
 }
