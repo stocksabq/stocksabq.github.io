@@ -2793,9 +2793,33 @@
     "ticker": "AGCC",
     "company": "Agencia Comercial Spirits Ltd.",
     "exchange": "Nasdaq",
-    "type": "6-K",
+    "market_price": 9.35,
+    "market_time": "2026-12-17T20:57:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "COMPLETION_MENTION",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
     "url": "https://www.sec.gov/Archives/edgar/data/2060016/000121390026130292/0001213900-26-130292-index.htm",
-    "date": "2026-12-17T08:18:47-05:00"
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "STATUS_REVIEW",
+    "date": "2026-12-17T08:18:47-05:00",
+    "type": "6-K",
+    "deal_status": "COMPLETION_MENTION",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "STATUS_CONFLICT",
+    "reference_gap": null,
+    "price_state": "LAST_SESSION_CLOSE"
   },
   {
     "ticker": "BSBR",
@@ -5077,6 +5101,14 @@
     "date": "2026-12-17T12:34:44-05:00"
   },
   {
+    "ticker": "STRL",
+    "company": "STERLING INFRASTRUCTURE, INC.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000128/0000874238-26-000128-index.htm",
+    "date": "2026-12-18T08:01:07-05:00"
+  },
+  {
     "ticker": "PNW",
     "company": "PINNACLE WEST CAPITAL CORP",
     "exchange": "NYSE",
@@ -5165,12 +5197,20 @@
     "date": "2026-12-17T16:31:29-05:00"
   },
   {
-    "ticker": "DIT",
-    "company": "AMCON DISTRIBUTING CO",
+    "ticker": "NAMI",
+    "company": "Jinxin Technology Holding Co",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1967631/000121390026130678/0001213900-26-130678-index.htm",
+    "date": "2026-12-18T07:00:04-05:00"
+  },
+  {
+    "ticker": "VIST",
+    "company": "Vista Energy, S.A.B. de C.V.",
     "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/928465/000110465926138473/0001104659-26-138473-index.htm",
-    "date": "2026-12-17T16:20:34-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526502091/0001193125-26-502091-index.htm",
+    "date": "2026-12-18T06:55:03-05:00"
   },
   {
     "ticker": "MNY",
@@ -5253,14 +5293,6 @@
     "date": "2026-12-17T17:15:02-05:00"
   },
   {
-    "ticker": "BDRX",
-    "company": "Biodexa Pharmaceuticals Plc",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1643918/000121465926015591/0001214659-26-015591-index.htm",
-    "date": "2026-12-17T17:05:44-05:00"
-  },
-  {
     "ticker": "IMCC",
     "company": "IM Cannabis Corp.",
     "exchange": "Nasdaq",
@@ -5323,6 +5355,70 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/2026514/000121390026130523/0001213900-26-130523-index.htm",
     "date": "2026-12-17T16:17:46-05:00"
+  },
+  {
+    "ticker": "MENS",
+    "company": "Jyong Biotech Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1954488/000121390026130503/0001213900-26-130503-index.htm",
+    "date": "2026-12-17T16:05:32-05:00"
+  },
+  {
+    "ticker": "KNOP",
+    "company": "KNOT Offshore Partners LP",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1564180/000110465926138446/0001104659-26-138446-index.htm",
+    "date": "2026-12-17T16:05:18-05:00"
+  },
+  {
+    "ticker": "DOX",
+    "company": "AMDOCS LTD",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1062579/000119312526501291/0001193125-26-501291-index.htm",
+    "date": "2026-12-17T16:05:02-05:00"
+  },
+  {
+    "ticker": "IBN",
+    "company": "ICICI BANK LTD",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010326019428/0000950103-26-019428-index.htm",
+    "date": "2026-12-17T16:03:07-05:00"
+  },
+  {
+    "ticker": "BZ",
+    "company": "Kanzhun Ltd",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1842827/000110465926138440/0001104659-26-138440-index.htm",
+    "date": "2026-12-17T16:03:00-05:00"
+  },
+  {
+    "ticker": "BRBI",
+    "company": "BRBI BR Partners S.A.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2058601/000121390026130496/0001213900-26-130496-index.htm",
+    "date": "2026-12-17T16:01:21-05:00"
+  },
+  {
+    "ticker": "GIXI",
+    "company": "Gix Internet Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1782265/000149315226057211/0001493152-26-057211-index.htm",
+    "date": "2026-12-17T16:01:20-05:00"
+  },
+  {
+    "ticker": "RVSN",
+    "company": "Rail Vision Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1743905/000149315226057210/0001493152-26-057210-index.htm",
+    "date": "2026-12-17T16:01:20-05:00"
   },
   {
     "ticker": "SXTC",
@@ -5611,69 +5707,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/2078148/000149315226057135/0001493152-26-057135-index.htm",
     "date": "2026-12-17T08:30:05-05:00"
-  },
-  {
-    "ticker": "KBSX",
-    "company": "FST Corp.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2014254/000121390026130296/0001213900-26-130296-index.htm",
-    "date": "2026-12-17T08:26:13-05:00"
-  },
-  {
-    "ticker": "COOT",
-    "company": "Australian Oilseeds Holdings Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1959994/000121390026130294/0001213900-26-130294-index.htm",
-    "date": "2026-12-17T08:20:51-05:00"
-  },
-  {
-    "ticker": "ESLT",
-    "company": "ELBIT SYSTEMS LTD",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1027664/000117891326005760/0001178913-26-005760-index.htm",
-    "date": "2026-12-17T08:19:17-05:00"
-  },
-  {
-    "ticker": "ARQQ",
-    "company": "Arqit Quantum Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1859690/000110465926138108/0001104659-26-138108-index.htm",
-    "date": "2026-12-17T08:17:47-05:00"
-  },
-  {
-    "ticker": "NIVF",
-    "company": "NewGen Global Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1981662/000121390026130281/0001213900-26-130281-index.htm",
-    "date": "2026-12-17T08:00:16-05:00"
-  },
-  {
-    "ticker": "RADX",
-    "company": "Radiopharm Theranostics Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1949257/000121390026130278/0001213900-26-130278-index.htm",
-    "date": "2026-12-17T08:00:16-05:00"
-  },
-  {
-    "ticker": "BGSI",
-    "company": "Boyd Group Services Inc.",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2091467/000119312526500367/0001193125-26-500367-index.htm",
-    "date": "2026-12-17T08:00:03-05:00"
-  },
-  {
-    "ticker": "GRAN",
-    "company": "Grande Group Ltd/HK",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2027722/000121390026130266/0001213900-26-130266-index.htm",
-    "date": "2026-12-17T07:30:41-05:00"
   }
 ]
