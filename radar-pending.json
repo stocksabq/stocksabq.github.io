@@ -4917,22 +4917,6 @@
     "date": "2026-12-17T12:34:44-05:00"
   },
   {
-    "ticker": "ABCB",
-    "company": "Ameris Bancorp",
-    "exchange": "NYSE",
-    "type": "S-4",
-    "url": "https://www.sec.gov/Archives/edgar/data/351569/000110465926137428/0001104659-26-137428-index.htm",
-    "date": "2026-12-15T17:24:44-05:00"
-  },
-  {
-    "ticker": "BRN",
-    "company": "BARNWELL INDUSTRIES INC",
-    "exchange": "NYSE",
-    "type": "DEFM14A",
-    "url": "https://www.sec.gov/Archives/edgar/data/10048/000114036126048185/0001140361-26-048185-index.htm",
-    "date": "2026-12-15T17:08:29-05:00"
-  },
-  {
     "ticker": "SLNH",
     "company": "Soluna Holdings, Inc",
     "exchange": "Nasdaq",
