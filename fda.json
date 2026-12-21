@@ -1,32 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-21T14:35:45.050272+00:00",
+  "updated": "2026-12-21T15:30:23.597513+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 119,
+    "documents": 64,
     "skipped": {
-      "form": 226,
-      "unmatched_cik": 1,
-      "security_type": 8
+      "form": 258,
+      "security_type": 5,
+      "unmatched_cik": 1
     },
-    "scanned": 65,
-    "total": 1,
+    "scanned": 36,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "PRAX",
-      "company": "Praxis Precision Medicines, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000101/prax-20261221.htm",
-      "evidence": "any, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 7.01. Regulation FD Disclosure. Praxis Precision Medicines, Inc. (the “Company”) is providing this supplemental disclosure solely to provide additional context regarding the U.S. Food and Drug Administration’s (“FDA”) complete response letter (“CRL”) for the relutrigine new drug application (“NDA”) for seizures associated with SCN2A and SCN8A developmental and epileptic encephalopathies, published by FDA on December 18, 2026. The Company previously indicated that it was in a quiet period and does not otherwise intend to comment further at this time. The Company previously disclosed receipt of the CRL in its Current Report on Form 8-K filed on December 16, 2026. Relutrigine. Exhibit 99.1 contains the FDA’s official minutes recording the discussion at the November 5, 2026 late-cycle meeting and the Company’s written response to FDA’s meeting background package. The exhibit does not",
-      "filing_updated": "2026-12-21T08:25:23-05:00"
-    }
-  ]
+  "items": []
 }
