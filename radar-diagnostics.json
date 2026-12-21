@@ -9,8 +9,8 @@
   "market_missing_symbols": [
     "CFTR-PA"
   ],
-  "market_symbols_requested": 308,
-  "market_symbols_received": 307,
+  "market_symbols_requested": 321,
+  "market_symbols_received": 320,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "CFTR-PA": "400"
