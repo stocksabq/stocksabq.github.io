@@ -1,20 +1,43 @@
 {
   "version": 2,
-  "updated": "2026-12-21T11:30:37.828686+00:00",
+  "updated": "2026-12-21T12:30:12.652195+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 39,
+    "documents": 80,
     "skipped": {
-      "form": 258,
-      "security_type": 9,
+      "form": 229,
+      "security_type": 18,
       "unmatched_cik": 6
     },
-    "scanned": 27,
-    "total": 0,
+    "scanned": 47,
+    "total": 2,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "MLYS",
+      "company": "Mineralys Therapeutics, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000146/mlys202612178kex991.htm",
+      "evidence": "n remains uncontrolled despite treatment. We are deeply grateful to the participants, investigators and clinical sites who took part in our trials, and to the Mineralys team, whose work made it possible to bring Lohypto to the people who need it.” Lohypto is a highly selective aldosterone synthase inhibitor (ASI), designed to reduce aldosterone production at its source. Aldosterone is a hormone that can contribute to elevated blood pressure. The FDA approval of Lohypto was supported by positive results from a comprehensive clinical development program comprising multiple trials. The trials included a broad, diverse representation of patients with uncontrolled hypertension as seen in clinical practice. Lohypto is the only FDA-approved ASI for hypertensive adults with an eGFR as low as 30 mL/min/1.73 m² and the only one to have demonstrated consistent benefit across races. Hypertension affects nearly half of U.S. adults, or approximately 120 million people, including approximately 20 million who remain uncontrolled despite treatment with two or more medications. Persistently elevated blood pressur",
+      "filing_updated": "2026-12-21T07:06:23-05:00"
+    },
+    {
+      "ticker": "RDY",
+      "company": "Dr. Reddy's Laboratories Ltd Common Stock",
+      "exchange": "NYSE",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "6-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000841/rdy0972_ex99-1.htm",
+      "evidence": "r 19, 2026 National Stock Exchange of India Ltd. (Scrip Code: DRREDDY) BSE Limited (Scrip Code: 500124) New York Stock Exchange Inc. (Stock Code: RDY) NSE IFSC Ltd. (Stock Code: DRREDDY) Dear Sir/Madam, Ref: Disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 We hereby inform you that United States Food and Drug Administration (USFDA) vide its letter dated December 18, 2026, has issued a Complete Response Letter (CRL) to our Biologics License Application (BLA) filed for proposed Abatacept biosimilar DRL_AB (Intravenous for Infusion). Further, please note that this has no impact on the development or manufacturing of any current commercially approved or pipeline products. We will continue to work closely with the USFDA to address and resolve all concerns within stipulated timelines in order to make this Abatacept biosimilar available to patients in the U.S. as soon as possible. This is for your information and records. Thanking you, Yours faithfully, For Dr. Reddy’s Laboratories Limited K Randhir Singh Company Secretary, Compliance Officer & Head-CSR",
+      "filing_updated": "2026-12-21T06:43:39-05:00"
+    }
+  ]
 }
