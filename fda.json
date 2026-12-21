@@ -1,43 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-21T22:23:43.355770+00:00",
+  "updated": "2026-12-21T23:19:03.192273+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 39,
+    "documents": 10,
     "skipped": {
-      "unmatched_cik": 2,
-      "form": 272,
-      "security_type": 3
+      "form": 278,
+      "unmatched_cik": 12,
+      "security_type": 1
     },
-    "scanned": 23,
-    "total": 2,
+    "scanned": 9,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "ALZN",
-      "company": "Alzamend Neuro, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1677077/000121465926015680/ex99_2.htm",
-      "evidence": "hnology delivering a therapeutic combination of lithium salicylate and proline for the treatment of Alzheimer’s, BD, MDD and PTSD. ALZN002 aka E22W ALZHEIMER’S A cell - based therapeutic vaccine that seeks to restore the ability of the patient’s immune system to combat Alzheimer’s. Alzamend Neuro, Inc. | NASDAQ: ALZN | Investor Presentation, December 2026 5 PIPELINE Our Pipeline PRODUCT CANDIDATE INDICATION PRE - CLINICAL PHASE 1 PHASE 2 PHASE 3 FDA APPROVAL Alzheimer’s Disease Bipolar Disorder Major Depressive Disorder Post - Traumatic Stress Disorder Alzheimer’s Disease Phase I/IIA trial initiated March 2023, paused February 2024; Alzamend currently anticipates the trial to resume in 2027 AL001* ALZN002 *Completed the clinical portion of the healthy - subject “AL001 Enhancement of Lithium in Brain” imaging study (AL001 - ALZ03) in No vember 2025; full data set announced December 2026. Further clinical studies planned following U.S. Food and Drug Administration (the “FDA”) feedback Imaging trial initiated March 2026; Discontinued November 2026 after FDA feedback. Seeking FDA alignment to advanc",
-      "filing_updated": "2026-12-21T17:06:13-05:00"
-    },
-    {
-      "ticker": "ALZN",
-      "company": "Alzamend Neuro, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1677077/000121465926015680/ex99_2.htm",
-      "evidence": "harmacology Institute. LITHIUM AS A THERAPEUTIC AGENT Regulates neurotransmitters Helps stabilize mood Supports neuroplasticity Promotes neuron resilience Broad clinical use Used for BD, MDD and PTSD; researched in Alzheimer’s Alzamend Neuro, Inc. | NASDAQ: ALZN | Investor Presentation, December 2026 7 WHY LITHIUM The Gold Standard — With Real Limitations 1st mood stabilizer approved by FDA and first - line treatment for BD — the “gold standard” FDA approved for BD ; used off - label for MDD, PTSD and other neurological and neuropsychiatric disorders 524 clinical trials conducted for multiple indications (clinicaltrials.gov) 5,444 published research articles (PubMed) THE CHALLENGES Narrow therapeutic window Chronic toxicity Adverse effects Requires therapeutic drug monitoring Alzamend Neuro, Inc. | NASDAQ: ALZN | Investor Presentation, December 2026 8 WHY LITHIUM Published Studies Support Lithium in Alzheimer’s 2011 Forlenza et al. Lithium significantly decreased CSF concentrations of P - tau and led to better performance on the cognitive subscale of the Alzheimer’s Disease Assessment Scale (ADA",
-      "filing_updated": "2026-12-21T17:06:13-05:00"
-    }
-  ]
+  "items": []
 }
