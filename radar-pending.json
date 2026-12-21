@@ -1336,9 +1336,33 @@
     "ticker": "NWCL",
     "company": "newcleo plc",
     "exchange": "Nasdaq",
-    "type": "6-K",
+    "market_price": 3.535,
+    "market_time": "2026-12-18T20:59:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "COMPLETION_MENTION",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
     "url": "https://www.sec.gov/Archives/edgar/data/2131813/000095010326019485/0000950103-26-019485-index.htm",
-    "date": "2026-12-18T06:41:28-05:00"
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "STATUS_REVIEW",
+    "date": "2026-12-18T06:41:28-05:00",
+    "type": "6-K",
+    "deal_status": "COMPLETION_MENTION",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "STATUS_CONFLICT",
+    "reference_gap": null,
+    "price_state": "LAST_SESSION_CLOSE"
   },
   {
     "ticker": "DJT",
@@ -2218,9 +2242,33 @@
     "ticker": "NMR",
     "company": "NOMURA HOLDINGS INC",
     "exchange": "NYSE",
-    "type": "6-K",
+    "market_price": 8.62,
+    "market_time": "2026-12-18T20:59:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "STATUS_UNCONFIRMED",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
     "url": "https://www.sec.gov/Archives/edgar/data/1163653/000119312526502004/0001193125-26-502004-index.htm",
-    "date": "2026-12-18T06:04:44-05:00"
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "STATUS_REVIEW",
+    "date": "2026-12-18T06:04:44-05:00",
+    "type": "6-K",
+    "deal_status": "STATUS_UNCONFIRMED",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "STATUS_CONFLICT",
+    "reference_gap": null,
+    "price_state": "LAST_SESSION_CLOSE"
   },
   {
     "ticker": "BOLD",
@@ -5467,12 +5515,36 @@
     "date": "2026-12-17T12:34:44-05:00"
   },
   {
+    "ticker": "HRTX",
+    "company": "HERON THERAPEUTICS, INC. /DE/",
+    "exchange": "Nasdaq",
+    "type": "PREM14A",
+    "url": "https://www.sec.gov/Archives/edgar/data/818033/000114036126048915/0001140361-26-048915-index.htm",
+    "date": "2026-12-21T06:05:29-05:00"
+  },
+  {
     "ticker": "BILL",
     "company": "BILL Holdings, Inc.",
     "exchange": "NYSE",
     "type": "PREM14A",
     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000119312526502188/0001193125-26-502188-index.htm",
     "date": "2026-12-18T08:40:50-05:00"
+  },
+  {
+    "ticker": "XTIA",
+    "company": "XTI Aerospace, Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1529113/000121390026131096/0001213900-26-131096-index.htm",
+    "date": "2026-12-21T06:07:27-05:00"
+  },
+  {
+    "ticker": "SDEV",
+    "company": "Stablecoin Development Corp",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1389545/000143774926040370/0001437749-26-040370-index.htm",
+    "date": "2026-12-21T06:04:11-05:00"
   },
   {
     "ticker": "OXSQ",
@@ -5571,36 +5643,36 @@
     "date": "2026-12-18T16:15:41-05:00"
   },
   {
-    "ticker": "SES",
-    "company": "SES AI Corp",
+    "ticker": "NVS",
+    "company": "NOVARTIS AG",
     "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1819142/000181914226000081/0001819142-26-000081-index.htm",
-    "date": "2026-12-18T16:15:25-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000117184326008183/0001171843-26-008183-index.htm",
+    "date": "2026-12-21T06:05:04-05:00"
   },
   {
-    "ticker": "RKTO",
-    "company": "Rocket One Inc.",
+    "ticker": "OMAB",
+    "company": "Central North Airport Group",
     "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1711786/000121390026130923/0001213900-26-130923-index.htm",
-    "date": "2026-12-18T16:15:21-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1378239/000199937126027986/0001999371-26-027986-index.htm",
+    "date": "2026-12-21T06:01:16-05:00"
   },
   {
-    "ticker": "MNPR",
-    "company": "Monopar Therapeutics",
+    "ticker": "FOFO",
+    "company": "Hang Feng Technology Innovation Co., Ltd.",
     "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1645469/000143774926040295/0001437749-26-040295-index.htm",
-    "date": "2026-12-18T16:15:20-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2060083/000121390026131049/0001213900-26-131049-index.htm",
+    "date": "2026-12-18T18:00:22-05:00"
   },
   {
-    "ticker": "PWCM",
-    "company": "POWERCOMPUTE, INC.",
+    "ticker": "SAEN",
+    "company": "Genenta Science S.p.A.",
     "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1640384/000119312526503276/0001193125-26-503276-index.htm",
-    "date": "2026-12-18T16:15:17-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1838716/000149315226057523/0001493152-26-057523-index.htm",
+    "date": "2026-12-18T17:58:47-05:00"
   },
   {
     "ticker": "FRGT",
@@ -5755,6 +5827,22 @@
     "date": "2026-12-18T13:33:34-05:00"
   },
   {
+    "ticker": "LYG",
+    "company": "Lloyds Banking Group plc",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1160106/000165495426010666/0001654954-26-010666-index.htm",
+    "date": "2026-12-18T13:07:05-05:00"
+  },
+  {
+    "ticker": "PSO",
+    "company": "PEARSON PLC",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/938323/000165495426010664/0001654954-26-010664-index.htm",
+    "date": "2026-12-18T12:37:38-05:00"
+  },
+  {
     "ticker": "HSBC",
     "company": "HSBC HOLDINGS PLC",
     "exchange": "NYSE",
@@ -5763,12 +5851,76 @@
     "date": "2026-12-18T12:28:10-05:00"
   },
   {
+    "ticker": "LAES",
+    "company": "SEALSQ Corp",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1951222/000121390026130777/0001213900-26-130777-index.htm",
+    "date": "2026-12-18T12:23:44-05:00"
+  },
+  {
+    "ticker": "PC",
+    "company": "Premium Catering (Holdings) Ltd",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1998056/000118518526006136/0001185185-26-006136-index.htm",
+    "date": "2026-12-18T12:13:12-05:00"
+  },
+  {
+    "ticker": "ATS",
+    "company": "ATS Corp /ATS",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1394832/000162828026080294/0001628280-26-080294-index.htm",
+    "date": "2026-12-18T11:58:21-05:00"
+  },
+  {
     "ticker": "ZBAO",
     "company": "Zhibao Technology Inc.",
     "exchange": "Nasdaq",
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1966750/000121390026130763/0001213900-26-130763-index.htm",
     "date": "2026-12-18T11:45:20-05:00"
+  },
+  {
+    "ticker": "RUBI",
+    "company": "Rubico Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1943421/000117184326008160/0001171843-26-008160-index.htm",
+    "date": "2026-12-18T11:16:02-05:00"
+  },
+  {
+    "ticker": "LYG",
+    "company": "Lloyds Banking Group plc",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1160106/000165495426010656/0001654954-26-010656-index.htm",
+    "date": "2026-12-18T11:06:57-05:00"
+  },
+  {
+    "ticker": "BBCI",
+    "company": "Bradbury Capital Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1986694/000149315226057316/0001493152-26-057316-index.htm",
+    "date": "2026-12-18T11:06:43-05:00"
+  },
+  {
+    "ticker": "RTO",
+    "company": "RENTOKIL INITIAL PLC /FI",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/930157/000165495426010653/0001654954-26-010653-index.htm",
+    "date": "2026-12-18T10:30:23-05:00"
+  },
+  {
+    "ticker": "LYG",
+    "company": "Lloyds Banking Group plc",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1160106/000165495426010651/0001654954-26-010651-index.htm",
+    "date": "2026-12-18T10:16:03-05:00"
   },
   {
     "ticker": "FEDU",
@@ -5953,85 +6105,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1116578/000165495426010642/0001654954-26-010642-index.htm",
     "date": "2026-12-18T06:52:05-05:00"
-  },
-  {
-    "ticker": "BRIA",
-    "company": "BrilliA Inc",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2000230/000121390026130669/0001213900-26-130669-index.htm",
-    "date": "2026-12-18T06:30:49-05:00"
-  },
-  {
-    "ticker": "MNY",
-    "company": "MoneyHero Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1974044/000121390026130668/0001213900-26-130668-index.htm",
-    "date": "2026-12-18T06:30:24-05:00"
-  },
-  {
-    "ticker": "PDD",
-    "company": "PDD Holdings Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926138825/0001104659-26-138825-index.htm",
-    "date": "2026-12-18T06:18:08-05:00"
-  },
-  {
-    "ticker": "AMBR",
-    "company": "Amber International Holding Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1697818/000110465926138816/0001104659-26-138816-index.htm",
-    "date": "2026-12-18T06:13:11-05:00"
-  },
-  {
-    "ticker": "GVH",
-    "company": "Globavend Holdings Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1978527/000121390026130661/0001213900-26-130661-index.htm",
-    "date": "2026-12-18T06:10:44-05:00"
-  },
-  {
-    "ticker": "AMBR",
-    "company": "Amber International Holding Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1697818/000110465926138792/0001104659-26-138792-index.htm",
-    "date": "2026-12-18T06:07:54-05:00"
-  },
-  {
-    "ticker": "NVGS",
-    "company": "Navigator Gas plc",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2152859/000119312526502008/0001193125-26-502008-index.htm",
-    "date": "2026-12-18T06:06:59-05:00"
-  },
-  {
-    "ticker": "NOAH",
-    "company": "NOAH HOLDINGS LTD",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1499543/000110465926138783/0001104659-26-138783-index.htm",
-    "date": "2026-12-18T06:06:11-05:00"
-  },
-  {
-    "ticker": "MFG",
-    "company": "MIZUHO FINANCIAL GROUP INC",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1335730/000119312526502000/0001193125-26-502000-index.htm",
-    "date": "2026-12-18T06:03:36-05:00"
-  },
-  {
-    "ticker": "BVC",
-    "company": "BitVentures Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1785680/000143774926040230/0001437749-26-040230-index.htm",
-    "date": "2026-12-18T06:03:31-05:00"
   }
 ]

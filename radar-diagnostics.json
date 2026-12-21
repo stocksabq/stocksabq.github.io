@@ -1,5 +1,5 @@
 {
-  "market_requests": 22,
+  "market_requests": 23,
   "market_http_errors": {
     "400": 6
   },
@@ -9,8 +9,8 @@
   "market_missing_symbols": [
     "CFTR-PA"
   ],
-  "market_symbols_requested": 300,
-  "market_symbols_received": 299,
+  "market_symbols_requested": 302,
+  "market_symbols_received": 301,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "CFTR-PA": "400"
