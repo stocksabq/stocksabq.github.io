@@ -6018,22 +6018,6 @@
     "date": "2026-12-21T08:00:24-05:00"
   },
   {
-    "ticker": "MRVL",
-    "company": "Marvell Technology, Inc.",
-    "exchange": "Nasdaq",
-    "type": "S-4/A",
-    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926138474/0001104659-26-138474-index.htm",
-    "date": "2026-12-17T16:22:43-05:00"
-  },
-  {
-    "ticker": "SUNE",
-    "company": "SUNation Energy, Inc.",
-    "exchange": "Nasdaq",
-    "type": "S-4",
-    "url": "https://www.sec.gov/Archives/edgar/data/22701/000114036126048492/0001140361-26-048492-index.htm",
-    "date": "2026-12-17T12:34:44-05:00"
-  },
-  {
     "ticker": "HRTX",
     "company": "HERON THERAPEUTICS, INC. /DE/",
     "exchange": "Nasdaq",

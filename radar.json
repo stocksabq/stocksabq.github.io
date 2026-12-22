@@ -1,9 +1,9 @@
 {
   "version": 11,
-  "updated": "2026-12-22T03:12:11.548476+00:00",
+  "updated": "2026-12-22T04:09:50.248076+00:00",
   "statistics": {
     "feeds": 10,
-    "available_filings": 389,
+    "available_filings": 387,
     "scanned": 120,
     "documents_read": 215,
     "evidence_documents": 14,
@@ -13,7 +13,7 @@
     "fresh_potential_opportunities": 0,
     "confirmed_opportunities": 0,
     "stale_prices": 254,
-    "pending_filings": 269,
+    "pending_filings": 267,
     "total": 254,
     "errors": 0,
     "fresh_prices": 0,
@@ -34,8 +34,8 @@
       "market_missing_symbols": [
         "KACQ-UN"
       ],
-      "market_symbols_requested": 318,
-      "market_symbols_received": 317,
+      "market_symbols_requested": 316,
+      "market_symbols_received": 315,
       "market_credentials_missing": false,
       "isolated_symbols": {
         "KACQ-UN": "400"
@@ -45,7 +45,7 @@
       "invalid_bars": [],
       "budget_exhausted": false
     },
-    "market_coverage_pct": 99.69,
+    "market_coverage_pct": 99.68,
     "isolated_market_symbols": 1,
     "unresolved_market_symbols": 0,
     "publication_blockers": [],
@@ -8277,5 +8277,5 @@
   "engine_version": "11.1",
   "test_only": false,
   "publication_mode": "production",
-  "published_at": "2026-12-22T03:12:12.373367+00:00"
+  "published_at": "2026-12-22T04:09:50.933036+00:00"
 }
