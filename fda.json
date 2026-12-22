@@ -1,19 +1,32 @@
 {
   "version": 2,
-  "updated": "2026-12-22T15:30:26.187125+00:00",
+  "updated": "2026-12-22T16:31:43.963375+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 1,
+    "documents": 11,
     "skipped": {
-      "form": 297,
-      "unmatched_cik": 2
+      "form": 289,
+      "security_type": 1,
+      "unmatched_cik": 3
     },
-    "scanned": 1,
-    "total": 0,
+    "scanned": 7,
+    "total": 1,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "RDY",
+      "company": "Dr. Reddy's Laboratories Ltd Common Stock",
+      "exchange": "NYSE",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "6-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000845/rdy0974_ex99-1.htm",
+      "evidence": "k Code: RDY) NSE IFSC Ltd. (Stock Code: DRREDDY) Dear Sir/Madam, Ref: Disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 Further to our intimations dated June 25, 2026, and December 19, 2026, regarding the Pre-License Inspection (“PLI”) conducted by the United States Food and Drug Administration (“USFDA”) at our biologics manufacturing facility in Bachupally, Hyderabad, and receipt of a Complete Response Letter (“CRL”) concerning our proposed Abatacept biosimilar DRL_AB (Intravenous for Infusion), respectively, we hereby inform you that the Company has received a Post-Application Action Letter (“PAAL”) from the USFDA on December 22, 2026, in relation to its response to the PLI observations. Please note that this has no impact on the development or manufacturing of any current commercially approved or pipeline products. The Company remains committed to addressing the matters outlined in the PAAL and will continue to engage with the USFDA towards their resolution within the stipulated timeline. This is for your information and records. Thanking you. ",
+      "filing_updated": "2026-12-22T10:54:38-05:00"
+    }
+  ]
 }
