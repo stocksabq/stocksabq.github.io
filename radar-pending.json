@@ -106,6 +106,14 @@
     "price_state": "LAST_SESSION_CLOSE"
   },
   {
+    "ticker": "MITT",
+    "company": "TPG Mortgage Investment Trust, Inc.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1514281/000162828026080698/0001628280-26-080698-index.htm",
+    "date": "2026-12-21T16:36:43-05:00"
+  },
+  {
     "ticker": "OGN",
     "company": "Organon & Co.",
     "exchange": "NYSE",
@@ -6074,6 +6082,14 @@
     "price_state": "STALE"
   },
   {
+    "ticker": "TRAD",
+    "company": "APEX Tech Acquisition Inc.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2085485/000149315226057682/0001493152-26-057682-index.htm",
+    "date": "2026-12-21T16:35:40-05:00"
+  },
+  {
     "ticker": "GRAN",
     "company": "Grande Group Ltd/HK",
     "exchange": "Nasdaq",
@@ -6096,6 +6112,22 @@
     "type": "PREM14A",
     "url": "https://www.sec.gov/Archives/edgar/data/1786352/000119312526502188/0001193125-26-502188-index.htm",
     "date": "2026-12-18T08:40:50-05:00"
+  },
+  {
+    "ticker": "HAIN",
+    "company": "HAIN CELESTIAL GROUP INC",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/910406/000119312526506169/0001193125-26-506169-index.htm",
+    "date": "2026-12-22T08:00:31-05:00"
+  },
+  {
+    "ticker": "SRFM",
+    "company": "SURF AIR MOBILITY INC.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1936224/000119312526506108/0001193125-26-506108-index.htm",
+    "date": "2026-12-22T06:58:18-05:00"
   },
   {
     "ticker": "PAAI",
@@ -6186,12 +6218,92 @@
     "date": "2026-12-21T16:45:07-05:00"
   },
   {
+    "ticker": "UFI",
+    "company": "UNIFI INC",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/100726/000010072626000022/0000100726-26-000022-index.htm",
+    "date": "2026-12-21T16:44:01-05:00"
+  },
+  {
+    "ticker": "NAKA",
+    "company": "Nakamoto Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1946573/000149315226057684/0001493152-26-057684-index.htm",
+    "date": "2026-12-21T16:40:33-05:00"
+  },
+  {
+    "ticker": "SANA",
+    "company": "Sana Biotechnology, Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1770121/000119312526505350/0001193125-26-505350-index.htm",
+    "date": "2026-12-21T16:35:35-05:00"
+  },
+  {
+    "ticker": "DFDV",
+    "company": "DeFi Development Corp.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1805526/000180552626000222/0001805526-26-000222-index.htm",
+    "date": "2026-12-21T16:34:45-05:00"
+  },
+  {
+    "ticker": "SILO",
+    "company": "Silo Pharma, Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1514183/000121390026131394/0001213900-26-131394-index.htm",
+    "date": "2026-12-21T16:30:35-05:00"
+  },
+  {
+    "ticker": "FTFT",
+    "company": "Future FinTech Group Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1066923/000121390026131392/0001213900-26-131392-index.htm",
+    "date": "2026-12-21T16:30:15-05:00"
+  },
+  {
+    "ticker": "GO",
+    "company": "Grocery Outlet Holding Corp.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1771515/000177151526000078/0001771515-26-000078-index.htm",
+    "date": "2026-12-21T16:26:08-05:00"
+  },
+  {
+    "ticker": "FFM",
+    "company": "Fairmount Biotech Opportunities Corp.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2160342/000110465926139636/0001104659-26-139636-index.htm",
+    "date": "2026-12-21T16:24:01-05:00"
+  },
+  {
+    "ticker": "SPMC",
+    "company": "Sound Point Meridian Capital, Inc.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1930147/000182912626013668/0001829126-26-013668-index.htm",
+    "date": "2026-12-21T16:22:17-05:00"
+  },
+  {
     "ticker": "ANIP",
     "company": "ANI PHARMACEUTICALS INC",
     "exchange": "Nasdaq",
     "type": "8-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1023024/000102302426000086/0001023024-26-000086-index.htm",
     "date": "2026-12-21T16:20:08-05:00"
+  },
+  {
+    "ticker": "PSBD",
+    "company": "Palmer Square Capital BDC Inc.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1794776/000121390026131378/0001213900-26-131378-index.htm",
+    "date": "2026-12-21T16:20:05-05:00"
   },
   {
     "ticker": "OPTT",
@@ -6202,36 +6314,44 @@
     "date": "2026-12-21T16:19:40-05:00"
   },
   {
-    "ticker": "TRDA",
-    "company": "Entrada Therapeutics, Inc.",
+    "ticker": "PBHC",
+    "company": "Pathfinder Bancorp, Inc.",
     "exchange": "Nasdaq",
     "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1689375/000110465926139617/0001104659-26-139617-index.htm",
-    "date": "2026-12-21T16:16:32-05:00"
+    "url": "https://www.sec.gov/Archives/edgar/data/1609065/000119312526505297/0001193125-26-505297-index.htm",
+    "date": "2026-12-21T16:18:28-05:00"
   },
   {
-    "ticker": "RAIL",
-    "company": "FreightCar America, Inc.",
+    "ticker": "NIVF",
+    "company": "NewGen Global Ltd",
     "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1320854/000119312526505291/0001193125-26-505291-index.htm",
-    "date": "2026-12-21T16:16:19-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1981662/000121390026131650/0001213900-26-131650-index.htm",
+    "date": "2026-12-22T08:00:27-05:00"
   },
   {
-    "ticker": "DE",
-    "company": "DEERE & CO",
-    "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926139614/0001104659-26-139614-index.htm",
-    "date": "2026-12-21T16:15:40-05:00"
+    "ticker": "AURE",
+    "company": "Aurelion Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1765850/000121390026131644/0001213900-26-131644-index.htm",
+    "date": "2026-12-22T07:09:29-05:00"
   },
   {
-    "ticker": "SFBS",
-    "company": "ServisFirst Bancshares, Inc.",
+    "ticker": "AZN",
+    "company": "ASTRAZENECA PLC",
     "exchange": "NYSE",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1430723/000117184326008195/0001171843-26-008195-index.htm",
-    "date": "2026-12-21T16:15:17-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495426010717/0001654954-26-010717-index.htm",
+    "date": "2026-12-22T07:05:08-05:00"
+  },
+  {
+    "ticker": "EVGN",
+    "company": "Evogene Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1574565/000117891326005814/0001178913-26-005814-index.htm",
+    "date": "2026-12-22T07:00:45-05:00"
   },
   {
     "ticker": "VIST",
@@ -6346,6 +6466,14 @@
     "date": "2026-12-21T17:02:35-05:00"
   },
   {
+    "ticker": "VTMX",
+    "company": "Vesta Real Estate Corporation, S.A.B. de C.V.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1969373/000095010326019588/0000950103-26-019588-index.htm",
+    "date": "2026-12-21T16:48:17-05:00"
+  },
+  {
     "ticker": "BMA",
     "company": "Macro Bank Inc.",
     "exchange": "NYSE",
@@ -6354,12 +6482,36 @@
     "date": "2026-12-21T16:41:47-05:00"
   },
   {
+    "ticker": "NWCL",
+    "company": "newcleo plc",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2131813/000095010326019587/0000950103-26-019587-index.htm",
+    "date": "2026-12-21T16:36:09-05:00"
+  },
+  {
     "ticker": "ELPW",
     "company": "Elong Power Holding Ltd.",
     "exchange": "Nasdaq",
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226057678/0001493152-26-057678-index.htm",
     "date": "2026-12-21T16:30:25-05:00"
+  },
+  {
+    "ticker": "AERO",
+    "company": "Grupo Aeromexico, S.A.B. de C.V.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1561861/000156186126000101/0001561861-26-000101-index.htm",
+    "date": "2026-12-21T16:30:09-05:00"
+  },
+  {
+    "ticker": "MF",
+    "company": "MindForge Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1888525/000121390026131393/0001213900-26-131393-index.htm",
+    "date": "2026-12-21T16:30:01-05:00"
   },
   {
     "ticker": "BWLP",
@@ -6664,101 +6816,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1951089/000121390026131140/0001213900-26-131140-index.htm",
     "date": "2026-12-21T09:01:02-05:00"
-  },
-  {
-    "ticker": "VOXR",
-    "company": "VOX ROYALTY CORP.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426010676/0001654954-26-010676-index.htm",
-    "date": "2026-12-21T09:00:35-05:00"
-  },
-  {
-    "ticker": "DXST",
-    "company": "Decent Holding Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1958133/000118518526006163/0001185185-26-006163-index.htm",
-    "date": "2026-12-21T09:00:21-05:00"
-  },
-  {
-    "ticker": "AZI",
-    "company": "Autozi Internet Technology (Global) Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1959726/000149315226057587/0001493152-26-057587-index.htm",
-    "date": "2026-12-21T09:00:01-05:00"
-  },
-  {
-    "ticker": "IRS",
-    "company": "IRSA INVESTMENTS & REPRESENTATIONS INC",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/933267/000093326726000111/0000933267-26-000111-index.htm",
-    "date": "2026-12-21T08:59:44-05:00"
-  },
-  {
-    "ticker": "NUR",
-    "company": "Nuran Wireless Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1680637/000149315226057582/0001493152-26-057582-index.htm",
-    "date": "2026-12-21T08:55:10-05:00"
-  },
-  {
-    "ticker": "VRXA",
-    "company": "Veraxa Biotech AG - Post de-SPAC",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2079109/000182912626013635/0001829126-26-013635-index.htm",
-    "date": "2026-12-21T08:55:00-05:00"
-  },
-  {
-    "ticker": "VRAX",
-    "company": "Virax Biolabs Group Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1885827/000119312526504435/0001193125-26-504435-index.htm",
-    "date": "2026-12-21T08:50:36-05:00"
-  },
-  {
-    "ticker": "STKE",
-    "company": "SOL Strategies Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1846839/000106299326006624/0001062993-26-006624-index.htm",
-    "date": "2026-12-21T08:39:58-05:00"
-  },
-  {
-    "ticker": "ERIC",
-    "company": "ERICSSON LM TELEPHONE CO",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/717826/000162828026080548/0001628280-26-080548-index.htm",
-    "date": "2026-12-21T08:39:11-05:00"
-  },
-  {
-    "ticker": "QTEX",
-    "company": "QTREX Quantum Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1837493/000118518526006161/0001185185-26-006161-index.htm",
-    "date": "2026-12-21T08:30:34-05:00"
-  },
-  {
-    "ticker": "HELP",
-    "company": "Helus Pharma Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1833141/000095010326019549/0000950103-26-019549-index.htm",
-    "date": "2026-12-21T08:30:19-05:00"
-  },
-  {
-    "ticker": "ADAG",
-    "company": "Adagene Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1818838/000110465926139404/0001104659-26-139404-index.htm",
-    "date": "2026-12-21T08:30:10-05:00"
   }
 ]

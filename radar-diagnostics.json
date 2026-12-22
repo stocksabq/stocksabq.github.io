@@ -9,8 +9,8 @@
   "market_missing_symbols": [
     "KACQ-UN"
   ],
-  "market_symbols_requested": 318,
-  "market_symbols_received": 317,
+  "market_symbols_requested": 323,
+  "market_symbols_received": 322,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "KACQ-UN": "400"
