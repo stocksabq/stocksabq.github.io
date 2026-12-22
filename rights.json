@@ -1,131 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-22T14:33:22.964631+00:00",
+  "updated": "2026-12-22T21:18:58.533257+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 8,
+    "documents": 1,
     "skipped": {
-      "form": 205,
-      "unmatched_cik": 3,
-      "security_type": 88
+      "form": 245,
+      "security_type": 42,
+      "unmatched_cik": 12
     },
-    "scanned": 4,
-    "total": 10,
+    "scanned": 1,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "EWAVR",
-      "company": "East West Ave Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "425",
-      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057793/form425.htm",
-      "evidence": "h such investor agreed to subscribe for an aggregate of $3,000,000 of Helio A-4 preferred stock at $2.25 per share (the “Sponsor-Introduced Subscription”). The shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains cus",
-      "filing_updated": "2026-12-22T08:47:12-05:00"
-    },
-    {
-      "ticker": "EWAVR",
-      "company": "East West Ave Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "425",
-      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057793/form425.htm",
-      "evidence": "are (the “Sponsor-Introduced Subscription”). The shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains customary investor representations. The Sponsors’ obligation with respect to such additional subscriptions is subject to a best ",
-      "filing_updated": "2026-12-22T08:47:12-05:00"
-    },
-    {
-      "ticker": "EWAVR",
-      "company": "East West Ave Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "425",
-      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057793/form425.htm",
-      "evidence": " shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains customary investor representations. The Sponsors’ obligation with respect to such additional subscriptions is subject to a best efforts standard, rather than an unconditional o",
-      "filing_updated": "2026-12-22T08:47:12-05:00"
-    },
-    {
-      "ticker": "EWAVR",
-      "company": "East West Ave Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057792/form8-k.htm",
-      "evidence": "h such investor agreed to subscribe for an aggregate of $3,000,000 of Helio A-4 preferred stock at $2.25 per share (the “Sponsor-Introduced Subscription”). The shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains cus",
-      "filing_updated": "2026-12-22T08:45:22-05:00"
-    },
-    {
-      "ticker": "EWAVR",
-      "company": "East West Ave Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057792/form8-k.htm",
-      "evidence": "are (the “Sponsor-Introduced Subscription”). The shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains customary investor representations. The Sponsors’ obligation with respect to such additional subscriptions is subject to a best ",
-      "filing_updated": "2026-12-22T08:45:22-05:00"
-    },
-    {
-      "ticker": "EWAVR",
-      "company": "East West Ave Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057792/form8-k.htm",
-      "evidence": " shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains customary investor representations. The Sponsors’ obligation with respect to such additional subscriptions is subject to a best efforts standard, rather than an unconditional o",
-      "filing_updated": "2026-12-22T08:45:22-05:00"
-    },
-    {
-      "ticker": "FMACR",
-      "company": "Future Money Acquisition Corporation - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "425",
-      "url": "https://www.sec.gov/Archives/edgar/data/2099232/000149315226057783/form425.htm",
-      "evidence": "ly redeemed) will be converted automatically into one ordinary share of Purchaser, and (iii) each issued and outstanding right of Parent will be converted automatically into one right of Purchaser. At the Closing, each Purchaser right will be cancelled in exchange for one-fifth (1/5) of one Purchaser ordinary share, with fractional shares rounded down to the nearest whole share. Subject to, and in accordance with, the terms and conditions of the Merger Agreement, at the Acquisition Merger Effective Time, each issued and outstanding ordinary share of the Company (other than Excluded Shares and Company Dissenting Shares) will be cancelled in exchange for the right to receive, without interest, a pro rata portion of the Closing Payment Shares. The “Closing Payment Shares” means a number of Purchaser ordinary shares equal to the Company Net Value divided by $10.00. The “Company Net Value” is $500,000,000. The Company Net Value will not be adjusted for redemptions by Parent’s public shareholders or for any PIPE or other financing. Based on a Company Net Value of $500,000,000, the Closing Paymen",
-      "filing_updated": "2026-12-22T08:02:06-05:00"
-    },
-    {
-      "ticker": "FMACR",
-      "company": "Future Money Acquisition Corporation - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "425",
-      "url": "https://www.sec.gov/Archives/edgar/data/2099232/000149315226057783/form425.htm",
-      "evidence": "tically into one ordinary share of Purchaser, and (iii) each issued and outstanding right of Parent will be converted automatically into one right of Purchaser. At the Closing, each Purchaser right will be cancelled in exchange for one-fifth (1/5) of one Purchaser ordinary share, with fractional shares rounded down to the nearest whole share. Subject to, and in accordance with, the terms and conditions of the Merger Agreement, at the Acquisition Merger Effective Time, each issued and outstanding ordinary share of the Company (other than Excluded Shares and Company Dissenting Shares) will be cancelled in exchange for the right to receive, without interest, a pro rata portion of the Closing Payment Shares. The “Closing Payment Shares” means a number of Purchaser ordinary shares equal to the Company Net Value divided by $10.00. The “Company Net Value” is $500,000,000. The Company Net Value will not be adjusted for redemptions by Parent’s public shareholders or for any PIPE or other financing. Based on a Company Net Value of $500,000,000, the Closing Payment Shares would consist of 50,000,000 ",
-      "filing_updated": "2026-12-22T08:02:06-05:00"
-    },
-    {
-      "ticker": "FMACR",
-      "company": "Future Money Acquisition Corporation - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2099232/000149315226057781/form8-k.htm",
-      "evidence": "ly redeemed) will be converted automatically into one ordinary share of Purchaser, and (iii) each issued and outstanding right of Parent will be converted automatically into one right of Purchaser. At the Closing, each Purchaser right will be cancelled in exchange for one-fifth (1/5) of one Purchaser ordinary share, with fractional shares rounded down to the nearest whole share. Subject to, and in accordance with, the terms and conditions of the Merger Agreement, at the Acquisition Merger Effective Time, each issued and outstanding ordinary share of the Company (other than Excluded Shares and Company Dissenting Shares) will be cancelled in exchange for the right to receive, without interest, a pro rata portion of the Closing Payment Shares. The “Closing Payment Shares” means a number of Purchaser ordinary shares equal to the Company Net Value divided by $10.00. The “Company Net Value” is $500,000,000. The Company Net Value will not be adjusted for redemptions by Parent’s public shareholders or for any PIPE or other financing. Based on a Company Net Value of $500,000,000, the Closing Paymen",
-      "filing_updated": "2026-12-22T08:00:44-05:00"
-    },
-    {
-      "ticker": "FMACR",
-      "company": "Future Money Acquisition Corporation - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2099232/000149315226057781/form8-k.htm",
-      "evidence": "tically into one ordinary share of Purchaser, and (iii) each issued and outstanding right of Parent will be converted automatically into one right of Purchaser. At the Closing, each Purchaser right will be cancelled in exchange for one-fifth (1/5) of one Purchaser ordinary share, with fractional shares rounded down to the nearest whole share. Subject to, and in accordance with, the terms and conditions of the Merger Agreement, at the Acquisition Merger Effective Time, each issued and outstanding ordinary share of the Company (other than Excluded Shares and Company Dissenting Shares) will be cancelled in exchange for the right to receive, without interest, a pro rata portion of the Closing Payment Shares. The “Closing Payment Shares” means a number of Purchaser ordinary shares equal to the Company Net Value divided by $10.00. The “Company Net Value” is $500,000,000. The Company Net Value will not be adjusted for redemptions by Parent’s public shareholders or for any PIPE or other financing. Based on a Company Net Value of $500,000,000, the Closing Payment Shares would consist of 50,000,000 ",
-      "filing_updated": "2026-12-22T08:00:44-05:00"
-    }
-  ]
+  "items": []
 }
