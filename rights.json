@@ -1,22 +1,88 @@
 {
   "version": 2,
-  "updated": "2026-12-22T13:45:00.402976+00:00",
+  "updated": "2026-12-22T14:33:22.964631+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 4,
+    "documents": 8,
     "skipped": {
-      "security_type": 76,
-      "form": 220,
-      "unmatched_cik": 2
+      "form": 205,
+      "unmatched_cik": 3,
+      "security_type": 88
     },
-    "scanned": 2,
-    "total": 4,
+    "scanned": 4,
+    "total": 10,
     "errors": 0
   },
   "items": [
+    {
+      "ticker": "EWAVR",
+      "company": "East West Ave Acquisition Corp. - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057793/form425.htm",
+      "evidence": "h such investor agreed to subscribe for an aggregate of $3,000,000 of Helio A-4 preferred stock at $2.25 per share (the “Sponsor-Introduced Subscription”). The shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains cus",
+      "filing_updated": "2026-12-22T08:47:12-05:00"
+    },
+    {
+      "ticker": "EWAVR",
+      "company": "East West Ave Acquisition Corp. - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057793/form425.htm",
+      "evidence": "are (the “Sponsor-Introduced Subscription”). The shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains customary investor representations. The Sponsors’ obligation with respect to such additional subscriptions is subject to a best ",
+      "filing_updated": "2026-12-22T08:47:12-05:00"
+    },
+    {
+      "ticker": "EWAVR",
+      "company": "East West Ave Acquisition Corp. - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057793/form425.htm",
+      "evidence": " shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains customary investor representations. The Sponsors’ obligation with respect to such additional subscriptions is subject to a best efforts standard, rather than an unconditional o",
+      "filing_updated": "2026-12-22T08:47:12-05:00"
+    },
+    {
+      "ticker": "EWAVR",
+      "company": "East West Ave Acquisition Corp. - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057792/form8-k.htm",
+      "evidence": "h such investor agreed to subscribe for an aggregate of $3,000,000 of Helio A-4 preferred stock at $2.25 per share (the “Sponsor-Introduced Subscription”). The shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains cus",
+      "filing_updated": "2026-12-22T08:45:22-05:00"
+    },
+    {
+      "ticker": "EWAVR",
+      "company": "East West Ave Acquisition Corp. - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057792/form8-k.htm",
+      "evidence": "are (the “Sponsor-Introduced Subscription”). The shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains customary investor representations. The Sponsors’ obligation with respect to such additional subscriptions is subject to a best ",
+      "filing_updated": "2026-12-22T08:45:22-05:00"
+    },
+    {
+      "ticker": "EWAVR",
+      "company": "East West Ave Acquisition Corp. - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057792/form8-k.htm",
+      "evidence": " shares of A-4 preferred stock purchased pursuant to the Sponsor-Introduced Subscription Agreement will be converted into Helio common stock immediately prior to the Effective Time, which will then be converted into the right to receive shares of PubCo Common Stock upon consummation of the Merger, and the holders thereof will be eligible to receive Earnout Shares in accordance with the terms of the Business Combination Agreement. Pursuant to the Business Combination Agreement, EWAV is required to cause the Sponsor-Introduced Investor to fund $200,000 of the initial $3,000,000 subscription on or prior to the date of the Business Combination Agreement, 50% of the remaining $2,800,000 by January 31, 2027, and the balance by February 28, 2027. The Sponsors are also required to use their best efforts to obtain additional subscriptions of up to $2,000,000 by February 28, 2027. The Sponsor-Introduced Subscription Agreement also contains customary investor representations. The Sponsors’ obligation with respect to such additional subscriptions is subject to a best efforts standard, rather than an unconditional o",
+      "filing_updated": "2026-12-22T08:45:22-05:00"
+    },
     {
       "ticker": "FMACR",
       "company": "Future Money Acquisition Corporation - Rights",
