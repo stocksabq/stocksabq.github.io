@@ -1,20 +1,65 @@
 {
   "version": 2,
-  "updated": "2026-12-18T12:21:31.954112+00:00",
+  "updated": "2026-12-22T13:45:00.402976+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 1,
+    "documents": 4,
     "skipped": {
-      "form": 265,
-      "security_type": 32,
+      "security_type": 76,
+      "form": 220,
       "unmatched_cik": 2
     },
-    "scanned": 1,
-    "total": 0,
+    "scanned": 2,
+    "total": 4,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "FMACR",
+      "company": "Future Money Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2099232/000149315226057783/form425.htm",
+      "evidence": "ly redeemed) will be converted automatically into one ordinary share of Purchaser, and (iii) each issued and outstanding right of Parent will be converted automatically into one right of Purchaser. At the Closing, each Purchaser right will be cancelled in exchange for one-fifth (1/5) of one Purchaser ordinary share, with fractional shares rounded down to the nearest whole share. Subject to, and in accordance with, the terms and conditions of the Merger Agreement, at the Acquisition Merger Effective Time, each issued and outstanding ordinary share of the Company (other than Excluded Shares and Company Dissenting Shares) will be cancelled in exchange for the right to receive, without interest, a pro rata portion of the Closing Payment Shares. The “Closing Payment Shares” means a number of Purchaser ordinary shares equal to the Company Net Value divided by $10.00. The “Company Net Value” is $500,000,000. The Company Net Value will not be adjusted for redemptions by Parent’s public shareholders or for any PIPE or other financing. Based on a Company Net Value of $500,000,000, the Closing Paymen",
+      "filing_updated": "2026-12-22T08:02:06-05:00"
+    },
+    {
+      "ticker": "FMACR",
+      "company": "Future Money Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2099232/000149315226057783/form425.htm",
+      "evidence": "tically into one ordinary share of Purchaser, and (iii) each issued and outstanding right of Parent will be converted automatically into one right of Purchaser. At the Closing, each Purchaser right will be cancelled in exchange for one-fifth (1/5) of one Purchaser ordinary share, with fractional shares rounded down to the nearest whole share. Subject to, and in accordance with, the terms and conditions of the Merger Agreement, at the Acquisition Merger Effective Time, each issued and outstanding ordinary share of the Company (other than Excluded Shares and Company Dissenting Shares) will be cancelled in exchange for the right to receive, without interest, a pro rata portion of the Closing Payment Shares. The “Closing Payment Shares” means a number of Purchaser ordinary shares equal to the Company Net Value divided by $10.00. The “Company Net Value” is $500,000,000. The Company Net Value will not be adjusted for redemptions by Parent’s public shareholders or for any PIPE or other financing. Based on a Company Net Value of $500,000,000, the Closing Payment Shares would consist of 50,000,000 ",
+      "filing_updated": "2026-12-22T08:02:06-05:00"
+    },
+    {
+      "ticker": "FMACR",
+      "company": "Future Money Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2099232/000149315226057781/form8-k.htm",
+      "evidence": "ly redeemed) will be converted automatically into one ordinary share of Purchaser, and (iii) each issued and outstanding right of Parent will be converted automatically into one right of Purchaser. At the Closing, each Purchaser right will be cancelled in exchange for one-fifth (1/5) of one Purchaser ordinary share, with fractional shares rounded down to the nearest whole share. Subject to, and in accordance with, the terms and conditions of the Merger Agreement, at the Acquisition Merger Effective Time, each issued and outstanding ordinary share of the Company (other than Excluded Shares and Company Dissenting Shares) will be cancelled in exchange for the right to receive, without interest, a pro rata portion of the Closing Payment Shares. The “Closing Payment Shares” means a number of Purchaser ordinary shares equal to the Company Net Value divided by $10.00. The “Company Net Value” is $500,000,000. The Company Net Value will not be adjusted for redemptions by Parent’s public shareholders or for any PIPE or other financing. Based on a Company Net Value of $500,000,000, the Closing Paymen",
+      "filing_updated": "2026-12-22T08:00:44-05:00"
+    },
+    {
+      "ticker": "FMACR",
+      "company": "Future Money Acquisition Corporation - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2099232/000149315226057781/form8-k.htm",
+      "evidence": "tically into one ordinary share of Purchaser, and (iii) each issued and outstanding right of Parent will be converted automatically into one right of Purchaser. At the Closing, each Purchaser right will be cancelled in exchange for one-fifth (1/5) of one Purchaser ordinary share, with fractional shares rounded down to the nearest whole share. Subject to, and in accordance with, the terms and conditions of the Merger Agreement, at the Acquisition Merger Effective Time, each issued and outstanding ordinary share of the Company (other than Excluded Shares and Company Dissenting Shares) will be cancelled in exchange for the right to receive, without interest, a pro rata portion of the Closing Payment Shares. The “Closing Payment Shares” means a number of Purchaser ordinary shares equal to the Company Net Value divided by $10.00. The “Company Net Value” is $500,000,000. The Company Net Value will not be adjusted for redemptions by Parent’s public shareholders or for any PIPE or other financing. Based on a Company Net Value of $500,000,000, the Closing Payment Shares would consist of 50,000,000 ",
+      "filing_updated": "2026-12-22T08:00:44-05:00"
+    }
+  ]
 }
