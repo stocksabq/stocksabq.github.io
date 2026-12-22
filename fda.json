@@ -1,65 +1,19 @@
 {
   "version": 2,
-  "updated": "2026-12-22T14:34:54.477898+00:00",
+  "updated": "2026-12-22T15:30:26.187125+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 141,
+    "documents": 1,
     "skipped": {
-      "form": 206,
-      "unmatched_cik": 3,
-      "security_type": 16
+      "form": 297,
+      "unmatched_cik": 2
     },
-    "scanned": 75,
-    "total": 4,
+    "scanned": 1,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "CLNN",
-      "company": "Clene Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040534/clnn20261221_8k.htm",
-      "evidence": "tion period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 8.01 Other Events. On December 22, 2026, Clene Inc. (the “Company”) issued a press release announcing the U.S. Food and Drug Administration (“FDA”) accepted the Company’s New Drug Application for CNM-Au8 in amyotrophic lateral sclerosis (“ALS”). The FDA granted the application priority review, assigned a Prescription Drug User Fee Act target action date of June 9, 2027, and indicated that it does not currently plan to hold an advisory committee meeting to discuss the application. A copy of the press release is filed as Exhibit 99.1 to this Current Report on Form 8-K and is incorporated herein by reference. Item 9.01 Financial Statements and Exhibits. (d) Exhibits Exhibit Number Exhibit Description 99.1 Press release, dated December 22, 2026, announcing FDA accepts Clene’s New Drug Application for CNM-Au8 in ALS and grants priority review. 104 Cover Page Interactive Data File (formatted as Inline XBRL). 1 SIGNATURES Pursuant to the requirements of the Securities Exchange A",
-      "filing_updated": "2026-12-22T08:33:08-05:00"
-    },
-    {
-      "ticker": "CLNN",
-      "company": "Clene Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040534/ex_1061035.htm",
-      "evidence": "EX-99.1 2 ex_1061035.htm EXHIBIT 99.1 ex_1061035.htm Exhibit 99.1 FDA ACCEPTS CLENE’S NEW DRUG APPLICATION FOR CNM-AU8 IN ALS AND GRANTS PRIORITY REVIEW ● FDA assigns June 9, 2027 PDUFA target action date and issues its Day 74 Letter ● Priority Review follows Clene’s submission seeking accelerated approval of CNM-Au8 ® for amyotrophic lateral sclerosis (ALS) ● No advisory committee meeting is currently planned ● FDA completed a pre-approval inspection (PAI) audit of Clene’s manufacturing facility SALT LAKE CITY, December 22, 2026 -- Clene Inc. (Nasdaq: CLNN), a late clinical-stage biopharmaceutical company focused on developing treatments for neurodegenerative disease, today announced that the U.S. Food and Drug Administration (FDA) has accepted for filing its New Drug Application (NDA) seeking accelerated approval of CNM-A",
-      "filing_updated": "2026-12-22T08:33:08-05:00"
-    },
-    {
-      "ticker": "CLNN",
-      "company": "Clene Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040534/ex_1061035.htm",
-      "evidence": "KE CITY, December 22, 2026 -- Clene Inc. (Nasdaq: CLNN), a late clinical-stage biopharmaceutical company focused on developing treatments for neurodegenerative disease, today announced that the U.S. Food and Drug Administration (FDA) has accepted for filing its New Drug Application (NDA) seeking accelerated approval of CNM-Au8 for the treatment of amyotrophic lateral sclerosis (ALS). The FDA granted the application Priority Review and assigned a Prescription Drug User Fee Act (PDUFA) target action date of June 9, 2027. In its Day 74 letter, the FDA stated that it will review the application under its accelerated approval regulations. The FDA has indicated that it does not currently plan to hold an advisory committee meeting to discuss the application. In December 2026, the FDA completed a pre-approval inspection of Clene’s manufacturing site in North East, MD and issued a single Form 483 with four observations, all of which are procedural in nature. None of the observations related to data integrity. Clene agrees with the FDA observations; each observation is readily addressable and is planned for resolution well",
-      "filing_updated": "2026-12-22T08:33:08-05:00"
-    },
-    {
-      "ticker": "CLNN",
-      "company": "Clene Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040534/ex_1061035.htm",
-      "evidence": "ene Inc. (Nasdaq: CLNN), a late clinical-stage biopharmaceutical company focused on developing treatments for neurodegenerative disease, today announced that the U.S. Food and Drug Administration (FDA) has accepted for filing its New Drug Application (NDA) seeking accelerated approval of CNM-Au8 for the treatment of amyotrophic lateral sclerosis (ALS). The FDA granted the application Priority Review and assigned a Prescription Drug User Fee Act (PDUFA) target action date of June 9, 2027. In its Day 74 letter, the FDA stated that it will review the application under its accelerated approval regulations. The FDA has indicated that it does not currently plan to hold an advisory committee meeting to discuss the application. In December 2026, the FDA completed a pre-approval inspection of Clene’s manufacturing site in North East, MD and issued a single Form 483 with four observations, all of which are procedural in nature. None of the observations related to data integrity. Clene agrees with the FDA observations; each observation is readily addressable and is planned for resolution well before",
-      "filing_updated": "2026-12-22T08:33:08-05:00"
-    }
-  ]
+  "items": []
 }
