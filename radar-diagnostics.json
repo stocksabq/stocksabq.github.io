@@ -1,16 +1,16 @@
 {
-  "market_requests": 21,
+  "market_requests": 24,
   "market_http_errors": {
-    "400": 5
+    "400": 6
   },
   "market_network_errors": 0,
-  "market_failed_batches": 5,
-  "market_recovered_batches": 4,
+  "market_failed_batches": 6,
+  "market_recovered_batches": 5,
   "market_missing_symbols": [
     "KACQ-UN"
   ],
-  "market_symbols_requested": 323,
-  "market_symbols_received": 322,
+  "market_symbols_requested": 327,
+  "market_symbols_received": 326,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "KACQ-UN": "400"
