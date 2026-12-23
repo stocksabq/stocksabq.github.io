@@ -1,54 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-23T00:17:02.481633+00:00",
+  "updated": "2026-12-23T11:26:42.723630+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 6,
+    "documents": 44,
     "skipped": {
-      "form": 294,
-      "security_type": 1,
-      "unmatched_cik": 1
+      "form": 266,
+      "security_type": 6,
+      "unmatched_cik": 4
     },
-    "scanned": 4,
-    "total": 3,
+    "scanned": 24,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "ARQT",
-      "company": "Arcutis Biotherapeutics, Inc. - Common stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1787306/000162828026080962/arqt-20261222.htm",
-      "evidence": "ts a permanent injunction prohibiting the commercial manufacture, use, offer to sell, or sale within the United States, or importation into the United States, of Padagis’s proposed generic product before expiration of each of the asserted patents found to be infringed. On April 3, 2025, at Padagis’s request, the court stayed that case and canceled all case deadlines, including the trial. That stay remains in place. The automatic 30-month stay of FDA approval of Padagis’s ANDA for ZORYVE cream 0.3%, which was originally set to expire on August 14, 2026, is extended for each day the litigation stay is in place, starting March 24, 2025, until the litigation stay is lifted by the court. In December 2026, the Company received two new Paragraph IV notice letters from Padagis, one for ZORYVE cream 0.15% and one for ZORYVE cream 0.3%. The letters state that Padagis seeks FDA approval to market and sell generic versions of both products prior to the expiration of the Company’s 17 patents listed in the Orange Book for those products. On December 22, 2026, in response to Padagis’s Paragraph IV notice lette",
-      "filing_updated": "2026-12-22T17:25:30-05:00"
-    },
-    {
-      "ticker": "ARQT",
-      "company": "Arcutis Biotherapeutics, Inc. - Common stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1787306/000162828026080962/arqt-20261222.htm",
-      "evidence": "omatic 30-month stay of FDA approval of Padagis’s ANDA for ZORYVE cream 0.3%, which was originally set to expire on August 14, 2026, is extended for each day the litigation stay is in place, starting March 24, 2025, until the litigation stay is lifted by the court. In December 2026, the Company received two new Paragraph IV notice letters from Padagis, one for ZORYVE cream 0.15% and one for ZORYVE cream 0.3%. The letters state that Padagis seeks FDA approval to market and sell generic versions of both products prior to the expiration of the Company’s 17 patents listed in the Orange Book for those products. On December 22, 2026, in response to Padagis’s Paragraph IV notice letters, the Company filed a new complaint against Padagis in the U.S. District Court for the District of Delaware asserting infringement of all 17 Orange Book-listed patents covering ZORYVE cream 0.15% and ZORYVE cream 0.3% (the “Asserted Patents”). These 17 patents expire in 2037. The patents provide broad protection of the innovative aspects of ZORYVE, including its novel formulation, pharmacokinetic attributes, and methods ",
-      "filing_updated": "2026-12-22T17:25:30-05:00"
-    },
-    {
-      "ticker": "ARQT",
-      "company": "Arcutis Biotherapeutics, Inc. - Common stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1787306/000162828026080962/arqt-20261222.htm",
-      "evidence": "atents and, based on that judgment, requests a permanent injunction prohibiting the commercial manufacture, use, offer to sell, or sale within the United States, or importation into the United States, of Padagis’s proposed generic products before the expiration of each of the Asserted Patents found to be infringed. As the complaint was filed within 45 days of the Company’s receipt of the new Paragraph IV notice letters, the new complaint asserts FDA approval of Padagis’s ANDA with respect to each of the proposed 0.15% cream and 0.3% cream products should be stayed for up to 30 months from the Company’s receipt of the applicable notice letter, subject to the terms of the Hatch-Waxman Act. The Company intends to vigorously defend and enforce its intellectual property rights relating to ZORYVE. Forward-Looking Statements Disclaimer This Current Report on Form 8-K contains forward-looking statements. We intend such forward-looking statements to be covered by the safe harbor provisions for forward-looking statements contained in Section 27A of the Securities Act of 1933, as amended (the “Securities A",
-      "filing_updated": "2026-12-22T17:25:30-05:00"
-    }
-  ]
+  "items": []
 }
