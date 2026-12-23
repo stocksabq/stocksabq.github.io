@@ -1,9 +1,9 @@
 {
   "version": 11,
-  "updated": "2026-12-23T03:08:29.770889+00:00",
+  "updated": "2026-12-23T04:12:42.027950+00:00",
   "statistics": {
     "feeds": 10,
-    "available_filings": 417,
+    "available_filings": 416,
     "scanned": 120,
     "documents_read": 214,
     "evidence_documents": 15,
@@ -13,7 +13,7 @@
     "fresh_potential_opportunities": 0,
     "confirmed_opportunities": 0,
     "stale_prices": 271,
-    "pending_filings": 297,
+    "pending_filings": 296,
     "total": 271,
     "errors": 0,
     "fresh_prices": 0,
@@ -30,8 +30,8 @@
       "market_failed_batches": 0,
       "market_recovered_batches": 0,
       "market_missing_symbols": [],
-      "market_symbols_requested": 334,
-      "market_symbols_received": 334,
+      "market_symbols_requested": 333,
+      "market_symbols_received": 333,
       "market_credentials_missing": false,
       "isolated_symbols": {},
       "unresolved_symbols": [],
@@ -8818,5 +8818,5 @@
   "engine_version": "11.1",
   "test_only": false,
   "publication_mode": "production",
-  "published_at": "2026-12-23T03:08:30.667835+00:00"
+  "published_at": "2026-12-23T04:12:42.538626+00:00"
 }
