@@ -9,8 +9,8 @@
   "market_missing_symbols": [
     "AKO-A"
   ],
-  "market_symbols_requested": 316,
-  "market_symbols_received": 315,
+  "market_symbols_requested": 313,
+  "market_symbols_received": 312,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "AKO-A": "400"
