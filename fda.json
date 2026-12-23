@@ -1,33 +1,19 @@
 {
   "version": 2,
-  "updated": "2026-12-23T22:23:55.200990+00:00",
+  "updated": "2026-12-23T23:22:59.188949+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 48,
+    "documents": 31,
     "skipped": {
-      "form": 268,
-      "unmatched_cik": 2,
-      "link_or_duplicate": 2,
-      "security_type": 1
+      "form": 278,
+      "unmatched_cik": 3
     },
-    "scanned": 27,
-    "total": 1,
+    "scanned": 19,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "RLMD",
-      "company": "Relmada Therapeutics, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1553643/000121390026132586/ea031645901ex99-2.htm",
-      "evidence": "da - All rights reserved NDV-01: Novel Sustained-Release Intravesical Gem/Doce 10 Hydrophilic Carbomer Gel Instilled into an empty bladder via standard catheter. Forms a scaffold for the NDV-01 Gem/Doce matrix. Hydrophobic NDV-01 Matrix Soft spherical matrix containing Gem/Doce forms within the bladder. The matrix gradually releases the chemotherapy co-formulation into the bladder for up to 10 days. How NDV-01 Works Investigational Product — Not FDA Approved. NMIBC: Non-muscle invasive bladder cancer; Gem/Doce: Gemcitabine plus Docetaxel. Gel A Gel B 15 mL sterile Gem/Doce gel Commercial Target Product Profile 60 mL sterile Carbomer gel Ready to Use = no specialized preparation, storage, handling, disposal requirements Gel A Gel B Gel A Gel B ©2026 Relmada - All rights reserved WHY IT'S A DURABLE, ATTRACTIVE MARKET Large and recurring ~63,000 new NMIBC patients/yr on top of a ~575–610K prevalent pool; high recurrence means patients cycle through multiple lines of therapies for years. The opportunity is also shifting earlier Novel agents are pushing up the disease sequence into the underserved hi",
-      "filing_updated": "2026-12-23T17:05:42-05:00"
-    }
-  ]
+  "items": []
 }
