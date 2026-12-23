@@ -1,16 +1,16 @@
 {
-  "market_requests": 23,
+  "market_requests": 21,
   "market_http_errors": {
-    "400": 6
+    "400": 5
   },
   "market_network_errors": 0,
-  "market_failed_batches": 6,
-  "market_recovered_batches": 5,
+  "market_failed_batches": 5,
+  "market_recovered_batches": 4,
   "market_missing_symbols": [
     "AKO-A"
   ],
-  "market_symbols_requested": 313,
-  "market_symbols_received": 312,
+  "market_symbols_requested": 322,
+  "market_symbols_received": 321,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "AKO-A": "400"
