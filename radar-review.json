@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "ticker": "KACQ-UN",
+    "company": "Kartoon Studios Acquisition Corp",
+    "exchange": "NYSE",
+    "market_price": null,
+    "market_time": null,
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "STATUS_UNCONFIRMED",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
+    "url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926140649/0001104659-26-140649-index.htm",
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "STALE_OR_UNKNOWN_PRICE",
+    "date": "2026-12-23T16:55:57-05:00",
+    "type": "8-K",
+    "premium": null,
+    "indicative_premium": null,
+    "reference_gap": null,
+    "market_source": "Alpaca IEX",
+    "price_state": "UNKNOWN",
+    "previous_market_price": null,
+    "previous_market_time": null,
+    "review_reason": "ISOLATED_MARKET_SYMBOL"
+  }
+]

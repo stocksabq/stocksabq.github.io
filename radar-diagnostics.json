@@ -1,19 +1,21 @@
 {
-  "market_requests": 21,
+  "market_requests": 33,
   "market_http_errors": {
-    "400": 5
+    "400": 12
   },
   "market_network_errors": 0,
-  "market_failed_batches": 5,
-  "market_recovered_batches": 4,
+  "market_failed_batches": 12,
+  "market_recovered_batches": 10,
   "market_missing_symbols": [
-    "AKO-A"
+    "AKO-A",
+    "KACQ-UN"
   ],
-  "market_symbols_requested": 322,
-  "market_symbols_received": 321,
+  "market_symbols_requested": 320,
+  "market_symbols_received": 318,
   "market_credentials_missing": false,
   "isolated_symbols": {
-    "AKO-A": "400"
+    "AKO-A": "400",
+    "KACQ-UN": "400"
   },
   "unresolved_symbols": [],
   "circuit_breaker": null,
