@@ -3824,6 +3824,14 @@
     "price_state": "LAST_SESSION_CLOSE"
   },
   {
+    "ticker": "VRNS",
+    "company": "VARONIS SYSTEMS INC",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/0001213900-26-131948-index.htm",
+    "date": "2026-12-22T16:25:42-05:00"
+  },
+  {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
@@ -6483,6 +6491,38 @@
     "price_state": "STALE"
   },
   {
+    "ticker": "PCSA",
+    "company": "Processa Pharmaceuticals, Inc.",
+    "exchange": "Nasdaq",
+    "market_price": 15.91,
+    "market_time": "2026-12-22T19:11:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "AGREEMENT_MENTION",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
+    "url": "https://www.sec.gov/Archives/edgar/data/1533743/000114036126049236/0001140361-26-049236-index.htm",
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "OFFER_REVIEW",
+    "date": "2026-12-22T16:05:11-05:00",
+    "type": "8-K",
+    "deal_status": "AGREEMENT_MENTION",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "NO_UNIQUE_OFFER",
+    "reference_gap": null,
+    "price_state": "STALE"
+  },
+  {
     "ticker": "LITE",
     "company": "Lumentum Holdings Inc.",
     "exchange": "Nasdaq",
@@ -6497,6 +6537,22 @@
     "type": "PREM14A",
     "url": "https://www.sec.gov/Archives/edgar/data/818033/000114036126048915/0001140361-26-048915-index.htm",
     "date": "2026-12-21T06:05:29-05:00"
+  },
+  {
+    "ticker": "AMSS",
+    "company": "AMASS BRANDS",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1851491/000157587226000849/0001575872-26-000849-index.htm",
+    "date": "2026-12-23T06:21:48-05:00"
+  },
+  {
+    "ticker": "SOC",
+    "company": "Sable Offshore Corp.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1831481/000183148126000132/0001831481-26-000132-index.htm",
+    "date": "2026-12-22T21:05:02-05:00"
   },
   {
     "ticker": "ESLA",
@@ -6595,12 +6651,52 @@
     "date": "2026-12-22T16:27:43-05:00"
   },
   {
+    "ticker": "DNUT",
+    "company": "Krispy Kreme, Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1857154/000185715426000060/0001857154-26-000060-index.htm",
+    "date": "2026-12-22T16:22:53-05:00"
+  },
+  {
     "ticker": "TXNM",
     "company": "TXNM ENERGY INC",
     "exchange": "NYSE",
     "type": "8-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1108426/000110842626000074/0001108426-26-000074-index.htm",
     "date": "2026-12-22T16:22:26-05:00"
+  },
+  {
+    "ticker": "SNOA",
+    "company": "Sonoma Pharmaceuticals, Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1367083/000168316826009738/0001683168-26-009738-index.htm",
+    "date": "2026-12-22T16:20:12-05:00"
+  },
+  {
+    "ticker": "FC",
+    "company": "FRANKLIN COVEY CO",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/886206/000119312526506876/0001193125-26-506876-index.htm",
+    "date": "2026-12-22T16:17:03-05:00"
+  },
+  {
+    "ticker": "AFCG",
+    "company": "Advanced Flower Capital Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1822523/000182912626013724/0001829126-26-013724-index.htm",
+    "date": "2026-12-22T16:16:10-05:00"
+  },
+  {
+    "ticker": "KTOS",
+    "company": "KRATOS DEFENSE & SECURITY SOLUTIONS, INC.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000093/0001069258-26-000093-index.htm",
+    "date": "2026-12-22T16:15:48-05:00"
   },
   {
     "ticker": "CABR",
@@ -6611,12 +6707,108 @@
     "date": "2026-12-22T16:15:29-05:00"
   },
   {
-    "ticker": "BWXT",
-    "company": "BWX Technologies, Inc.",
-    "exchange": "NYSE",
+    "ticker": "GDYN",
+    "company": "GRID DYNAMICS HOLDINGS, INC.",
+    "exchange": "Nasdaq",
     "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1486957/000110465926140084/0001104659-26-140084-index.htm",
-    "date": "2026-12-22T16:10:36-05:00"
+    "url": "https://www.sec.gov/Archives/edgar/data/1743725/000110465926140089/0001104659-26-140089-index.htm",
+    "date": "2026-12-22T16:15:29-05:00"
+  },
+  {
+    "ticker": "TVA",
+    "company": "Texas Ventures Acquisition III Corp",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2033991/000110465926140087/0001104659-26-140087-index.htm",
+    "date": "2026-12-22T16:15:22-05:00"
+  },
+  {
+    "ticker": "BCCQ",
+    "company": "Bleichroeder Acquisition Corp. III",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2128045/000121390026131940/0001213900-26-131940-index.htm",
+    "date": "2026-12-22T16:15:16-05:00"
+  },
+  {
+    "ticker": "VIST",
+    "company": "Vista Energy, S.A.B. de C.V.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526507362/0001193125-26-507362-index.htm",
+    "date": "2026-12-23T06:55:02-05:00"
+  },
+  {
+    "ticker": "EMA",
+    "company": "EMERA INC",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1127248/000110465926140283/0001104659-26-140283-index.htm",
+    "date": "2026-12-23T06:53:02-05:00"
+  },
+  {
+    "ticker": "AUGO",
+    "company": "Aura Minerals Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1468642/000117184326008243/0001171843-26-008243-index.htm",
+    "date": "2026-12-23T06:20:05-05:00"
+  },
+  {
+    "ticker": "NTES",
+    "company": "NetEase, Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1110646/000110465926140254/0001104659-26-140254-index.htm",
+    "date": "2026-12-23T06:04:20-05:00"
+  },
+  {
+    "ticker": "ENLT",
+    "company": "Enlight Renewable Energy Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1922641/000117891326005860/0001178913-26-005860-index.htm",
+    "date": "2026-12-23T06:03:46-05:00"
+  },
+  {
+    "ticker": "ENLT",
+    "company": "Enlight Renewable Energy Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1922641/000117891326005858/0001178913-26-005858-index.htm",
+    "date": "2026-12-23T06:02:46-05:00"
+  },
+  {
+    "ticker": "GSUN",
+    "company": "Golden Sun Technology Group Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1826376/000121390026132086/0001213900-26-132086-index.htm",
+    "date": "2026-12-23T06:02:36-05:00"
+  },
+  {
+    "ticker": "ENLT",
+    "company": "Enlight Renewable Energy Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1922641/000117891326005856/0001178913-26-005856-index.htm",
+    "date": "2026-12-23T06:01:54-05:00"
+  },
+  {
+    "ticker": "WTF",
+    "company": "Waton Financial Ltd",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1987363/000114036126049306/0001140361-26-049306-index.htm",
+    "date": "2026-12-23T06:01:33-05:00"
+  },
+  {
+    "ticker": "TSM",
+    "company": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000884/0001046179-26-000884-index.htm",
+    "date": "2026-12-23T06:00:42-05:00"
   },
   {
     "ticker": "GELS",
@@ -6643,6 +6835,14 @@
     "date": "2026-12-22T17:02:01-05:00"
   },
   {
+    "ticker": "GSL",
+    "company": "Global Ship Lease, Inc.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1430725/000114036126049244/0001140361-26-049244-index.htm",
+    "date": "2026-12-22T16:20:32-05:00"
+  },
+  {
     "ticker": "WXM",
     "company": "WF International Ltd.",
     "exchange": "Nasdaq",
@@ -6659,12 +6859,68 @@
     "date": "2026-12-22T16:10:21-05:00"
   },
   {
+    "ticker": "LZM",
+    "company": "Lifezone Metals Ltd",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1958217/000121390026131926/0001213900-26-131926-index.htm",
+    "date": "2026-12-22T16:05:29-05:00"
+  },
+  {
+    "ticker": "CAN",
+    "company": "Canaan Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780652/000110465926140078/0001104659-26-140078-index.htm",
+    "date": "2026-12-22T16:05:25-05:00"
+  },
+  {
+    "ticker": "RCT",
+    "company": "RedCloud Holdings plc",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2027360/000149315226057880/0001493152-26-057880-index.htm",
+    "date": "2026-12-22T16:05:02-05:00"
+  },
+  {
+    "ticker": "AMTD",
+    "company": "AMTD IDEA GROUP",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1769731/000121390026131924/0001213900-26-131924-index.htm",
+    "date": "2026-12-22T16:05:01-05:00"
+  },
+  {
     "ticker": "FUTU",
     "company": "Futu Holdings Ltd",
     "exchange": "Nasdaq",
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1754581/000110465926140066/0001104659-26-140066-index.htm",
     "date": "2026-12-22T16:01:54-05:00"
+  },
+  {
+    "ticker": "GIXI",
+    "company": "Gix Internet Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1782265/000149315226057879/0001493152-26-057879-index.htm",
+    "date": "2026-12-22T16:01:21-05:00"
+  },
+  {
+    "ticker": "INVZ",
+    "company": "Innoviz Technologies Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1835654/000117891326005818/0001178913-26-005818-index.htm",
+    "date": "2026-12-22T16:01:15-05:00"
+  },
+  {
+    "ticker": "BMM",
+    "company": "Blue Moon Metals Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1732379/000155485526002527/0001554855-26-002527-index.htm",
+    "date": "2026-12-22T15:37:15-05:00"
   },
   {
     "ticker": "HSBC",
@@ -7001,229 +7257,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1290877/000149315226057759/0001493152-26-057759-index.htm",
     "date": "2026-12-22T06:11:10-05:00"
-  },
-  {
-    "ticker": "ECX",
-    "company": "ECARX Holdings Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1861974/000162828026080766/0001628280-26-080766-index.htm",
-    "date": "2026-12-22T06:07:19-05:00"
-  },
-  {
-    "ticker": "EGG",
-    "company": "ENIGMATIG LTD",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1982961/000149315226057756/0001493152-26-057756-index.htm",
-    "date": "2026-12-22T06:05:19-05:00"
-  },
-  {
-    "ticker": "EQNR",
-    "company": "EQUINOR ASA",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1140625/000117184326008211/0001171843-26-008211-index.htm",
-    "date": "2026-12-22T06:05:05-05:00"
-  },
-  {
-    "ticker": "ING",
-    "company": "ING GROEP NV",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1039765/000117184326008210/0001171843-26-008210-index.htm",
-    "date": "2026-12-22T06:05:04-05:00"
-  },
-  {
-    "ticker": "ENLT",
-    "company": "Enlight Renewable Energy Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1922641/000117891326005812/0001178913-26-005812-index.htm",
-    "date": "2026-12-22T06:03:56-05:00"
-  },
-  {
-    "ticker": "AMBR",
-    "company": "Amber International Holding Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1697818/000110465926139817/0001104659-26-139817-index.htm",
-    "date": "2026-12-22T06:03:35-05:00"
-  },
-  {
-    "ticker": "IBN",
-    "company": "ICICI BANK LTD",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010326019618/0000950103-26-019618-index.htm",
-    "date": "2026-12-22T06:03:29-05:00"
-  },
-  {
-    "ticker": "BIDU",
-    "company": "Baidu, Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1329099/000119312526506082/0001193125-26-506082-index.htm",
-    "date": "2026-12-22T06:02:44-05:00"
-  },
-  {
-    "ticker": "ENLT",
-    "company": "Enlight Renewable Energy Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1922641/000117891326005810/0001178913-26-005810-index.htm",
-    "date": "2026-12-22T06:02:29-05:00"
-  },
-  {
-    "ticker": "BNR",
-    "company": "Burning Rock Biotech Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1792267/000119312526506079/0001193125-26-506079-index.htm",
-    "date": "2026-12-22T06:01:51-05:00"
-  },
-  {
-    "ticker": "HDB",
-    "company": "HDFC BANK LTD",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1144967/000119312526506076/0001193125-26-506076-index.htm",
-    "date": "2026-12-22T06:01:13-05:00"
-  },
-  {
-    "ticker": "ENLT",
-    "company": "Enlight Renewable Energy Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1922641/000117891326005808/0001178913-26-005808-index.htm",
-    "date": "2026-12-22T06:01:04-05:00"
-  },
-  {
-    "ticker": "RLX",
-    "company": "RLX Technology Inc.",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1828365/000110465926139812/0001104659-26-139812-index.htm",
-    "date": "2026-12-22T06:01:03-05:00"
-  },
-  {
-    "ticker": "STKE",
-    "company": "SOL Strategies Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1846839/000106299326006645/0001062993-26-006645-index.htm",
-    "date": "2026-12-21T20:59:25-05:00"
-  },
-  {
-    "ticker": "NIPG",
-    "company": "NIP Group Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1966233/000149315226057717/0001493152-26-057717-index.htm",
-    "date": "2026-12-21T20:05:01-05:00"
-  },
-  {
-    "ticker": "EXK",
-    "company": "ENDEAVOUR SILVER CORP",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1277866/000106299326006641/0001062993-26-006641-index.htm",
-    "date": "2026-12-21T19:18:50-05:00"
-  },
-  {
-    "ticker": "DFSC",
-    "company": "DEFSEC Technologies Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1889823/000127956926001170/0001279569-26-001170-index.htm",
-    "date": "2026-12-21T18:48:48-05:00"
-  },
-  {
-    "ticker": "MMA",
-    "company": "MIXED MARTIAL ARTS GROUP LTD",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1981519/000149315226057700/0001493152-26-057700-index.htm",
-    "date": "2026-12-21T17:20:07-05:00"
-  },
-  {
-    "ticker": "DGNX",
-    "company": "Diginex Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2010499/000149315226057696/0001493152-26-057696-index.htm",
-    "date": "2026-12-21T17:15:06-05:00"
-  },
-  {
-    "ticker": "QNC",
-    "company": "Quantum eMotion Corp",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2106613/000110465926139708/0001104659-26-139708-index.htm",
-    "date": "2026-12-21T17:12:12-05:00"
-  },
-  {
-    "ticker": "SAEN",
-    "company": "Genenta Science S.p.A.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1838716/000149315226057695/0001493152-26-057695-index.htm",
-    "date": "2026-12-21T17:07:54-05:00"
-  },
-  {
-    "ticker": "EXK",
-    "company": "ENDEAVOUR SILVER CORP",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1277866/000106299326006636/0001062993-26-006636-index.htm",
-    "date": "2026-12-21T17:06:49-05:00"
-  },
-  {
-    "ticker": "SAEN",
-    "company": "Genenta Science S.p.A.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1838716/000149315226057692/0001493152-26-057692-index.htm",
-    "date": "2026-12-21T17:02:35-05:00"
-  },
-  {
-    "ticker": "CNEY",
-    "company": "CN ENERGY GROUP. INC.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1780785/000147793226007669/0001477932-26-007669-index.htm",
-    "date": "2026-12-21T17:00:27-05:00"
-  },
-  {
-    "ticker": "PRE",
-    "company": "Prenetics Global Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1876431/000162828026080711/0001628280-26-080711-index.htm",
-    "date": "2026-12-21T17:00:21-05:00"
-  },
-  {
-    "ticker": "WETO",
-    "company": "Wetour Robotics Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026131436/0001213900-26-131436-index.htm",
-    "date": "2026-12-21T17:00:01-05:00"
-  },
-  {
-    "ticker": "INCR",
-    "company": "Intercure Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1857030/000149315226057686/0001493152-26-057686-index.htm",
-    "date": "2026-12-21T16:55:04-05:00"
-  },
-  {
-    "ticker": "YDES",
-    "company": "YD Bio Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2011674/000121390026131428/0001213900-26-131428-index.htm",
-    "date": "2026-12-21T16:50:24-05:00"
   }
 ]
