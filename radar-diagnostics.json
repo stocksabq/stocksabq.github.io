@@ -10,8 +10,8 @@
     "AKO-A",
     "KACQ-UN"
   ],
-  "market_symbols_requested": 318,
-  "market_symbols_received": 316,
+  "market_symbols_requested": 317,
+  "market_symbols_received": 315,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "AKO-A": "400",

@@ -1,9 +1,9 @@
 {
   "version": 11,
-  "updated": "2026-12-24T19:10:10.908737+00:00",
+  "updated": "2026-12-24T20:02:17.061968+00:00",
   "statistics": {
     "feeds": 10,
-    "available_filings": 418,
+    "available_filings": 417,
     "scanned": 120,
     "documents_read": 232,
     "evidence_documents": 16,
@@ -13,7 +13,7 @@
     "fresh_potential_opportunities": 0,
     "confirmed_opportunities": 0,
     "stale_prices": 292,
-    "pending_filings": 298,
+    "pending_filings": 297,
     "total": 292,
     "errors": 0,
     "fresh_prices": 0,
@@ -35,8 +35,8 @@
         "AKO-A",
         "KACQ-UN"
       ],
-      "market_symbols_requested": 318,
-      "market_symbols_received": 316,
+      "market_symbols_requested": 317,
+      "market_symbols_received": 315,
       "market_credentials_missing": false,
       "isolated_symbols": {
         "AKO-A": "400",
@@ -9504,5 +9504,5 @@
   "engine_version": "11.1",
   "test_only": false,
   "publication_mode": "production",
-  "published_at": "2026-12-24T19:10:11.543696+00:00"
+  "published_at": "2026-12-24T20:02:17.908530+00:00"
 }
