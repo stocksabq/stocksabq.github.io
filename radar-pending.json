@@ -2045,38 +2045,6 @@
     "price_state": "LAST_SESSION_CLOSE"
   },
   {
-    "ticker": "JUNS",
-    "company": "JUPITER NEUROSCIENCES, INC.",
-    "exchange": "Nasdaq",
-    "market_price": 2.935,
-    "market_time": "2026-12-23T20:59:00Z",
-    "market_stale": true,
-    "candidate_offer": null,
-    "all_candidates": [],
-    "status": "COMPLETION_MENTION",
-    "vote_date": null,
-    "closing_date": "2026-12-21",
-    "target_verified": false,
-    "verified": false,
-    "gap": null,
-    "url": "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/0001493152-26-057454-index.htm",
-    "evidence": null,
-    "evidence_url": null,
-    "classification": "STATUS_REVIEW",
-    "date": "2026-12-18T16:58:54-05:00",
-    "type": "8-K",
-    "deal_status": "COMPLETION_MENTION",
-    "price_evidence": null,
-    "premium": null,
-    "indicative_premium": null,
-    "market_source": "Alpaca IEX",
-    "confidence_score": 0,
-    "deal_price": null,
-    "verification_reason": "STATUS_CONFLICT",
-    "reference_gap": null,
-    "price_state": "LAST_SESSION_CLOSE"
-  },
-  {
     "ticker": "RILY",
     "company": "BRC Group Holdings, Inc.",
     "exchange": "Nasdaq",
@@ -3854,6 +3822,38 @@
     "price_state": "LAST_SESSION_CLOSE"
   },
   {
+    "ticker": "JUNS",
+    "company": "JUPITER NEUROSCIENCES, INC.",
+    "exchange": "Nasdaq",
+    "market_price": 4.09,
+    "market_time": "2026-12-24T13:18:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "COMPLETION_MENTION",
+    "vote_date": null,
+    "closing_date": "2026-12-21",
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
+    "url": "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/0001493152-26-057454-index.htm",
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "STATUS_REVIEW",
+    "date": "2026-12-18T16:58:54-05:00",
+    "type": "8-K",
+    "deal_status": "COMPLETION_MENTION",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "STATUS_CONFLICT",
+    "reference_gap": null,
+    "price_state": "EXTENDED_SESSION_REVIEW"
+  },
+  {
     "ticker": "UUUU",
     "company": "ENERGY FUELS INC",
     "exchange": "NYSE",
@@ -3889,8 +3889,8 @@
     "ticker": "DJT",
     "company": "Trump Media & Technology Group Corp.",
     "exchange": "Nasdaq",
-    "market_price": 2.13,
-    "market_time": "2026-12-23T21:13:00Z",
+    "market_price": 2.15,
+    "market_time": "2026-12-24T13:13:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -3916,14 +3916,14 @@
     "verification_reason": "NO_UNIQUE_OFFER",
     "summary_ar": "Offer requires review",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "DJT",
     "company": "Trump Media & Technology Group Corp.",
     "exchange": "Nasdaq",
-    "market_price": 2.13,
-    "market_time": "2026-12-23T21:13:00Z",
+    "market_price": 2.15,
+    "market_time": "2026-12-24T13:13:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -3948,14 +3948,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "DJT",
     "company": "Trump Media & Technology Group Corp.",
     "exchange": "Nasdaq",
-    "market_price": 2.13,
-    "market_time": "2026-12-23T21:13:00Z",
+    "market_price": 2.15,
+    "market_time": "2026-12-24T13:13:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -3980,14 +3980,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.46,
-    "market_time": "2026-12-23T21:18:00Z",
+    "market_price": 2.43,
+    "market_time": "2026-12-24T13:14:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -4012,14 +4012,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.46,
-    "market_time": "2026-12-23T21:18:00Z",
+    "market_price": 2.43,
+    "market_time": "2026-12-24T13:14:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -4044,14 +4044,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.46,
-    "market_time": "2026-12-23T21:18:00Z",
+    "market_price": 2.43,
+    "market_time": "2026-12-24T13:14:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -4076,14 +4076,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.46,
-    "market_time": "2026-12-23T21:18:00Z",
+    "market_price": 2.43,
+    "market_time": "2026-12-24T13:14:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -4108,7 +4108,7 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "CPAC",
@@ -6803,6 +6803,14 @@
     "date": "2026-12-23T17:05:51-05:00"
   },
   {
+    "ticker": "CLDI",
+    "company": "Calidi Biotherapeutics, Inc.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/0001193125-26-508758-index.htm",
+    "date": "2026-12-23T17:00:17-05:00"
+  },
+  {
     "ticker": "AUUD",
     "company": "AUDDIA INC.",
     "exchange": "Nasdaq",
@@ -7025,14 +7033,6 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1584371/000121390026132448/0001213900-26-132448-index.htm",
     "date": "2026-12-23T16:02:05-05:00"
-  },
-  {
-    "ticker": "PRZO",
-    "company": "ParaZero Technologies Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1916241/000118518526006223/0001185185-26-006223-index.htm",
-    "date": "2026-12-23T16:01:14-05:00"
   },
   {
     "ticker": "ENLT",
