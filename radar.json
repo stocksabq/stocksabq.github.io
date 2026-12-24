@@ -1,9 +1,9 @@
 {
   "version": 11,
-  "updated": "2026-12-24T03:09:51.563013+00:00",
+  "updated": "2026-12-24T04:13:33.870173+00:00",
   "statistics": {
     "feeds": 10,
-    "available_filings": 420,
+    "available_filings": 419,
     "scanned": 120,
     "documents_read": 231,
     "evidence_documents": 16,
@@ -13,7 +13,7 @@
     "fresh_potential_opportunities": 0,
     "confirmed_opportunities": 0,
     "stale_prices": 294,
-    "pending_filings": 300,
+    "pending_filings": 299,
     "total": 294,
     "errors": 0,
     "fresh_prices": 0,
@@ -24,19 +24,19 @@
     "excluded_price_range": 0,
     "sec_and_evidence_errors": 0,
     "market_diagnostics": {
-      "market_requests": 33,
+      "market_requests": 31,
       "market_http_errors": {
-        "400": 12
+        "400": 11
       },
       "market_network_errors": 0,
-      "market_failed_batches": 12,
-      "market_recovered_batches": 10,
+      "market_failed_batches": 11,
+      "market_recovered_batches": 9,
       "market_missing_symbols": [
         "AKO-A",
         "KACQ-UN"
       ],
-      "market_symbols_requested": 320,
-      "market_symbols_received": 318,
+      "market_symbols_requested": 319,
+      "market_symbols_received": 317,
       "market_credentials_missing": false,
       "isolated_symbols": {
         "AKO-A": "400",
@@ -47,7 +47,7 @@
       "invalid_bars": [],
       "budget_exhausted": false
     },
-    "market_coverage_pct": 99.38,
+    "market_coverage_pct": 99.37,
     "isolated_market_symbols": 2,
     "unresolved_market_symbols": 0,
     "publication_blockers": [],
@@ -9568,5 +9568,5 @@
   "engine_version": "11.1",
   "test_only": false,
   "publication_mode": "production",
-  "published_at": "2026-12-24T03:09:52.644902+00:00"
+  "published_at": "2026-12-24T04:13:34.458780+00:00"
 }
