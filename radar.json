@@ -1,6 +1,6 @@
 {
   "version": 11,
-  "updated": "2026-12-24T12:04:41.770136+00:00",
+  "updated": "2026-12-24T13:25:07.811210+00:00",
   "statistics": {
     "feeds": 10,
     "available_filings": 419,
@@ -17,8 +17,8 @@
     "total": 294,
     "errors": 0,
     "fresh_prices": 0,
-    "last_session_prices": 177,
-    "extended_session_prices": 0,
+    "last_session_prices": 175,
+    "extended_session_prices": 8,
     "historical_reference_gaps": 1,
     "unknown_price_review": 1,
     "excluded_price_range": 0,
@@ -519,8 +519,8 @@
       "ticker": "CMRC",
       "company": "Commerce.com, Inc.",
       "exchange": "Nasdaq",
-      "market_price": 3.24,
-      "market_time": "2026-12-23T20:59:00Z",
+      "market_price": 4.11,
+      "market_time": "2026-12-24T13:05:00Z",
       "market_stale": true,
       "candidate_offer": 4.15,
       "all_candidates": [
@@ -548,7 +548,7 @@
       "verification_reason": "MANUAL_TARGET_VERIFICATION_REQUIRED",
       "verification_evidence": "he industry.” “Commerce sits at the center of how merchants sell, tied into their ERP, payments and partner ecosystem,” added Kristin Weston, Senior Managing Director at Haveli Investments. “We’re committed to the customers who depend on the Company’s product offerings, and our focus is on their success, and the open ecosystem they value. With Haveli’s significant AI resources, we’ll help Commerce become faster on product development and agentic innovation.” Transaction Details Under the terms of the merger agreement, an affiliate of Haveli will commence a tender offer to acquire all issued and outstanding shares of Commerce common stock for $4.15 per share in cash. Following the successful closing of the tender offer, Haveli will acquire all remaining issued and outstanding shares of Commerce common stock that are not tendered through a second-step merger under Section 251(h) of the Delaware General Corporation Law, in which those shares will be converted into the right to receive the same $4.15 per share in cash offered to Commerce share",
       "reference_gap": null,
-      "price_state": "LAST_SESSION_CLOSE"
+      "price_state": "STALE"
     },
     {
       "ticker": "OGN",
@@ -2893,38 +2893,6 @@
       "evidence_url": null,
       "classification": "STATUS_REVIEW",
       "date": "2026-12-22T08:37:11-05:00",
-      "type": "8-K",
-      "deal_status": "COMPLETION_MENTION",
-      "price_evidence": null,
-      "premium": null,
-      "indicative_premium": null,
-      "market_source": "Alpaca IEX",
-      "confidence_score": 0,
-      "deal_price": null,
-      "verification_reason": "STATUS_CONFLICT",
-      "reference_gap": null,
-      "price_state": "LAST_SESSION_CLOSE"
-    },
-    {
-      "ticker": "JUNS",
-      "company": "JUPITER NEUROSCIENCES, INC.",
-      "exchange": "Nasdaq",
-      "market_price": 2.935,
-      "market_time": "2026-12-23T20:59:00Z",
-      "market_stale": true,
-      "candidate_offer": null,
-      "all_candidates": [],
-      "status": "COMPLETION_MENTION",
-      "vote_date": null,
-      "closing_date": "2026-12-21",
-      "target_verified": false,
-      "verified": false,
-      "gap": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/0001493152-26-057454-index.htm",
-      "evidence": null,
-      "evidence_url": null,
-      "classification": "STATUS_REVIEW",
-      "date": "2026-12-18T16:58:54-05:00",
       "type": "8-K",
       "deal_status": "COMPLETION_MENTION",
       "price_evidence": null,
@@ -5896,6 +5864,38 @@
       "price_state": "LAST_SESSION_CLOSE"
     },
     {
+      "ticker": "JUNS",
+      "company": "JUPITER NEUROSCIENCES, INC.",
+      "exchange": "Nasdaq",
+      "market_price": 4.09,
+      "market_time": "2026-12-24T13:18:00Z",
+      "market_stale": true,
+      "candidate_offer": null,
+      "all_candidates": [],
+      "status": "COMPLETION_MENTION",
+      "vote_date": null,
+      "closing_date": "2026-12-21",
+      "target_verified": false,
+      "verified": false,
+      "gap": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1679628/000149315226057454/0001493152-26-057454-index.htm",
+      "evidence": null,
+      "evidence_url": null,
+      "classification": "STATUS_REVIEW",
+      "date": "2026-12-18T16:58:54-05:00",
+      "type": "8-K",
+      "deal_status": "COMPLETION_MENTION",
+      "price_evidence": null,
+      "premium": null,
+      "indicative_premium": null,
+      "market_source": "Alpaca IEX",
+      "confidence_score": 0,
+      "deal_price": null,
+      "verification_reason": "STATUS_CONFLICT",
+      "reference_gap": null,
+      "price_state": "EXTENDED_SESSION_REVIEW"
+    },
+    {
       "ticker": "UUUU",
       "company": "ENERGY FUELS INC",
       "exchange": "NYSE",
@@ -5931,8 +5931,8 @@
       "ticker": "DJT",
       "company": "Trump Media & Technology Group Corp.",
       "exchange": "Nasdaq",
-      "market_price": 2.13,
-      "market_time": "2026-12-23T21:13:00Z",
+      "market_price": 2.15,
+      "market_time": "2026-12-24T13:13:00Z",
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
@@ -5958,14 +5958,14 @@
       "verification_reason": "NO_UNIQUE_OFFER",
       "summary_ar": "Offer requires review",
       "reference_gap": null,
-      "price_state": "STALE"
+      "price_state": "EXTENDED_SESSION_REVIEW"
     },
     {
       "ticker": "DJT",
       "company": "Trump Media & Technology Group Corp.",
       "exchange": "Nasdaq",
-      "market_price": 2.13,
-      "market_time": "2026-12-23T21:13:00Z",
+      "market_price": 2.15,
+      "market_time": "2026-12-24T13:13:00Z",
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
@@ -5990,14 +5990,14 @@
       "deal_price": null,
       "verification_reason": "NO_UNIQUE_OFFER",
       "reference_gap": null,
-      "price_state": "STALE"
+      "price_state": "EXTENDED_SESSION_REVIEW"
     },
     {
       "ticker": "DJT",
       "company": "Trump Media & Technology Group Corp.",
       "exchange": "Nasdaq",
-      "market_price": 2.13,
-      "market_time": "2026-12-23T21:13:00Z",
+      "market_price": 2.15,
+      "market_time": "2026-12-24T13:13:00Z",
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
@@ -6022,14 +6022,14 @@
       "deal_price": null,
       "verification_reason": "NO_UNIQUE_OFFER",
       "reference_gap": null,
-      "price_state": "STALE"
+      "price_state": "EXTENDED_SESSION_REVIEW"
     },
     {
       "ticker": "LAES",
       "company": "SEALSQ Corp",
       "exchange": "Nasdaq",
-      "market_price": 2.46,
-      "market_time": "2026-12-23T21:18:00Z",
+      "market_price": 2.43,
+      "market_time": "2026-12-24T13:14:00Z",
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
@@ -6054,14 +6054,14 @@
       "deal_price": null,
       "verification_reason": "NO_UNIQUE_OFFER",
       "reference_gap": null,
-      "price_state": "STALE"
+      "price_state": "EXTENDED_SESSION_REVIEW"
     },
     {
       "ticker": "LAES",
       "company": "SEALSQ Corp",
       "exchange": "Nasdaq",
-      "market_price": 2.46,
-      "market_time": "2026-12-23T21:18:00Z",
+      "market_price": 2.43,
+      "market_time": "2026-12-24T13:14:00Z",
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
@@ -6086,14 +6086,14 @@
       "deal_price": null,
       "verification_reason": "NO_UNIQUE_OFFER",
       "reference_gap": null,
-      "price_state": "STALE"
+      "price_state": "EXTENDED_SESSION_REVIEW"
     },
     {
       "ticker": "LAES",
       "company": "SEALSQ Corp",
       "exchange": "Nasdaq",
-      "market_price": 2.46,
-      "market_time": "2026-12-23T21:18:00Z",
+      "market_price": 2.43,
+      "market_time": "2026-12-24T13:14:00Z",
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
@@ -6118,14 +6118,14 @@
       "deal_price": null,
       "verification_reason": "NO_UNIQUE_OFFER",
       "reference_gap": null,
-      "price_state": "STALE"
+      "price_state": "EXTENDED_SESSION_REVIEW"
     },
     {
       "ticker": "LAES",
       "company": "SEALSQ Corp",
       "exchange": "Nasdaq",
-      "market_price": 2.46,
-      "market_time": "2026-12-23T21:18:00Z",
+      "market_price": 2.43,
+      "market_time": "2026-12-24T13:14:00Z",
       "market_stale": true,
       "candidate_offer": null,
       "all_candidates": [],
@@ -6150,7 +6150,7 @@
       "deal_price": null,
       "verification_reason": "NO_UNIQUE_OFFER",
       "reference_gap": null,
-      "price_state": "STALE"
+      "price_state": "EXTENDED_SESSION_REVIEW"
     },
     {
       "ticker": "CPAC",
@@ -9568,5 +9568,5 @@
   "engine_version": "11.1",
   "test_only": false,
   "publication_mode": "production",
-  "published_at": "2026-12-24T12:04:42.681607+00:00"
+  "published_at": "2026-12-24T13:25:08.407201+00:00"
 }
