@@ -1,120 +1,18 @@
 {
   "version": 2,
-  "updated": "2026-12-28T13:50:19.798206+00:00",
+  "updated": "2026-12-28T15:30:23.797456+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 94,
+    "documents": 2,
     "skipped": {
-      "form": 227,
-      "unmatched_cik": 5,
-      "security_type": 10
+      "form": 299
     },
-    "scanned": 58,
-    "total": 9,
+    "scanned": 1,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "NSPR",
-      "company": "InspireMD Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1433607/000149315226058330/form8-k.htm",
-      "evidence": "(§240.12b-2 of this chapter). Emerging growth company ☐ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 7.01 Regulation FD Disclosure. On December 28, 2026, InspireMD, Inc. (the “Company”) issued a press release titled “InspireMD Announces FDA Approval of Original CGuard® Carotid Stent System for Carotid Artery Stenting (CAS) Procedures.” A copy of the press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K. In accordance with General Instruction B.2 of Form 8-K, the information in this Item 7.01, including Exhibit 99.1, shall not be deemed to be “filed” for the purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), or otherwise subject to the liabilities of that section, and shall not be incorporated by reference into any registration statement or other document filed under the Securities Act of 1933, as amended, or the Exchan",
-      "filing_updated": "2026-12-28T08:05:25-05:00"
-    },
-    {
-      "ticker": "NSPR",
-      "company": "InspireMD Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1433607/000149315226058330/ex99-1.htm",
-      "evidence": "EX-99.1 2 ex99-1.htm EX-99.1 Exhibit 99.1 InspireMD Announces FDA Approval of Original CGuard ® Carotid Stent System for Carotid Artery Stenting (CAS) Procedures - Approval enables InspireMD to reenter the U.S. CAS market with its commercially established CGuard carotid stent system - - Original CGuard Carotid Stent System successfully used in more than 75,000 procedures worldwide - - This approval, together with the recently approved CGuard Prime for transcarotid artery revascularization (TCAR), positions InspireMD to address approximately 75,000 annual carotid stenting procedures in the U.S. - Miami, FL — December 28, 2026 — InspireMD, Inc. (Nasdaq: NSPR) (“InspireMD” or the “Company”), developer of the CGuard ® ",
-      "filing_updated": "2026-12-28T08:05:25-05:00"
-    },
-    {
-      "ticker": "NSPR",
-      "company": "InspireMD Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1433607/000149315226058330/ex99-1.htm",
-      "evidence": "ished CGuard carotid stent system, which has been used extensively in international markets in more than 75,000 procedures worldwide, including the majority of cases in the Company’s CGUARDIANS pivotal clinical trial. The system features the CGuard stent implant with its proprietary MicroNet™ technology, a permanent protective micromesh that covers the self-expanding nitinol stent and is designed to provide sustained embolic protection. “Today’s FDA approval represents another significant milestone in the execution of our U.S. commercial strategy,” said Marvin Slosman, Chief Executive Officer of InspireMD. “With extensive physician experience internationally and a substantial body of clinical evidence demonstrating what we believe to be the best-in-class results, supporting our CGuard implant, we believe we are well positioned to reestablish our presence in the U.S. CAS market. Importantly, with FDA-approved products for both CAS and TCAR procedures, our commercial team can now engage a broader base of physicians and institutions, regardless of their preferred carotid stenting approach. We look ",
-      "filing_updated": "2026-12-28T08:05:25-05:00"
-    },
-    {
-      "ticker": "NSPR",
-      "company": "InspireMD Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1433607/000149315226058330/ex99-1.htm",
-      "evidence": "physicians and patients access to CGuard for CAS providing a tremendous tool to our arsenal with the best-in-class clinical results as demonstrated in over 75,000 procedures globally,” said Peter Soukas, M.D., Chief Medical Advisor of InspireMD. Together, CAS and transcarotid artery revascularization (“TCAR”) represent approximately 75,000 annual carotid stenting procedures in the United States, based on Company estimates. With the November 2026 FDA approval of the CGuard ® Prime TransCarotid Stent System and today’s approval of the original CGuard Carotid Stent System, InspireMD is positioned to address both segments of this market, which the Company believes represents a significant opportunity. About InspireMD, Inc. InspireMD seeks to utilize its proprietary MicroNet™ mesh technology to make its products the industry standard for carotid stenting by providing outstanding acute results and durable, stroke-free long-term outcomes. InspireMD’s common stock is listed on Nasdaq under the ticker symbol NSPR. We routinely post information that may be important to investors on the Company’s website. ",
-      "filing_updated": "2026-12-28T08:05:25-05:00"
-    },
-    {
-      "ticker": "RFL",
-      "company": "Rafael Holdings, Inc. Class B Common Stock",
-      "exchange": "NYSE",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1713863/000121390026132785/ea0316629-8k_rafael.htm",
-      "evidence": "Inc. (the “Company”) distributed over a wire service a press release (the “Release”) and posted the Release to the investors page of the Company’s website ( www.rafaelholdings.com ) announcing that the U.S. Food and Drug Administration (“FDA”) has accepted for filing the New Drug Application submitted by the Company’s wholly-owned subsidiary, Cyclo Therapeutics, LLC, for remibetadex. The FDA granted the application Priority Review and assigned a Prescription Drug User Fee Act goal date of June 28, 2027. A copy of the Release is furnished herewith as Exhibit 99.1. The Company is furnishing the information contained in this Item 7.01, including Exhibit 99.1, pursuant to Item 7.01 of Form 8-K promulgated by the Securities and Exchange Commission (the “SEC”). This information shall not be deemed to be “filed” with the SEC for purposes of Section 18 of the Securities Exchange Act of 1934, or otherwise subject to the liabilities of that section, or incorporated by reference into any other filing with the SEC unless otherwise expressly stated in such filing. In addition, this Report and the Release contain statements in",
-      "filing_updated": "2026-12-28T07:23:16-05:00"
-    },
-    {
-      "ticker": "RFL",
-      "company": "Rafael Holdings, Inc. Class B Common Stock",
-      "exchange": "NYSE",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1713863/000121390026132785/ea031662901ex99-1.htm",
-      "evidence": "EX-99.1 2 ea031662901ex99-1.htm PRESS RELEASE, DATED DECEMBER 28, 2026 Exhibit 99.1 Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C FDA assigned a Prescription Drug User Fee Act (PDUFA) goal date of June 28, 2027 NEWARK, N.J., December 28, 2026 – Rafael Holdings, Inc. (NYSE: RFL) (“Rafael” or the “Company”) today announced that the U.S. Food and Drug Administration (FDA) has accepted for filing the New Drug Application (NDA) for remibetadex and has granted the NDA a Priority Review. The NDA was submitted by the Company’s wholly-owned subsidiary, Cyclo Therapeutics, LLC (“Cyclo”), seeking approval for the treatment of the neurovisceral manifestations of Niemann-Pick Disease Type C (NPC) in adult and pediatric patients from birth. FDA informed Cyclo in a letter that it has completed its filing review and determined th",
-      "filing_updated": "2026-12-28T07:23:16-05:00"
-    },
-    {
-      "ticker": "RFL",
-      "company": "Rafael Holdings, Inc. Class B Common Stock",
-      "exchange": "NYSE",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1713863/000121390026132785/ea031662901ex99-1.htm",
-      "evidence": "EX-99.1 2 ea031662901ex99-1.htm PRESS RELEASE, DATED DECEMBER 28, 2026 Exhibit 99.1 Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C FDA assigned a Prescription Drug User Fee Act (PDUFA) goal date of June 28, 2027 NEWARK, N.J., December 28, 2026 – Rafael Holdings, Inc. (NYSE: RFL) (“Rafael” or the “Company”) today announced that the U.S. Food and Drug Administration (FDA) has accepted for filing the New Drug Application (NDA) for remibetadex and has granted the NDA a Priority Review. The NDA was submitted by the Company’s wholly-owned subsidiary, Cyclo Therapeutics, LLC (“Cyclo”), seeking approval for the treatment of the neurovisceral manifestations of Niemann-Pick Disease Type C (NPC) in adult and pediatric patients from birth. FDA informed Cyclo in a letter that it has completed its filing review and determined that the ",
-      "filing_updated": "2026-12-28T07:23:16-05:00"
-    },
-    {
-      "ticker": "RFL",
-      "company": "Rafael Holdings, Inc. Class B Common Stock",
-      "exchange": "NYSE",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1713863/000121390026132785/ea031662901ex99-1.htm",
-      "evidence": " a Priority Review. The NDA was submitted by the Company’s wholly-owned subsidiary, Cyclo Therapeutics, LLC (“Cyclo”), seeking approval for the treatment of the neurovisceral manifestations of Niemann-Pick Disease Type C (NPC) in adult and pediatric patients from birth. FDA informed Cyclo in a letter that it has completed its filing review and determined that the application is sufficiently complete to permit a substantive review. FDA assigned a Prescription Drug User Fee Act (PDUFA) goal date of June 28, 2027. FDA’s notification did not address potential review issues, and stated that the Agency plans to send a separate filing communication within 74 calendar days of FDA’s receipt of the NDA submission (October 28, 2026). That communication is expected to provide additional information and describe any potential review issues identified during the initial filing review. “FDA’s acceptance of our NDA submission and granting it a Priority Review provides Rafael and our shareholders a defined regulatory timeline, with an PDUFA goal date of June 28, 2027,” said Howard Jonas, Chairman and Chief Executive Officer of Ra",
-      "filing_updated": "2026-12-28T07:23:16-05:00"
-    },
-    {
-      "ticker": "PBM",
-      "company": "Psyence Biomedical Ltd. - Common Shares",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1985062/000121390026132765/ea031663101ex99-1.htm",
-      "evidence": "g protection. PsyLabs will participate in resale margins above an agreed threshold. ● Milestones: Development and regulatory milestones of up to approximately US$1.3 million for the first drug candidate, with reduced milestones for related follow-on candidates. ● Royalties and exclusivity fee: PsyLabs will receive a low-single-digit royalty on drug-candidate net sales and an annual exclusivity fee commencing on the first anniversary of the first FDA approval, subject to upward inflation adjustments and creditable against royalties for the applicable year. ● IP ownership: TIRC owns its drug-candidate IP, clinical data and regulatory filings. PsyLabs keeps its upstream manufacturing improvements. ● Flexibility and humanitarian access: TIRC may terminate on six months’ notice. PsyLabs may make limited direct supply to compassionate-use and veterans’ programs, but only after TIRC has first been offered the opportunity and agreed safeguards are met. “With the signing of the definitive agreement, we now have the full picture in place: exclusive licensing and supply rights through PsyLabs, planned cGMP",
-      "filing_updated": "2026-12-28T07:00:01-05:00"
-    }
-  ]
+  "items": []
 }
