@@ -1,18 +1,43 @@
 {
   "version": 2,
-  "updated": "2026-12-28T19:31:35.664701+00:00",
+  "updated": "2026-12-28T21:22:33.712207+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 3,
+    "documents": 36,
     "skipped": {
-      "form": 297
+      "form": 258,
+      "unmatched_cik": 11,
+      "security_type": 5
     },
-    "scanned": 3,
-    "total": 0,
+    "scanned": 26,
+    "total": 2,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "SXTP",
+      "company": "60 Degrees Pharmaceuticals, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1946563/000121390026133107/ea031667701ex99-1.htm",
+      "evidence": "f these forward-looking statements. Important factors that could cause our actual results and financial condition to differ materially from those indicated in the forward-looking statements include, among others, the following: there is substantial doubt as to our ability to continue on a goingconcern basis; we might not be eligible for Australian government research and development tax rebates; if we are not able to successfully develop, obtain FDA approval for, and provide for the commercialization of non-malaria prevention indications for tafenoquine (ARAKODA® or other regimen) or Celgosivir in a timely manner, we may not be able to expand our business operations; we may not be able to successfully conduct planned clinical trials or patient recruitment in our trials might be slow or negligible; and we have no manufacturing capacity which puts us at risk of lengthy and costly delays of bringing our products to market. More detailed information about the Company and the risk factors that may affect the realization of forwardlooking statements is set forth in the Company’s filings with the Secur",
+      "filing_updated": "2026-12-28T16:15:23-05:00"
+    },
+    {
+      "ticker": "SXTP",
+      "company": "60 Degrees Pharmaceuticals, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1946563/000121390026133107/ea031667701ex99-2.htm",
+      "evidence": " these forward-looking statements. Important factors that could cause our actual results and financial condition to differ materially from those indicated in the forward-looking statements include, among others, the following: there is substantial doubt as to our ability to continue on a going-concern basis; we might not be eligible for Australian government research and development tax rebates; if we are not able to successfully develop, obtain FDA approval for, and provide for the commercialization of non-malaria prevention indications for tafenoquine (ARAKODA® or other regimen) or Celgosivir in a timely manner, we may not be able to expand our business operations; we may not be able to successfully conduct planned clinical trials or patient recruitment in our trials might be slow or negligible; and we have no manufacturing capacity which puts us at risk of lengthy and costly delays of bringing our products to market. More detailed information about the Company and the risk factors that may affect the realization of forward-looking statements is set forth in the Company’s filings with the Secu",
+      "filing_updated": "2026-12-28T16:15:23-05:00"
+    }
+  ]
 }

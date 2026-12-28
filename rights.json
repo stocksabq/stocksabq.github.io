@@ -1,19 +1,98 @@
 {
   "version": 2,
-  "updated": "2026-12-28T19:31:33.238098+00:00",
+  "updated": "2026-12-28T21:22:11.049730+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 2,
+    "documents": 3,
     "skipped": {
-      "form": 297,
-      "security_type": 1
+      "form": 257,
+      "security_type": 29,
+      "unmatched_cik": 11
     },
-    "scanned": 2,
-    "total": 0,
+    "scanned": 3,
+    "total": 7,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "TWLVR",
+      "company": "Twelve Seas Investment Company III - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2052243/000121390026133115/ea0316558-8k425_twelveseas3.htm",
+      "evidence": "Mexico Seller’s cash subscription, and the total consideration to be received by the Sellers in the Pre-Merger Transactions will be a number of Pubco ordinary shares equal to such amount divided by $10.00 (the “Seller Shares”). Each Seller will receive its pro rata share, as set forth in the BCA, of the Seller Shares (and of any Seller Earnout Shares or Matching Earnout Shares after the Closing, as detailed below). 1 At the effective time of the Merger, (i) each SPAC unit will be automatically separated into its underlying SPAC Class A ordinary share and SPAC right, (ii) each SPAC Class B ordinary share (after giving effect to the forfeiture of any Forfeited Shares under the Sponsor Support Agreement, as described below) will be converted into one SPAC Class A ordinary share in accordance with SPAC’s organizational documents, (iii) each SPAC Class A ordinary share (other than shares validly redeemed by SPAC’s public shareholders in connection with the Closing) will be converted into the right to receive one Pubco ordinary share and (iv) each SPAC right will be converted into the number of ",
+      "filing_updated": "2026-12-28T16:18:25-05:00"
+    },
+    {
+      "ticker": "TWLVR",
+      "company": "Twelve Seas Investment Company III - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2052243/000121390026133115/ea0316558-8k425_twelveseas3.htm",
+      "evidence": " SPAC’s organizational documents, (iii) each SPAC Class A ordinary share (other than shares validly redeemed by SPAC’s public shareholders in connection with the Closing) will be converted into the right to receive one Pubco ordinary share and (iv) each SPAC right will be converted into the number of Pubco ordinary shares that the holder would have received had the right been converted into SPAC Class A ordinary shares upon the consummation of a business combination (being one-tenth (1/10) of one share per right), with no fractional shares issued. Earnout In addition to the Seller Shares, the Sellers will have the contingent right after the Closing to receive up to an additional 15,000,000 Pubco ordinary shares in the aggregate (the “Seller Earnout Shares”), allocated between the Sellers in accordance with their pro rata shares, in four equal tranches, if the volume-weighted average price of the Pubco ordinary shares equals or exceeds $12.50, $15.00, $17.50 and $20.00 per share, respectively, for twenty (20) out of any thirty (30) trading days during the period beginning on the Closing date and ending t",
+      "filing_updated": "2026-12-28T16:18:25-05:00"
+    },
+    {
+      "ticker": "TWLVR",
+      "company": "Twelve Seas Investment Company III - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "425",
+      "url": "https://www.sec.gov/Archives/edgar/data/2052243/000121390026133115/ea0316558-8k425_twelveseas3.htm",
+      "evidence": "t to redeem any of its SPAC shares, (iii) to waive any anti-dilution or similar protection with respect to its SPAC Class B ordinary shares in connection with the Transactions and (iv) if SPAC and the Company agree to issue Pubco ordinary shares to investors in a private placement forming part of the Transaction Financing as an incentive for their participation (“PIPE Incentive Shares”), to forfeit, immediately prior to the effective time of the Merger, a number of its SPAC Class B ordinary shares equal to the number of PIPE Incentive Shares issued at the Closing (the “Forfeited Shares”), up to a maximum of the lesser of (x) 1,992,375 shares (representing 35% of the SPAC Class B ordinary shares held by the Sponsor) and (y) the number of PIPE Incentive Shares required to satisfy the Minimum Cash Condition. In no event will the Sponsor be required to forfeit or transfer more than 35% of its SPAC Class B ordinary shares in connection with the Transactions. Pursuant to the Sponsor Support Agreement, the Sponsor also has the contingent right to receive from Pubco a number of Pubco ordinary shar",
+      "filing_updated": "2026-12-28T16:18:25-05:00"
+    },
+    {
+      "ticker": "TWLVR",
+      "company": "Twelve Seas Investment Company III - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2052243/000121390026133113/ea0316558-8k425_twelveseas3.htm",
+      "evidence": "Mexico Seller’s cash subscription, and the total consideration to be received by the Sellers in the Pre-Merger Transactions will be a number of Pubco ordinary shares equal to such amount divided by $10.00 (the “Seller Shares”). Each Seller will receive its pro rata share, as set forth in the BCA, of the Seller Shares (and of any Seller Earnout Shares or Matching Earnout Shares after the Closing, as detailed below). 1 At the effective time of the Merger, (i) each SPAC unit will be automatically separated into its underlying SPAC Class A ordinary share and SPAC right, (ii) each SPAC Class B ordinary share (after giving effect to the forfeiture of any Forfeited Shares under the Sponsor Support Agreement, as described below) will be converted into one SPAC Class A ordinary share in accordance with SPAC’s organizational documents, (iii) each SPAC Class A ordinary share (other than shares validly redeemed by SPAC’s public shareholders in connection with the Closing) will be converted into the right to receive one Pubco ordinary share and (iv) each SPAC right will be converted into the number of ",
+      "filing_updated": "2026-12-28T16:16:30-05:00"
+    },
+    {
+      "ticker": "TWLVR",
+      "company": "Twelve Seas Investment Company III - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2052243/000121390026133113/ea0316558-8k425_twelveseas3.htm",
+      "evidence": " SPAC’s organizational documents, (iii) each SPAC Class A ordinary share (other than shares validly redeemed by SPAC’s public shareholders in connection with the Closing) will be converted into the right to receive one Pubco ordinary share and (iv) each SPAC right will be converted into the number of Pubco ordinary shares that the holder would have received had the right been converted into SPAC Class A ordinary shares upon the consummation of a business combination (being one-tenth (1/10) of one share per right), with no fractional shares issued. Earnout In addition to the Seller Shares, the Sellers will have the contingent right after the Closing to receive up to an additional 15,000,000 Pubco ordinary shares in the aggregate (the “Seller Earnout Shares”), allocated between the Sellers in accordance with their pro rata shares, in four equal tranches, if the volume-weighted average price of the Pubco ordinary shares equals or exceeds $12.50, $15.00, $17.50 and $20.00 per share, respectively, for twenty (20) out of any thirty (30) trading days during the period beginning on the Closing date and ending t",
+      "filing_updated": "2026-12-28T16:16:30-05:00"
+    },
+    {
+      "ticker": "TWLVR",
+      "company": "Twelve Seas Investment Company III - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2052243/000121390026133113/ea0316558-8k425_twelveseas3.htm",
+      "evidence": "t to redeem any of its SPAC shares, (iii) to waive any anti-dilution or similar protection with respect to its SPAC Class B ordinary shares in connection with the Transactions and (iv) if SPAC and the Company agree to issue Pubco ordinary shares to investors in a private placement forming part of the Transaction Financing as an incentive for their participation (“PIPE Incentive Shares”), to forfeit, immediately prior to the effective time of the Merger, a number of its SPAC Class B ordinary shares equal to the number of PIPE Incentive Shares issued at the Closing (the “Forfeited Shares”), up to a maximum of the lesser of (x) 1,992,375 shares (representing 35% of the SPAC Class B ordinary shares held by the Sponsor) and (y) the number of PIPE Incentive Shares required to satisfy the Minimum Cash Condition. In no event will the Sponsor be required to forfeit or transfer more than 35% of its SPAC Class B ordinary shares in connection with the Transactions. Pursuant to the Sponsor Support Agreement, the Sponsor also has the contingent right to receive from Pubco a number of Pubco ordinary shar",
+      "filing_updated": "2026-12-28T16:16:30-05:00"
+    },
+    {
+      "ticker": "KCHVR",
+      "company": "Kochav Defense Acquisition Corp. - Right",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2053799/000121390026133112/ea0316528-8k_kochav.htm",
+      "evidence": "gistered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Units, each consisting of one Class A ordinary share and one right KCHVU The Nasdaq Stock Market LLC Class A ordinary shares, par value $0.0001 per share KCHV The Nasdaq Stock Market LLC Rights, each right entitling the holder to receive one-seventh (1/7) of one Class A ordinary share upon the consummation of the initial business combination KCHVR The Nasdaq Stock Market LLC Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§240.12b-2 of this chapter). Emerging growth company ☒ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 5.02. Departure of Directors or Certain Officers; Election of Directors; Appointment of Cert",
+      "filing_updated": "2026-12-28T16:16:08-05:00"
+    }
+  ]
 }
