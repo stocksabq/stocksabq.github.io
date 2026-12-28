@@ -1,142 +1,20 @@
 {
   "version": 2,
-  "updated": "2026-12-28T13:49:24.020926+00:00",
+  "updated": "2026-12-28T17:29:46.810718+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 9,
+    "documents": 2,
     "skipped": {
-      "form": 227,
-      "unmatched_cik": 5,
-      "security_type": 63
+      "form": 292,
+      "security_type": 3,
+      "unmatched_cik": 3
     },
-    "scanned": 5,
-    "total": 11,
+    "scanned": 2,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "SSACR",
-      "company": "SPACSphere Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "S-4/A",
-      "url": "https://www.sec.gov/Archives/edgar/data/2081300/000119312526509292/ck0002081300-20261228.htm",
-      "evidence": " and the holder thereof will receive, at the Closing, one share of Combined Company Common Stock, one-half of one Combined Table of Contents Company Public Warrant and the right to receive one-fifth of one share of Combined Company Common Stock at the Effective Time. Concurrently with the Domestication, SSAC’s Existing Governing Documents will be replaced by new governing documents of SSAC, as a Delaware corporation. Following the Domestication, Merger Sub will merge with and into Mobilewalla (the “ Merger ”), with Mobilewalla being the surviving company of the Merger and continuing as a direct, wholly-owned subsidiary of SSAC. The Class A Ordinary Shares, the SSAC Public Warrants, the SSAC Rights and the SSAC Public Units are currently listed on the Nasdaq Stock Market LLC (“ Nasdaq ”) under the symbols “SSAC,” “SSACW,” “SSACR” and “SSACU,” respectively. In connection with the Closing, we will change our name from “SPACSphere Acquisition Corp.” to “Covariate, Inc.” and we expect that the Combined Company Common Stock and Combined Company Public Warrants will continue trading on Nasdaq und",
-      "filing_updated": "2026-12-28T08:46:34-05:00"
-    },
-    {
-      "ticker": "SSACR",
-      "company": "SPACSphere Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "S-4/A",
-      "url": "https://www.sec.gov/Archives/edgar/data/2081300/000119312526509292/ck0002081300-20261228.htm",
-      "evidence": "ne share of Combined Company Common Stock, one-half of one Combined Table of Contents Company Public Warrant and the right to receive one-fifth of one share of Combined Company Common Stock at the Effective Time. Concurrently with the Domestication, SSAC’s Existing Governing Documents will be replaced by new governing documents of SSAC, as a Delaware corporation. Following the Domestication, Merger Sub will merge with and into Mobilewalla (the “ Merger ”), with Mobilewalla being the surviving company of the Merger and continuing as a direct, wholly-owned subsidiary of SSAC. The Class A Ordinary Shares, the SSAC Public Warrants, the SSAC Rights and the SSAC Public Units are currently listed on the Nasdaq Stock Market LLC (“ Nasdaq ”) under the symbols “SSAC,” “SSACW,” “SSACR” and “SSACU,” respectively. In connection with the Closing, we will change our name from “SPACSphere Acquisition Corp.” to “Covariate, Inc.” and we expect that the Combined Company Common Stock and Combined Company Public Warrants will continue trading on Nasdaq under the new symbols “COVR” and “COVRW,” respectively, fo",
-      "filing_updated": "2026-12-28T08:46:34-05:00"
-    },
-    {
-      "ticker": "SSACR",
-      "company": "SPACSphere Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "S-4/A",
-      "url": "https://www.sec.gov/Archives/edgar/data/2081300/000119312526509292/ck0002081300-20261228.htm",
-      "evidence": "ined Table of Contents Company Public Warrant and the right to receive one-fifth of one share of Combined Company Common Stock at the Effective Time. Concurrently with the Domestication, SSAC’s Existing Governing Documents will be replaced by new governing documents of SSAC, as a Delaware corporation. Following the Domestication, Merger Sub will merge with and into Mobilewalla (the “ Merger ”), with Mobilewalla being the surviving company of the Merger and continuing as a direct, wholly-owned subsidiary of SSAC. The Class A Ordinary Shares, the SSAC Public Warrants, the SSAC Rights and the SSAC Public Units are currently listed on the Nasdaq Stock Market LLC (“ Nasdaq ”) under the symbols “SSAC,” “SSACW,” “SSACR” and “SSACU,” respectively. In connection with the Closing, we will change our name from “SPACSphere Acquisition Corp.” to “Covariate, Inc.” and we expect that the Combined Company Common Stock and Combined Company Public Warrants will continue trading on Nasdaq under the new symbols “COVR” and “COVRW,” respectively, following the Closing. Furthermore, SSAC Rights and SSAC Public U",
-      "filing_updated": "2026-12-28T08:46:34-05:00"
-    },
-    {
-      "ticker": "SSACR",
-      "company": "SPACSphere Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "425",
-      "url": "https://www.sec.gov/Archives/edgar/data/2081300/000119312526509256/project_superman_-_8-k42.htm",
-      "evidence": "ne-fifth of one Class A ordinary share SSACU The Nasdaq Stock Market LLC Class A ordinary shares, par value $0.0001 per share SSAC The Nasdaq Stock Market LLC Redeemable warrants, each whole warrant exercisable for one Class A ordinary share at an exercise price of $11.50 per share SSACW The Nasdaq Stock Market LLC Rights, each right entitling the holder to receive one-fifth (1/5) of one Class A ordinary share upon the consummation of an initial business combination SSACR The Nasdaq Stock Market LLC Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§240.12b-2 of this chapter). Emerging growth company ☒ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Explanatory Note As previously described in a current report on Form 8-K filed on June 1, 2026, a",
-      "filing_updated": "2026-12-28T08:05:02-05:00"
-    },
-    {
-      "ticker": "SPEGR",
-      "company": "Silver Pegasus Acquisition Corp - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "425",
-      "url": "https://www.sec.gov/Archives/edgar/data/2028735/000121390026132812/ea0316110-8k425_silver.htm",
-      "evidence": " value $0.0001 per share, of SPEG shall convert automatically into one Parent Class B Common Share (which shall convert into Parent Class A Common Shares at the Effective Time in accordance with the Parent Certificate of Incorporation); (iii) each then issued and outstanding SPEG unit, consisting of one SPEG Class A Ordinary Share and one right to receive one-tenth (1/10) of one SPEG Class A Ordinary Share upon the consummation of SPEG’s initial business combination (each, a “ SPEG Right ”), shall separate automatically into its component SPEG Class A Ordinary Share and SPEG Right; (iv) each then issued and outstanding SPEG Right shall convert automatically into the right to receive one-tenth (1/10) of one Parent Class A Common Share at the Effective Time, upon which such rights shall be deemed surrendered pursuant to the rights agreement, dated as of July 14, 2025, by and between SPEG and Continental Stock Transfer & Trust Company, as rights agent (which will result in the issuance of 1,150,000 Parent Class A Shares); and (v) each then issued and outstanding private placement warrant of SPEG (of which ",
-      "filing_updated": "2026-12-28T08:02:37-05:00"
-    },
-    {
-      "ticker": "SPEGR",
-      "company": "Silver Pegasus Acquisition Corp - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "425",
-      "url": "https://www.sec.gov/Archives/edgar/data/2028735/000121390026132812/ea0316110-8k425_silver.htm",
-      "evidence": "the Company will be the Surviving Corporation and a wholly owned subsidiary of Parent. The Merger will become effective upon the filing of a certificate of merger with the Secretary of State of the State of Delaware or at such later time as is agreed to by the parties to the Business Combination Agreement and specified in the certificate of merger (the “ Effective Time ”). The Domestication, the Merger, and other transactions contemplated by the Business Combination Agreement are collectively referred to herein as the “ Business Combination ,” the consummation of the Merger is referred to as the “ Closing ” and the date of the Closing is referred to as the “ Closing Date .” Merger Consideration and Structure Pursuant to the Business Combination Agreement, the aggregate consideration payable to the Company’s securityholders at the Closing is a number of Parent Class A Common Shares equal to the quotient obtained by dividing (a) $600,000,000 (the “ Base Purchase Price”), by (b) US$10.00 (such number of shares, the “ Aggregate Merger Consideration ”), plus the contingent right to receive Earnout Shares (as",
-      "filing_updated": "2026-12-28T08:02:37-05:00"
-    },
-    {
-      "ticker": "SPEGR",
-      "company": "Silver Pegasus Acquisition Corp - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "425",
-      "url": "https://www.sec.gov/Archives/edgar/data/2028735/000121390026132812/ea0316110-8k425_silver.htm",
-      "evidence": "of Parent. The Merger will become effective upon the filing of a certificate of merger with the Secretary of State of the State of Delaware or at such later time as is agreed to by the parties to the Business Combination Agreement and specified in the certificate of merger (the “ Effective Time ”). The Domestication, the Merger, and other transactions contemplated by the Business Combination Agreement are collectively referred to herein as the “ Business Combination ,” the consummation of the Merger is referred to as the “ Closing ” and the date of the Closing is referred to as the “ Closing Date .” Merger Consideration and Structure Pursuant to the Business Combination Agreement, the aggregate consideration payable to the Company’s securityholders at the Closing is a number of Parent Class A Common Shares equal to the quotient obtained by dividing (a) $600,000,000 (the “ Base Purchase Price”), by (b) US$10.00 (such number of shares, the “ Aggregate Merger Consideration ”), plus the contingent right to receive Earnout Shares (as defined below). Effect of the Merger At the Effective Time, (i) each share ",
-      "filing_updated": "2026-12-28T08:02:37-05:00"
-    },
-    {
-      "ticker": "SPEGR",
-      "company": "Silver Pegasus Acquisition Corp - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2028735/000121390026132810/ea0316110-8k425_silver.htm",
-      "evidence": " value $0.0001 per share, of SPEG shall convert automatically into one Parent Class B Common Share (which shall convert into Parent Class A Common Shares at the Effective Time in accordance with the Parent Certificate of Incorporation); (iii) each then issued and outstanding SPEG unit, consisting of one SPEG Class A Ordinary Share and one right to receive one-tenth (1/10) of one SPEG Class A Ordinary Share upon the consummation of SPEG’s initial business combination (each, a “ SPEG Right ”), shall separate automatically into its component SPEG Class A Ordinary Share and SPEG Right; (iv) each then issued and outstanding SPEG Right shall convert automatically into the right to receive one-tenth (1/10) of one Parent Class A Common Share at the Effective Time, upon which such rights shall be deemed surrendered pursuant to the rights agreement, dated as of July 14, 2025, by and between SPEG and Continental Stock Transfer & Trust Company, as rights agent (which will result in the issuance of 1,150,000 Parent Class A Shares); and (v) each then issued and outstanding private placement warrant of SPEG (of which ",
-      "filing_updated": "2026-12-28T08:00:48-05:00"
-    },
-    {
-      "ticker": "SPEGR",
-      "company": "Silver Pegasus Acquisition Corp - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2028735/000121390026132810/ea0316110-8k425_silver.htm",
-      "evidence": "the Company will be the Surviving Corporation and a wholly owned subsidiary of Parent. The Merger will become effective upon the filing of a certificate of merger with the Secretary of State of the State of Delaware or at such later time as is agreed to by the parties to the Business Combination Agreement and specified in the certificate of merger (the “ Effective Time ”). The Domestication, the Merger, and other transactions contemplated by the Business Combination Agreement are collectively referred to herein as the “ Business Combination ,” the consummation of the Merger is referred to as the “ Closing ” and the date of the Closing is referred to as the “ Closing Date .” Merger Consideration and Structure Pursuant to the Business Combination Agreement, the aggregate consideration payable to the Company’s securityholders at the Closing is a number of Parent Class A Common Shares equal to the quotient obtained by dividing (a) $600,000,000 (the “ Base Purchase Price”), by (b) US$10.00 (such number of shares, the “ Aggregate Merger Consideration ”), plus the contingent right to receive Earnout Shares (as",
-      "filing_updated": "2026-12-28T08:00:48-05:00"
-    },
-    {
-      "ticker": "SPEGR",
-      "company": "Silver Pegasus Acquisition Corp - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2028735/000121390026132810/ea0316110-8k425_silver.htm",
-      "evidence": "of Parent. The Merger will become effective upon the filing of a certificate of merger with the Secretary of State of the State of Delaware or at such later time as is agreed to by the parties to the Business Combination Agreement and specified in the certificate of merger (the “ Effective Time ”). The Domestication, the Merger, and other transactions contemplated by the Business Combination Agreement are collectively referred to herein as the “ Business Combination ,” the consummation of the Merger is referred to as the “ Closing ” and the date of the Closing is referred to as the “ Closing Date .” Merger Consideration and Structure Pursuant to the Business Combination Agreement, the aggregate consideration payable to the Company’s securityholders at the Closing is a number of Parent Class A Common Shares equal to the quotient obtained by dividing (a) $600,000,000 (the “ Base Purchase Price”), by (b) US$10.00 (such number of shares, the “ Aggregate Merger Consideration ”), plus the contingent right to receive Earnout Shares (as defined below). Effect of the Merger At the Effective Time, (i) each share ",
-      "filing_updated": "2026-12-28T08:00:48-05:00"
-    },
-    {
-      "ticker": "SSACR",
-      "company": "SPACSphere Acquisition Corp. - Rights",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2081300/000119312526509242/ck0002081300-20261227.htm",
-      "evidence": "ne-fifth of one Class A ordinary share SSACU The Nasdaq Stock Market LLC Class A ordinary shares, par value $0.0001 per share SSAC The Nasdaq Stock Market LLC Redeemable warrants, each whole warrant exercisable for one Class A ordinary share at an exercise price of $11.50 per share SSACW The Nasdaq Stock Market LLC Rights, each right entitling the holder to receive one-fifth (1/5) of one Class A ordinary share upon the consummation of an initial business combination SSACR The Nasdaq Stock Market LLC Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§240.12b-2 of this chapter). Emerging growth company ☒ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Explanatory Note As previously described in a current report on Form 8-K filed on June 1, 2026, a",
-      "filing_updated": "2026-12-28T08:00:16-05:00"
-    }
-  ]
+  "items": []
 }
