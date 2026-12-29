@@ -1,18 +1,18 @@
 {
   "version": 2,
-  "updated": "2026-12-29T17:29:16.542768+00:00",
+  "updated": "2026-12-29T18:24:58.905516+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 2,
+    "documents": 3,
     "skipped": {
-      "form": 289,
-      "unmatched_cik": 9,
+      "form": 292,
+      "unmatched_cik": 5,
       "security_type": 1
     },
-    "scanned": 1,
+    "scanned": 2,
     "total": 0,
     "errors": 0
   },
