@@ -1700,9 +1700,33 @@
     "ticker": "AG",
     "company": "FIRST MAJESTIC SILVER CORP",
     "exchange": "NYSE",
-    "type": "6-K",
+    "market_price": 11.25,
+    "market_time": "2026-12-28T20:59:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "STATUS_UNCONFIRMED",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
     "url": "https://www.sec.gov/Archives/edgar/data/1308648/000119312526509105/0001193125-26-509105-index.htm",
-    "date": "2026-12-28T06:02:23-05:00"
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "OFFER_REVIEW",
+    "date": "2026-12-28T06:02:23-05:00",
+    "type": "6-K",
+    "deal_status": "STATUS_UNCONFIRMED",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "NO_UNIQUE_OFFER",
+    "reference_gap": null,
+    "price_state": "LAST_SESSION_CLOSE"
   },
   {
     "ticker": "MUFG",
@@ -7462,36 +7486,12 @@
     "date": "2026-12-28T16:05:16-05:00"
   },
   {
-    "ticker": "PCSA",
-    "company": "Processa Pharmaceuticals, Inc.",
-    "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1533743/000114036126049637/0001140361-26-049637-index.htm",
-    "date": "2026-12-28T16:02:40-05:00"
-  },
-  {
-    "ticker": "MSS",
-    "company": "Maison Solutions Inc.",
-    "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026133086/0001213900-26-133086-index.htm",
-    "date": "2026-12-28T16:01:44-05:00"
-  },
-  {
-    "ticker": "CYAB",
-    "company": "CYABRA, INC.",
-    "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2032341/000121390026133079/0001213900-26-133079-index.htm",
-    "date": "2026-12-28T16:01:15-05:00"
-  },
-  {
-    "ticker": "OGS",
-    "company": "ONE Gas, Inc.",
+    "ticker": "BHM",
+    "company": "Bluerock Homes Trust, Inc.",
     "exchange": "NYSE",
     "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1587732/000119312526510688/0001193125-26-510688-index.htm",
-    "date": "2026-12-28T16:01:14-05:00"
+    "url": "https://www.sec.gov/Archives/edgar/data/1903382/000110465926140996/0001104659-26-140996-index.htm",
+    "date": "2026-12-28T16:03:17-05:00"
   },
   {
     "ticker": "RETO",
@@ -7548,6 +7548,14 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1837493/000118518526006252/0001185185-26-006252-index.htm",
     "date": "2026-12-28T16:05:15-05:00"
+  },
+  {
+    "ticker": "ILAG",
+    "company": "Intelligent Living Application Group Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1814963/000149315226058405/0001493152-26-058405-index.htm",
+    "date": "2026-12-28T16:05:06-05:00"
   },
   {
     "ticker": "RY",
