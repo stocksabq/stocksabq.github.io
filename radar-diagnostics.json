@@ -9,8 +9,8 @@
   "market_missing_symbols": [
     "BEPF-PA"
   ],
-  "market_symbols_requested": 348,
-  "market_symbols_received": 347,
+  "market_symbols_requested": 347,
+  "market_symbols_received": 346,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "BEPF-PA": "400"
