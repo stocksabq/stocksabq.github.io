@@ -1,32 +1,19 @@
 {
   "version": 2,
-  "updated": "2026-12-29T14:31:28.740526+00:00",
+  "updated": "2026-12-29T15:31:49.455299+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 54,
+    "documents": 9,
     "skipped": {
-      "form": 257,
-      "security_type": 6,
-      "unmatched_cik": 7
+      "form": 292,
+      "unmatched_cik": 3
     },
-    "scanned": 30,
-    "total": 1,
+    "scanned": 5,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "CLRO",
-      "company": "ClearOne, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/840715/000175392626002511/ex991_1.htm",
-      "evidence": " on portfolio architecture, claim strategy, and competitive patent intelligence. Rosellini is a co-founder and co-inventor of the first FDA-approved implantable device for rehabilitation of motor function following stroke, developed at MicroTransponder, Inc. — now Mobia Medical — where he served as founding chief executive and led the company through its early IP creation, university in-licensing, and clinical program design. The device received FDA approval and launched commercially in the United States. “Cortigent has an extensive patent portfolio consisting of more than 140 U.S. and international patents,” said Jonathan Adams, Cortigent CEO. “We anticipate many more opportunities to expand our intellectual property estate as we pioneer precision neurostimulation technology, a form of brain-computer interface (BCI) being developed to address critical unmet medical needs. With directly relevant experience in neurostimulation, Will Rosellini is a welcome addition to our commercial team, and we expect him to build an even wider moat protecting our key technologies.” The engagement brings PatentVe",
-      "filing_updated": "2026-12-29T09:00:17-05:00"
-    }
-  ]
+  "items": []
 }
