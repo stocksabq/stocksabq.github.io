@@ -1825,38 +1825,6 @@
     "price_state": "LAST_SESSION_CLOSE"
   },
   {
-    "ticker": "BTQ",
-    "company": "BTQ Technologies Corp.",
-    "exchange": "Nasdaq",
-    "market_price": 1.33,
-    "market_time": "2026-12-28T20:59:00Z",
-    "market_stale": true,
-    "candidate_offer": null,
-    "all_candidates": [],
-    "status": "STATUS_UNCONFIRMED",
-    "vote_date": null,
-    "closing_date": null,
-    "target_verified": false,
-    "verified": false,
-    "gap": null,
-    "url": "https://www.sec.gov/Archives/edgar/data/1821866/000106299326006528/0001062993-26-006528-index.htm",
-    "evidence": null,
-    "evidence_url": null,
-    "classification": "OFFER_REVIEW",
-    "date": "2026-12-14T20:04:18-05:00",
-    "type": "6-K",
-    "deal_status": "STATUS_UNCONFIRMED",
-    "price_evidence": null,
-    "premium": null,
-    "indicative_premium": null,
-    "market_source": "Alpaca IEX",
-    "confidence_score": 0,
-    "deal_price": null,
-    "verification_reason": "NO_UNIQUE_OFFER",
-    "reference_gap": null,
-    "price_state": "LAST_SESSION_CLOSE"
-  },
-  {
     "ticker": "DJT",
     "company": "Trump Media & Technology Group Corp.",
     "exchange": "Nasdaq",
@@ -2400,38 +2368,6 @@
     "confidence_score": 0,
     "deal_price": null,
     "verification_reason": "STATUS_CONFLICT",
-    "reference_gap": null,
-    "price_state": "LAST_SESSION_CLOSE"
-  },
-  {
-    "ticker": "LZM",
-    "company": "Lifezone Metals Ltd",
-    "exchange": "NYSE",
-    "market_price": 4.28,
-    "market_time": "2026-12-28T20:59:00Z",
-    "market_stale": true,
-    "candidate_offer": null,
-    "all_candidates": [],
-    "status": "STATUS_UNCONFIRMED",
-    "vote_date": null,
-    "closing_date": null,
-    "target_verified": false,
-    "verified": false,
-    "gap": null,
-    "url": "https://www.sec.gov/Archives/edgar/data/1958217/000121390026129548/0001213900-26-129548-index.htm",
-    "evidence": null,
-    "evidence_url": null,
-    "classification": "OFFER_REVIEW",
-    "date": "2026-12-15T11:09:43-05:00",
-    "type": "6-K",
-    "deal_status": "STATUS_UNCONFIRMED",
-    "price_evidence": null,
-    "premium": null,
-    "indicative_premium": null,
-    "market_source": "Alpaca IEX",
-    "confidence_score": 0,
-    "deal_price": null,
-    "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
     "price_state": "LAST_SESSION_CLOSE"
   },
@@ -4408,11 +4344,83 @@
     "date": "2026-12-28T16:01:35-05:00"
   },
   {
+    "ticker": "SVAQ",
+    "company": "EigenQ Holdings, Inc",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026133246/0001213900-26-133246-index.htm",
+    "date": "2026-12-28T19:00:33-05:00"
+  },
+  {
+    "ticker": "BTQ",
+    "company": "BTQ Technologies Corp.",
+    "exchange": "Nasdaq",
+    "market_price": 1.37,
+    "market_time": "2026-12-29T13:18:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "STATUS_UNCONFIRMED",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
+    "url": "https://www.sec.gov/Archives/edgar/data/1821866/000106299326006528/0001062993-26-006528-index.htm",
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "OFFER_REVIEW",
+    "date": "2026-12-14T20:04:18-05:00",
+    "type": "6-K",
+    "deal_status": "STATUS_UNCONFIRMED",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "NO_UNIQUE_OFFER",
+    "reference_gap": null,
+    "price_state": "EXTENDED_SESSION_REVIEW"
+  },
+  {
+    "ticker": "LZM",
+    "company": "Lifezone Metals Ltd",
+    "exchange": "NYSE",
+    "market_price": 4.86,
+    "market_time": "2026-12-29T13:15:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "STATUS_UNCONFIRMED",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
+    "url": "https://www.sec.gov/Archives/edgar/data/1958217/000121390026129548/0001213900-26-129548-index.htm",
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "OFFER_REVIEW",
+    "date": "2026-12-15T11:09:43-05:00",
+    "type": "6-K",
+    "deal_status": "STATUS_UNCONFIRMED",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "NO_UNIQUE_OFFER",
+    "reference_gap": null,
+    "price_state": "EXTENDED_SESSION_REVIEW"
+  },
+  {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.17,
-    "market_time": "2026-12-28T21:51:00Z",
+    "market_price": 2.28,
+    "market_time": "2026-12-29T13:18:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -4437,14 +4445,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.17,
-    "market_time": "2026-12-28T21:51:00Z",
+    "market_price": 2.28,
+    "market_time": "2026-12-29T13:18:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -4469,14 +4477,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.17,
-    "market_time": "2026-12-28T21:51:00Z",
+    "market_price": 2.28,
+    "market_time": "2026-12-29T13:18:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -4501,14 +4509,14 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "LAES",
     "company": "SEALSQ Corp",
     "exchange": "Nasdaq",
-    "market_price": 2.17,
-    "market_time": "2026-12-28T21:51:00Z",
+    "market_price": 2.28,
+    "market_time": "2026-12-29T13:18:00Z",
     "market_stale": true,
     "candidate_offer": null,
     "all_candidates": [],
@@ -4533,7 +4541,7 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "STALE"
+    "price_state": "EXTENDED_SESSION_REVIEW"
   },
   {
     "ticker": "VWAV",
@@ -7457,9 +7465,33 @@
     "ticker": "LARSU",
     "company": "Laris Growth Acquisition Corp.",
     "exchange": "Nasdaq",
-    "type": "8-K",
+    "market_price": 9.99,
+    "market_time": "2026-12-28T15:04:00Z",
+    "market_stale": true,
+    "candidate_offer": null,
+    "all_candidates": [],
+    "status": "STATUS_UNCONFIRMED",
+    "vote_date": null,
+    "closing_date": null,
+    "target_verified": false,
+    "verified": false,
+    "gap": null,
     "url": "https://www.sec.gov/Archives/edgar/data/2140589/000121390026133105/0001213900-26-133105-index.htm",
-    "date": "2026-12-28T16:15:14-05:00"
+    "evidence": null,
+    "evidence_url": null,
+    "classification": "OFFER_REVIEW",
+    "date": "2026-12-28T16:15:14-05:00",
+    "type": "8-K",
+    "deal_status": "STATUS_UNCONFIRMED",
+    "price_evidence": null,
+    "premium": null,
+    "indicative_premium": null,
+    "market_source": "Alpaca IEX",
+    "confidence_score": 0,
+    "deal_price": null,
+    "verification_reason": "NO_UNIQUE_OFFER",
+    "reference_gap": null,
+    "price_state": "STALE"
   },
   {
     "ticker": "ZOAR",
@@ -7500,6 +7532,94 @@
     "type": "DEFM14A",
     "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126049559/0001140361-26-049559-index.htm",
     "date": "2026-12-28T07:50:37-05:00"
+  },
+  {
+    "ticker": "AIM",
+    "company": "AIM ImmunoTech Inc.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/946644/000149315226058554/0001493152-26-058554-index.htm",
+    "date": "2026-12-29T09:28:22-05:00"
+  },
+  {
+    "ticker": "ONCY",
+    "company": "ONCOLYTICS BIOTECH INC",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1129928/000112992826000096/0001129928-26-000096-index.htm",
+    "date": "2026-12-29T09:15:53-05:00"
+  },
+  {
+    "ticker": "FLEX",
+    "company": "FLEX LTD.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/0001104659-26-141180-index.htm",
+    "date": "2026-12-29T09:00:46-05:00"
+  },
+  {
+    "ticker": "NWSA",
+    "company": "NEWS CORP",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/0001564708-26-000290-index.htm",
+    "date": "2026-12-28T20:42:21-05:00"
+  },
+  {
+    "ticker": "AIFC",
+    "company": "AI Financial Corp",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/862861/000149315226058522/0001493152-26-058522-index.htm",
+    "date": "2026-12-28T17:29:04-05:00"
+  },
+  {
+    "ticker": "NRXP",
+    "company": "NRX Pharmaceuticals, Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1719406/000143774926040778/0001437749-26-040778-index.htm",
+    "date": "2026-12-28T17:27:58-05:00"
+  },
+  {
+    "ticker": "SWMR",
+    "company": "Swarmer, Inc",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2092574/000110465926141047/0001104659-26-141047-index.htm",
+    "date": "2026-12-28T17:27:26-05:00"
+  },
+  {
+    "ticker": "PPTA",
+    "company": "PERPETUA RESOURCES CORP.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1526243/000110465926141046/0001104659-26-141046-index.htm",
+    "date": "2026-12-28T17:26:33-05:00"
+  },
+  {
+    "ticker": "DWSN",
+    "company": "DAWSON GEOPHYSICAL CO",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/799165/000110465926141045/0001104659-26-141045-index.htm",
+    "date": "2026-12-28T17:24:21-05:00"
+  },
+  {
+    "ticker": "SBMT",
+    "company": "SILVER BOW MINING CORP.",
+    "exchange": "NYSE",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/2067674/000153949726003420/0001539497-26-003420-index.htm",
+    "date": "2026-12-28T17:17:31-05:00"
+  },
+  {
+    "ticker": "ENGY",
+    "company": "Expion Energy, Inc.",
+    "exchange": "Nasdaq",
+    "type": "8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1894954/000190359626000463/0001903596-26-000463-index.htm",
+    "date": "2026-12-28T17:16:50-05:00"
   },
   {
     "ticker": "AGPU",
@@ -7686,20 +7806,44 @@
     "date": "2026-12-28T16:16:08-05:00"
   },
   {
-    "ticker": "SXTP",
-    "company": "60 DEGREES PHARMACEUTICALS, INC.",
+    "ticker": "LGHL",
+    "company": "Lion Group Holding Ltd",
     "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1946563/000121390026133107/0001213900-26-133107-index.htm",
-    "date": "2026-12-28T16:15:23-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1806524/000121390026133357/0001213900-26-133357-index.htm",
+    "date": "2026-12-29T09:15:01-05:00"
   },
   {
-    "ticker": "GNLX",
-    "company": "GENELUX Corp",
+    "ticker": "NUR",
+    "company": "Nuran Wireless Inc.",
     "exchange": "Nasdaq",
-    "type": "8-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1231457/000149315226058414/0001493152-26-058414-index.htm",
-    "date": "2026-12-28T16:10:42-05:00"
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1680637/000149315226058552/0001493152-26-058552-index.htm",
+    "date": "2026-12-29T09:05:42-05:00"
+  },
+  {
+    "ticker": "STKE",
+    "company": "SOL Strategies Inc.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1846839/000106299326006692/0001062993-26-006692-index.htm",
+    "date": "2026-12-29T09:03:33-05:00"
+  },
+  {
+    "ticker": "NAMI",
+    "company": "Jinxin Technology Holding Co",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1967631/000121390026133351/0001213900-26-133351-index.htm",
+    "date": "2026-12-29T08:37:05-05:00"
+  },
+  {
+    "ticker": "SEED",
+    "company": "Origin Agritech LTD",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1321851/000110465926141168/0001104659-26-141168-index.htm",
+    "date": "2026-12-29T08:30:14-05:00"
   },
   {
     "ticker": "FOFO",
@@ -7780,6 +7924,30 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1958133/000118518526006269/0001185185-26-006269-index.htm",
     "date": "2026-12-29T06:15:39-05:00"
+  },
+  {
+    "ticker": "ATHE",
+    "company": "ALTERITY THERAPEUTICS LTD",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1131343/000143774926040791/0001437749-26-040791-index.htm",
+    "date": "2026-12-29T06:01:31-05:00"
+  },
+  {
+    "ticker": "AVAL",
+    "company": "Grupo Aval Acciones Y Valores S.A.",
+    "exchange": "NYSE",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1504764/000095010326019877/0000950103-26-019877-index.htm",
+    "date": "2026-12-28T17:25:17-05:00"
+  },
+  {
+    "ticker": "DRTS",
+    "company": "Alpha Tau Medical Ltd.",
+    "exchange": "Nasdaq",
+    "type": "6-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1871321/000121390026133167/0001213900-26-133167-index.htm",
+    "date": "2026-12-28T17:20:25-05:00"
   },
   {
     "ticker": "RETO",
@@ -8100,117 +8268,5 @@
     "type": "6-K",
     "url": "https://www.sec.gov/Archives/edgar/data/1871321/000121390026132831/0001213900-26-132831-index.htm",
     "date": "2026-12-28T08:45:26-05:00"
-  },
-  {
-    "ticker": "DUO",
-    "company": "Fangdd Network Group Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750593/000121390026132830/0001213900-26-132830-index.htm",
-    "date": "2026-12-28T08:43:41-05:00"
-  },
-  {
-    "ticker": "VRAX",
-    "company": "Virax Biolabs Group Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1885827/000119312526509291/0001193125-26-509291-index.htm",
-    "date": "2026-12-28T08:43:20-05:00"
-  },
-  {
-    "ticker": "IRS",
-    "company": "IRSA INVESTMENTS & REPRESENTATIONS INC",
-    "exchange": "NYSE",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/933267/000093326726000117/0000933267-26-000117-index.htm",
-    "date": "2026-12-28T08:41:25-05:00"
-  },
-  {
-    "ticker": "ADSE",
-    "company": "Ads-Tec Energy Public Ltd Co",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1879248/000121390026132827/0001213900-26-132827-index.htm",
-    "date": "2026-12-28T08:36:09-05:00"
-  },
-  {
-    "ticker": "YOUL",
-    "company": "Youlife Group Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2028177/000121390026132824/0001213900-26-132824-index.htm",
-    "date": "2026-12-28T08:30:05-05:00"
-  },
-  {
-    "ticker": "POM",
-    "company": "POMDOCTOR Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1877971/000121390026132823/0001213900-26-132823-index.htm",
-    "date": "2026-12-28T08:30:05-05:00"
-  },
-  {
-    "ticker": "MRM",
-    "company": "Medirom Healthcare Technologies Inc.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1819704/000119312526509278/0001193125-26-509278-index.htm",
-    "date": "2026-12-28T08:30:02-05:00"
-  },
-  {
-    "ticker": "SLBT",
-    "company": "SL Science Holding Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2070534/000110465926140802/0001104659-26-140802-index.htm",
-    "date": "2026-12-28T08:10:21-05:00"
-  },
-  {
-    "ticker": "ATTT",
-    "company": "Atlas Trinity Tech Co., Ltd.",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1948443/000121390026132809/0001213900-26-132809-index.htm",
-    "date": "2026-12-28T08:01:02-05:00"
-  },
-  {
-    "ticker": "FXHO",
-    "company": "UTime Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1789299/000149315226058329/0001493152-26-058329-index.htm",
-    "date": "2026-12-28T08:00:26-05:00"
-  },
-  {
-    "ticker": "CHWM",
-    "company": "Chilwa Minerals Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/2113605/000121390026132805/0001213900-26-132805-index.htm",
-    "date": "2026-12-28T08:00:01-05:00"
-  },
-  {
-    "ticker": "INTJ",
-    "company": "Intelligent Group Ltd",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1916416/000121390026132807/0001213900-26-132807-index.htm",
-    "date": "2026-12-28T08:00:01-05:00"
-  },
-  {
-    "ticker": "ERIC",
-    "company": "ERICSSON LM TELEPHONE CO",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/717826/000162828026081208/0001628280-26-081208-index.htm",
-    "date": "2026-12-28T07:43:29-05:00"
-  },
-  {
-    "ticker": "AFRI",
-    "company": "Forafric Global PLC",
-    "exchange": "Nasdaq",
-    "type": "6-K",
-    "url": "https://www.sec.gov/Archives/edgar/data/1903870/000149315226058319/0001493152-26-058319-index.htm",
-    "date": "2026-12-28T07:30:57-05:00"
   }
 ]
