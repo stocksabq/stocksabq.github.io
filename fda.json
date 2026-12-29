@@ -1,19 +1,55 @@
 {
   "version": 2,
-  "updated": "2026-12-29T20:28:11.961046+00:00",
+  "updated": "2026-12-29T21:24:54.933163+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 2,
+    "documents": 46,
     "skipped": {
-      "form": 295,
-      "unmatched_cik": 3
+      "form": 253,
+      "security_type": 6,
+      "unmatched_cik": 5,
+      "link_or_duplicate": 2
     },
-    "scanned": 2,
-    "total": 0,
+    "scanned": 34,
+    "total": 3,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "SKYE",
+      "company": "Skye Bioscience, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "DEFM14A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1516551/000162828026081410/skye20261229-proxydefm14a.htm",
+      "evidence": "gs may qualify for priority review, accelerated approval and rolling submission under the policies and procedures offered by the FDA, but the Fast Track designation does not assure any such qualification or ultimate marketing approval by the FDA. In addition, we may not experience a faster development process, review or approval compared to conventional FDA procedures, and receiving a Fast Track designation does not provide assurance of ultimate FDA approval. 60 We may not be able to obtain or maintain orphan designations for any of our product candidates, and we may be unable to maintain the benefits associated with orphan drug designation, including the potential for market exclusivity. We may seek orphan designation for some of our product candidates; however, we may never receive such designations. Under the Orphan Drug Act of 1983, the FDA may designate a product as an orphan product candidate if it is intended to treat a rare disease or condition, which is generally defined as a patient population of fewer than 200,000 individuals in the United States, or a patient population of greater th",
+      "filing_updated": "2026-12-29T16:17:05-05:00"
+    },
+    {
+      "ticker": "SKYE",
+      "company": "Skye Bioscience, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "DEFM14A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1516551/000162828026081410/skye20261229-proxydefm14a.htm",
+      "evidence": "f this document, Regulation (EC) No. 141/2000 remains in force; however, the applicable legislative framework will change if and when the proposed reform is adopted. In the United States, orphan designation entitles a party to financial incentives such as opportunities for grant funding toward clinical trial costs, tax advantages and user-fee waivers. In addition, if a product candidate that has orphan designation subsequently receives the first FDA approval for the disease for which it has such designation, the product is entitled to orphan drug exclusivity, which means that the FDA may not approve any other applications, including an NDA, to market the same product for the same indication for seven years, except in limited circumstances, such as a showing of clinical superiority to the product with orphan drug exclusivity or where the manufacturer is unable to assure sufficient product quantity. In the EU, orphan medicinal product designation entitles an applicant to incentives such as fee reductions or fee waivers, protocol assistance, and access to the centralized marketing authorization pro",
+      "filing_updated": "2026-12-29T16:17:05-05:00"
+    },
+    {
+      "ticker": "SKYE",
+      "company": "Skye Bioscience, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "DEFM14A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1516551/000162828026081410/skye20261229-proxydefm14a.htm",
+      "evidence": "state level, legislatures have increasingly passed legislation and implemented regulations designed to control pharmaceutical and biological product pricing, including price or patient reimbursement constraints, discounts, restrictions on certain product access and marketing cost disclosure and transparency measures, and, in some cases, designed to encourage importation from other countries and bulk purchasing. For example, on June 15, 2026, the FDA approved Colorado’s Section 804 Importation Program, or SIP, proposal to import certain drugs from Canada for specific state healthcare programs. It is unclear how this and Florida’s similar program, approved by the FDA in 2024, will be implemented and whether they will overcome potential legal, regulatory, or industry challenges in the United States and/or Canada. Legally mandated price controls on payment amounts by third-party payors or other restrictions could harm our business, results of operations, financial condition and prospects. In addition, regional healthcare authorities and individual hospitals are increasingly using bidding procedures ",
+      "filing_updated": "2026-12-29T16:17:05-05:00"
+    }
+  ]
 }

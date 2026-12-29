@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-29T20:28:08.589318+00:00",
+  "updated": "2026-12-29T21:24:18.944201+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
@@ -8,13 +8,25 @@
     "received": 300,
     "documents": 1,
     "skipped": {
-      "form": 295,
-      "security_type": 1,
-      "unmatched_cik": 3
+      "form": 253,
+      "security_type": 41,
+      "unmatched_cik": 5
     },
     "scanned": 1,
-    "total": 0,
+    "total": 1,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "CRACR",
+      "company": "Crown Reserve Acquisition Corp. I - Rights",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2070887/000121390026133575/ea0316678-8k_crown1.htm",
+      "evidence": "dinary share, one-half of one redeemable warrant, and one right CRACU The Nasdaq Stock Market LLC Class A ordinary shares, par value $0.0001 per share CRAC The Nasdaq Stock Market LLC Redeemable warrants, each whole warrant exercisable for one Class A ordinary share at an exercise price of $11.50 per share CRACW The Nasdaq Stock Market LLC Rights, each right entitles the holder to receive 0.20 of one Class A ordinary share upon consummation of a Business Combination CRACR The Nasdaq Stock Market LLC Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§240.12b-2 of this chapter). Emerging growth company ☒ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 5.03 Amendments to Certificate of Incorporation or Bylaws; Change in Fiscal Year. On Decembe",
+      "filing_updated": "2026-12-29T16:15:42-05:00"
+    }
+  ]
 }
