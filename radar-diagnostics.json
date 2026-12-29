@@ -1,14 +1,20 @@
 {
-  "market_requests": 14,
-  "market_http_errors": {},
+  "market_requests": 24,
+  "market_http_errors": {
+    "400": 6
+  },
   "market_network_errors": 0,
-  "market_failed_batches": 0,
-  "market_recovered_batches": 0,
-  "market_missing_symbols": [],
-  "market_symbols_requested": 347,
+  "market_failed_batches": 6,
+  "market_recovered_batches": 5,
+  "market_missing_symbols": [
+    "BEPF-PA"
+  ],
+  "market_symbols_requested": 348,
   "market_symbols_received": 347,
   "market_credentials_missing": false,
-  "isolated_symbols": {},
+  "isolated_symbols": {
+    "BEPF-PA": "400"
+  },
   "unresolved_symbols": [],
   "circuit_breaker": null,
   "invalid_bars": [],
