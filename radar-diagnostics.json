@@ -1,5 +1,5 @@
 {
-  "market_requests": 24,
+  "market_requests": 25,
   "market_http_errors": {
     "400": 6
   },
@@ -9,8 +9,8 @@
   "market_missing_symbols": [
     "BEPF-PA"
   ],
-  "market_symbols_requested": 338,
-  "market_symbols_received": 337,
+  "market_symbols_requested": 352,
+  "market_symbols_received": 351,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "BEPF-PA": "400"
