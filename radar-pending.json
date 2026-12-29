@@ -4357,7 +4357,7 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "LAES",
@@ -4389,7 +4389,7 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "LAES",
@@ -4421,7 +4421,7 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "LAES",
@@ -4453,7 +4453,7 @@
     "deal_price": null,
     "verification_reason": "NO_UNIQUE_OFFER",
     "reference_gap": null,
-    "price_state": "EXTENDED_SESSION_REVIEW"
+    "price_state": "STALE"
   },
   {
     "ticker": "VWAV",
