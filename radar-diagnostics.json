@@ -9,8 +9,8 @@
   "market_missing_symbols": [
     "ICR-PA"
   ],
-  "market_symbols_requested": 354,
-  "market_symbols_received": 353,
+  "market_symbols_requested": 362,
+  "market_symbols_received": 361,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "ICR-PA": "400"
