@@ -1,23 +1,44 @@
 {
   "version": 2,
-  "updated": "2026-12-30T13:44:12.274426+00:00",
+  "updated": "2026-12-30T14:38:05.466527+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 68,
+    "documents": 36,
     "skipped": {
-      "form": 251,
-      "unmatched_cik": 3,
-      "security_type": 10,
-      "link_or_duplicate": 1
+      "form": 269,
+      "unmatched_cik": 4,
+      "security_type": 4
     },
-    "scanned": 35,
-    "total": 7,
+    "scanned": 23,
+    "total": 5,
     "errors": 0
   },
   "items": [
+    {
+      "ticker": "BFRI",
+      "company": "Biofrontera Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1858685/000149315226058715/ex99-1.htm",
+      "evidence": "mann Luebbert, Chief Executive Officer and Chairman of Biofrontera. Biofrontera has delivered five straight years of annual sales growth, with total revenues rising from $18.8 million in 2020 to $41.7 million in 2025. In the first nine months of 2026, net product revenue rose about 27% from the prior-year period to $31.2 million, and gross margin improved to 78.0% from 67.7%. Upcoming Milestones ● Launch of new indication: In September 2026, the FDA approved Ameluz ® with RhodoLED ® red light to treat superficial basal cell carcinoma (sBCC) in adults, the first and only PDT approved in the United States for a skin cancer. The full sBCC launch is planned for the first quarter of 2027. ● Potential label expansion in 2027: The Company’s supplemental New Drug Application (sNDA) for mild-to-moderate actinic keratoses (AK) on the extremities, neck and trunk has a PDUFA target action date of August 5, 2027. Ameluz ® is currently approved for mild-to-moderate AK on the face and scalp. If approved, the new indication will let the Company market Ameluz ® for AK on more areas of the body, using its existin",
+      "filing_updated": "2026-12-30T08:55:14-05:00"
+    },
+    {
+      "ticker": "BFRI",
+      "company": "Biofrontera Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1858685/000149315226058715/ex99-1.htm",
+      "evidence": "ation: In September 2026, the FDA approved Ameluz ® with RhodoLED ® red light to treat superficial basal cell carcinoma (sBCC) in adults, the first and only PDT approved in the United States for a skin cancer. The full sBCC launch is planned for the first quarter of 2027. ● Potential label expansion in 2027: The Company’s supplemental New Drug Application (sNDA) for mild-to-moderate actinic keratoses (AK) on the extremities, neck and trunk has a PDUFA target action date of August 5, 2027. Ameluz ® is currently approved for mild-to-moderate AK on the face and scalp. If approved, the new indication will let the Company market Ameluz ® for AK on more areas of the body, using its existing lamps and sales force. Transaction Details The offering results in the issuance of 7,000 shares of a new Series E Convertible Preferred Stock at $1,000 per share, convertible into common stock at $0.6807 per share. The preferred stock has no liquidation preference and is not redeemable, and no warrants will be issued to the investors. At closing, $4.0 million of the proceeds will be used to repay principal a",
+      "filing_updated": "2026-12-30T08:55:14-05:00"
+    },
     {
       "ticker": "COGT",
       "company": "Cogent Biosciences, Inc. - Common Stock",
@@ -50,50 +71,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1622229/000119312526514026/d159866d8k.htm",
       "evidence": "e Act. ☐ Item 8.01 Other Events. On December 29, 2026, the U.S. Food and Drug Administration (“FDA”) informed Cogent Biosciences, Inc. (“Cogent”) that the Prescription Drug User Fee Act (“PDUFA”) target action date of December 30, 2026 for its New Drug Application (“NDA”) for bezuclastinib in patients with NonAdvanced Systemic Mastocytosis (“NonAdvSM”) has been extended by three months to allow Cogent and the FDA to establish a REMS program. The PDUFA target action date is now March 30, 2027. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. Date: December 30, 2026 COGENT BIOSCIENCES, INC. By: /s/ Evan Kearns Evan Kearns Chief Legal Officer and Corporate Secretary",
       "filing_updated": "2026-12-30T08:30:07-05:00"
-    },
-    {
-      "ticker": "RFL",
-      "company": "Rafael Holdings, Inc. Class B Common Stock",
-      "exchange": "NYSE",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1713863/000121390026133830/ea031692601ex99-1.htm",
-      "evidence": "s. Our lead candidate is remibetadex (Trappsol® Cyclo™), for which we have completed a pivotal Phase 3 study in Niemann-Pick Disease Type C (“NPC”) and, in October 2026, submitted a New Drug Application (“NDA”) to the U.S. Food and Drug Administration (“FDA”). The Phase 3 study did not meet its primary endpoint in the overall population. In December 2026, the FDA accepted the NDA for filing, granted the application Priority Review and assigned a Prescription Drug User Fee Act goal date of June 28, 2027. NPC is a rare, fatal and progressive genetic disorder. We also hold interests in other clinical-stage and early-stage pharmaceutical development companies and an orthopedic-focused medical device company. Forward-Looking Statements This press release contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995. All statements contained in this press release that do not relate to matters of historical fact should be considered forward-looking statements, including without limitation statements regarding the proposed Rights Offering, including its terms, size, timing",
-      "filing_updated": "2026-12-30T07:13:53-05:00"
-    },
-    {
-      "ticker": "OPTH",
-      "company": "Optimi Health Corp. - Common Shares",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2027329/000117184326008304/exh_993.htm",
-      "evidence": "at a rate of $13,000 per month. On August 13, 2024, the Company entered into a non-binding letter of intent with Psyence Biomedical Ltd. (\" Psyence \"), a developer of nature-derived psilocybin-based therapeutics. The arrangement contemplated by the non-binding letter of intent would position Optimi as the exclusive supplier of GMP nature-derived psilocybin extract for use in Psyence's global drug development and commercialization initiatives for FDA approved use in the palliative care context. On August 28, 2024, the Company received a no objection letter from Health Canada, which authorization permits the use of Optimi's GMP natural psilocybin extract capsules in a phase 2 clinical trial, conducted in collaboration with ATMA Journey Centers Ltd. Financings On February 8, 2024, the Company announced its intention to complete a non-brokered private placement of up to 5,000,000 units of the Company (the \" 2024 Units \") at a price of $0.30 per unit (the \" 2024 Unit Offering \"). Each 2024 Unit consisted of one Common Share and one-half of one Common Share purchase warrant (each, a \" 2024 Unit Warran",
-      "filing_updated": "2026-12-30T06:05:06-05:00"
-    },
-    {
-      "ticker": "OPTH",
-      "company": "Optimi Health Corp. - Common Shares",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2027329/000117184326008304/exh_993.htm",
-      "evidence": "der for an additional 700 doses after its initial shipment of 160 doses was fully allocated in under eight (8) weeks. On December 17. 2024, the Company entered into binding agreements with Psyence. Under the terms of the agreement, Psyence will exclusively source GMP-certified psilocybin from Optimi for its clinical research and drug development programs, including its phase IIb trial for adjustment disorder and commercialization initiatives for FDA approved uses in palliative care. On January 6, 2025, the Company completed its second GMP-certified MDMA capsules to Australia. The Company also increased its 2025 production forecast, highlighting the Company's commitment to ensuring healthcare providers in Australia have consistent access to high-quality GMP certified products while also supporting ongoing and future clinical trials. On January 13, 2025, the Company announced that its natural psilocybin extract was used in a clinical trial supported by Tū Wairua, and the Mātai Medical Research Institute, based in Gisborne, New Zealand. The study was the first of its kind, combining indigenous Māor",
-      "filing_updated": "2026-12-30T06:05:06-05:00"
-    },
-    {
-      "ticker": "OPTH",
-      "company": "Optimi Health Corp. - Common Shares",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "6-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2027329/000117184326008304/exh_993.htm",
-      "evidence": "r hard to achieve. Changes in government policy, enforcement actions, or regulatory delays could materially impact business operations and expansion plans. Additionally, our planned product expansion into the U.S. depends on regulatory rescheduling and state and federal legislation allowing MDMA-assisted therapy to move from experimental to commercial use, which is uncertain. Scheduling and rescheduling determinations by the DEA are dependent on FDA approval. During the review process, and prior to approval, the FDA may determine that it requires additional data, either from non-clinical or clinical studies, including with respect to whether, or to what extent, the substance has abuse potential. This may introduce a delay into the FDA approval and any potential rescheduling process and there is no assurance that the DEA will make a favorable rescheduling decision. If the DEA does not reschedule Schedule I ingredients contained in our products in a manner which would facilitate expansion into the U.S., this will have a material adverse impact on the scope the market for our products produced in C",
-      "filing_updated": "2026-12-30T06:05:06-05:00"
     }
   ]
 }
