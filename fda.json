@@ -1,22 +1,33 @@
 {
   "version": 2,
-  "updated": "2026-12-30T11:25:55.701915+00:00",
+  "updated": "2026-12-30T12:25:29.114733+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 33,
+    "documents": 41,
     "skipped": {
-      "form": 278,
-      "security_type": 4,
-      "unmatched_cik": 4
+      "security_type": 6,
+      "form": 273,
+      "unmatched_cik": 1
     },
-    "scanned": 14,
-    "total": 3,
+    "scanned": 20,
+    "total": 4,
     "errors": 0
   },
   "items": [
+    {
+      "ticker": "RFL",
+      "company": "Rafael Holdings, Inc. Class B Common Stock",
+      "exchange": "NYSE",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1713863/000121390026133830/ea031692601ex99-1.htm",
+      "evidence": "s. Our lead candidate is remibetadex (Trappsol® Cyclo™), for which we have completed a pivotal Phase 3 study in Niemann-Pick Disease Type C (“NPC”) and, in October 2026, submitted a New Drug Application (“NDA”) to the U.S. Food and Drug Administration (“FDA”). The Phase 3 study did not meet its primary endpoint in the overall population. In December 2026, the FDA accepted the NDA for filing, granted the application Priority Review and assigned a Prescription Drug User Fee Act goal date of June 28, 2027. NPC is a rare, fatal and progressive genetic disorder. We also hold interests in other clinical-stage and early-stage pharmaceutical development companies and an orthopedic-focused medical device company. Forward-Looking Statements This press release contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995. All statements contained in this press release that do not relate to matters of historical fact should be considered forward-looking statements, including without limitation statements regarding the proposed Rights Offering, including its terms, size, timing",
+      "filing_updated": "2026-12-30T07:13:53-05:00"
+    },
     {
       "ticker": "OPTH",
       "company": "Optimi Health Corp. - Common Shares",
