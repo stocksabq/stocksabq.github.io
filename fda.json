@@ -1,20 +1,54 @@
 {
   "version": 2,
-  "updated": "2026-12-30T01:47:23.519910+00:00",
+  "updated": "2026-12-30T11:25:55.701915+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 13,
+    "documents": 33,
     "skipped": {
-      "form": 288,
-      "unmatched_cik": 3,
-      "security_type": 1
+      "form": 278,
+      "security_type": 4,
+      "unmatched_cik": 4
     },
-    "scanned": 8,
-    "total": 0,
+    "scanned": 14,
+    "total": 3,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "OPTH",
+      "company": "Optimi Health Corp. - Common Shares",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "6-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2027329/000117184326008304/exh_993.htm",
+      "evidence": "at a rate of $13,000 per month. On August 13, 2024, the Company entered into a non-binding letter of intent with Psyence Biomedical Ltd. (\" Psyence \"), a developer of nature-derived psilocybin-based therapeutics. The arrangement contemplated by the non-binding letter of intent would position Optimi as the exclusive supplier of GMP nature-derived psilocybin extract for use in Psyence's global drug development and commercialization initiatives for FDA approved use in the palliative care context. On August 28, 2024, the Company received a no objection letter from Health Canada, which authorization permits the use of Optimi's GMP natural psilocybin extract capsules in a phase 2 clinical trial, conducted in collaboration with ATMA Journey Centers Ltd. Financings On February 8, 2024, the Company announced its intention to complete a non-brokered private placement of up to 5,000,000 units of the Company (the \" 2024 Units \") at a price of $0.30 per unit (the \" 2024 Unit Offering \"). Each 2024 Unit consisted of one Common Share and one-half of one Common Share purchase warrant (each, a \" 2024 Unit Warran",
+      "filing_updated": "2026-12-30T06:05:06-05:00"
+    },
+    {
+      "ticker": "OPTH",
+      "company": "Optimi Health Corp. - Common Shares",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "6-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2027329/000117184326008304/exh_993.htm",
+      "evidence": "der for an additional 700 doses after its initial shipment of 160 doses was fully allocated in under eight (8) weeks. On December 17. 2024, the Company entered into binding agreements with Psyence. Under the terms of the agreement, Psyence will exclusively source GMP-certified psilocybin from Optimi for its clinical research and drug development programs, including its phase IIb trial for adjustment disorder and commercialization initiatives for FDA approved uses in palliative care. On January 6, 2025, the Company completed its second GMP-certified MDMA capsules to Australia. The Company also increased its 2025 production forecast, highlighting the Company's commitment to ensuring healthcare providers in Australia have consistent access to high-quality GMP certified products while also supporting ongoing and future clinical trials. On January 13, 2025, the Company announced that its natural psilocybin extract was used in a clinical trial supported by Tū Wairua, and the Mātai Medical Research Institute, based in Gisborne, New Zealand. The study was the first of its kind, combining indigenous Māor",
+      "filing_updated": "2026-12-30T06:05:06-05:00"
+    },
+    {
+      "ticker": "OPTH",
+      "company": "Optimi Health Corp. - Common Shares",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "6-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2027329/000117184326008304/exh_993.htm",
+      "evidence": "r hard to achieve. Changes in government policy, enforcement actions, or regulatory delays could materially impact business operations and expansion plans. Additionally, our planned product expansion into the U.S. depends on regulatory rescheduling and state and federal legislation allowing MDMA-assisted therapy to move from experimental to commercial use, which is uncertain. Scheduling and rescheduling determinations by the DEA are dependent on FDA approval. During the review process, and prior to approval, the FDA may determine that it requires additional data, either from non-clinical or clinical studies, including with respect to whether, or to what extent, the substance has abuse potential. This may introduce a delay into the FDA approval and any potential rescheduling process and there is no assurance that the DEA will make a favorable rescheduling decision. If the DEA does not reschedule Schedule I ingredients contained in our products in a manner which would facilitate expansion into the U.S., this will have a material adverse impact on the scope the market for our products produced in C",
+      "filing_updated": "2026-12-30T06:05:06-05:00"
+    }
+  ]
 }
