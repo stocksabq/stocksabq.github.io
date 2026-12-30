@@ -1,16 +1,16 @@
 {
-  "market_requests": 25,
+  "market_requests": 23,
   "market_http_errors": {
-    "400": 6
+    "400": 5
   },
   "market_network_errors": 0,
-  "market_failed_batches": 6,
-  "market_recovered_batches": 5,
+  "market_failed_batches": 5,
+  "market_recovered_batches": 4,
   "market_missing_symbols": [
     "BEPF-PA"
   ],
-  "market_symbols_requested": 353,
-  "market_symbols_received": 352,
+  "market_symbols_requested": 357,
+  "market_symbols_received": 356,
   "market_credentials_missing": false,
   "isolated_symbols": {
     "BEPF-PA": "400"
