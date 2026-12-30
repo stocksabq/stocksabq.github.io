@@ -1,22 +1,56 @@
 {
   "version": 2,
-  "updated": "2026-12-30T12:25:29.114733+00:00",
+  "updated": "2026-12-30T13:44:12.274426+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 41,
+    "documents": 68,
     "skipped": {
-      "security_type": 6,
-      "form": 273,
-      "unmatched_cik": 1
+      "form": 251,
+      "unmatched_cik": 3,
+      "security_type": 10,
+      "link_or_duplicate": 1
     },
-    "scanned": 20,
-    "total": 4,
+    "scanned": 35,
+    "total": 7,
     "errors": 0
   },
   "items": [
+    {
+      "ticker": "COGT",
+      "company": "Cogent Biosciences, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1622229/000119312526514026/d159866d8k.htm",
+      "evidence": "es Exchange Act of 1934. Emerging growth company ☐ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 8.01 Other Events. On December 29, 2026, the U.S. Food and Drug Administration (“FDA”) informed Cogent Biosciences, Inc. (“Cogent”) that the Prescription Drug User Fee Act (“PDUFA”) target action date of December 30, 2026 for its New Drug Application (“NDA”) for bezuclastinib in patients with NonAdvanced Systemic Mastocytosis (“NonAdvSM”) has been extended by three months to allow Cogent and the FDA to establish a REMS program. The PDUFA target action date is now March 30, 2027. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. Date: December 30, 2026 COGENT BIOSCIENCES, INC. By: /s/ Evan Kearns Evan Kearns Chief Legal Officer and Corporate Secretary",
+      "filing_updated": "2026-12-30T08:30:07-05:00"
+    },
+    {
+      "ticker": "COGT",
+      "company": "Cogent Biosciences, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1622229/000119312526514026/d159866d8k.htm",
+      "evidence": " growth company ☐ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 8.01 Other Events. On December 29, 2026, the U.S. Food and Drug Administration (“FDA”) informed Cogent Biosciences, Inc. (“Cogent”) that the Prescription Drug User Fee Act (“PDUFA”) target action date of December 30, 2026 for its New Drug Application (“NDA”) for bezuclastinib in patients with NonAdvanced Systemic Mastocytosis (“NonAdvSM”) has been extended by three months to allow Cogent and the FDA to establish a REMS program. The PDUFA target action date is now March 30, 2027. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. Date: December 30, 2026 COGENT BIOSCIENCES, INC. By: /s/ Evan Kearns Evan Kearns Chief Legal Officer and Corporate Secretary",
+      "filing_updated": "2026-12-30T08:30:07-05:00"
+    },
+    {
+      "ticker": "COGT",
+      "company": "Cogent Biosciences, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1622229/000119312526514026/d159866d8k.htm",
+      "evidence": "e Act. ☐ Item 8.01 Other Events. On December 29, 2026, the U.S. Food and Drug Administration (“FDA”) informed Cogent Biosciences, Inc. (“Cogent”) that the Prescription Drug User Fee Act (“PDUFA”) target action date of December 30, 2026 for its New Drug Application (“NDA”) for bezuclastinib in patients with NonAdvanced Systemic Mastocytosis (“NonAdvSM”) has been extended by three months to allow Cogent and the FDA to establish a REMS program. The PDUFA target action date is now March 30, 2027. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. Date: December 30, 2026 COGENT BIOSCIENCES, INC. By: /s/ Evan Kearns Evan Kearns Chief Legal Officer and Corporate Secretary",
+      "filing_updated": "2026-12-30T08:30:07-05:00"
+    },
     {
       "ticker": "RFL",
       "company": "Rafael Holdings, Inc. Class B Common Stock",
