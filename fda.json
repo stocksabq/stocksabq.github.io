@@ -1,76 +1,19 @@
 {
   "version": 2,
-  "updated": "2026-12-30T14:38:05.466527+00:00",
+  "updated": "2026-12-30T15:31:24.865698+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 36,
+    "documents": 13,
     "skipped": {
-      "form": 269,
-      "unmatched_cik": 4,
-      "security_type": 4
+      "form": 286,
+      "unmatched_cik": 5
     },
-    "scanned": 23,
-    "total": 5,
+    "scanned": 9,
+    "total": 0,
     "errors": 0
   },
-  "items": [
-    {
-      "ticker": "BFRI",
-      "company": "Biofrontera Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1858685/000149315226058715/ex99-1.htm",
-      "evidence": "mann Luebbert, Chief Executive Officer and Chairman of Biofrontera. Biofrontera has delivered five straight years of annual sales growth, with total revenues rising from $18.8 million in 2020 to $41.7 million in 2025. In the first nine months of 2026, net product revenue rose about 27% from the prior-year period to $31.2 million, and gross margin improved to 78.0% from 67.7%. Upcoming Milestones ● Launch of new indication: In September 2026, the FDA approved Ameluz ® with RhodoLED ® red light to treat superficial basal cell carcinoma (sBCC) in adults, the first and only PDT approved in the United States for a skin cancer. The full sBCC launch is planned for the first quarter of 2027. ● Potential label expansion in 2027: The Company’s supplemental New Drug Application (sNDA) for mild-to-moderate actinic keratoses (AK) on the extremities, neck and trunk has a PDUFA target action date of August 5, 2027. Ameluz ® is currently approved for mild-to-moderate AK on the face and scalp. If approved, the new indication will let the Company market Ameluz ® for AK on more areas of the body, using its existin",
-      "filing_updated": "2026-12-30T08:55:14-05:00"
-    },
-    {
-      "ticker": "BFRI",
-      "company": "Biofrontera Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1858685/000149315226058715/ex99-1.htm",
-      "evidence": "ation: In September 2026, the FDA approved Ameluz ® with RhodoLED ® red light to treat superficial basal cell carcinoma (sBCC) in adults, the first and only PDT approved in the United States for a skin cancer. The full sBCC launch is planned for the first quarter of 2027. ● Potential label expansion in 2027: The Company’s supplemental New Drug Application (sNDA) for mild-to-moderate actinic keratoses (AK) on the extremities, neck and trunk has a PDUFA target action date of August 5, 2027. Ameluz ® is currently approved for mild-to-moderate AK on the face and scalp. If approved, the new indication will let the Company market Ameluz ® for AK on more areas of the body, using its existing lamps and sales force. Transaction Details The offering results in the issuance of 7,000 shares of a new Series E Convertible Preferred Stock at $1,000 per share, convertible into common stock at $0.6807 per share. The preferred stock has no liquidation preference and is not redeemable, and no warrants will be issued to the investors. At closing, $4.0 million of the proceeds will be used to repay principal a",
-      "filing_updated": "2026-12-30T08:55:14-05:00"
-    },
-    {
-      "ticker": "COGT",
-      "company": "Cogent Biosciences, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1622229/000119312526514026/d159866d8k.htm",
-      "evidence": "es Exchange Act of 1934. Emerging growth company ☐ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 8.01 Other Events. On December 29, 2026, the U.S. Food and Drug Administration (“FDA”) informed Cogent Biosciences, Inc. (“Cogent”) that the Prescription Drug User Fee Act (“PDUFA”) target action date of December 30, 2026 for its New Drug Application (“NDA”) for bezuclastinib in patients with NonAdvanced Systemic Mastocytosis (“NonAdvSM”) has been extended by three months to allow Cogent and the FDA to establish a REMS program. The PDUFA target action date is now March 30, 2027. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. Date: December 30, 2026 COGENT BIOSCIENCES, INC. By: /s/ Evan Kearns Evan Kearns Chief Legal Officer and Corporate Secretary",
-      "filing_updated": "2026-12-30T08:30:07-05:00"
-    },
-    {
-      "ticker": "COGT",
-      "company": "Cogent Biosciences, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1622229/000119312526514026/d159866d8k.htm",
-      "evidence": " growth company ☐ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 8.01 Other Events. On December 29, 2026, the U.S. Food and Drug Administration (“FDA”) informed Cogent Biosciences, Inc. (“Cogent”) that the Prescription Drug User Fee Act (“PDUFA”) target action date of December 30, 2026 for its New Drug Application (“NDA”) for bezuclastinib in patients with NonAdvanced Systemic Mastocytosis (“NonAdvSM”) has been extended by three months to allow Cogent and the FDA to establish a REMS program. The PDUFA target action date is now March 30, 2027. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. Date: December 30, 2026 COGENT BIOSCIENCES, INC. By: /s/ Evan Kearns Evan Kearns Chief Legal Officer and Corporate Secretary",
-      "filing_updated": "2026-12-30T08:30:07-05:00"
-    },
-    {
-      "ticker": "COGT",
-      "company": "Cogent Biosciences, Inc. - Common Stock",
-      "exchange": "NASDAQ",
-      "classification": "MANUAL_REVIEW",
-      "verified": false,
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1622229/000119312526514026/d159866d8k.htm",
-      "evidence": "e Act. ☐ Item 8.01 Other Events. On December 29, 2026, the U.S. Food and Drug Administration (“FDA”) informed Cogent Biosciences, Inc. (“Cogent”) that the Prescription Drug User Fee Act (“PDUFA”) target action date of December 30, 2026 for its New Drug Application (“NDA”) for bezuclastinib in patients with NonAdvanced Systemic Mastocytosis (“NonAdvSM”) has been extended by three months to allow Cogent and the FDA to establish a REMS program. The PDUFA target action date is now March 30, 2027. SIGNATURES Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized. Date: December 30, 2026 COGENT BIOSCIENCES, INC. By: /s/ Evan Kearns Evan Kearns Chief Legal Officer and Corporate Secretary",
-      "filing_updated": "2026-12-30T08:30:07-05:00"
-    }
-  ]
+  "items": []
 }
