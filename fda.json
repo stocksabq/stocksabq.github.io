@@ -1,20 +1,54 @@
 {
   "version": 2,
-  "updated": "2026-12-31T15:47:51.146425+00:00",
+  "updated": "2026-12-31T22:16:58.172500+00:00",
   "coverage_complete": false,
   "verified": false,
   "source": "SEC recent filings",
   "stats": {
     "received": 300,
-    "documents": 16,
+    "documents": 48,
     "skipped": {
-      "form": 282,
-      "unmatched_cik": 9,
-      "security_type": 1
+      "form": 248,
+      "unmatched_cik": 12,
+      "security_type": 5
     },
-    "scanned": 8,
-    "total": 0,
+    "scanned": 35,
+    "total": 3,
     "errors": 0
   },
-  "items": []
+  "items": [
+    {
+      "ticker": "EOLS",
+      "company": "Evolus, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1570562/000157056226000089/a8k1226ex991.htm",
+      "evidence": "EX-99.1 2 a8k1226ex991.htm EX-99.1 Document Evolus Announces FDA Approval of Evolysse ® Sculpt Injectable Hyaluronic Acid Gel Product Evolysse ® Sculpt Receives FDA Approval for Cheek Augmentation, Backed by a 24-Month Comparative U.S. Pivotal Clinical Study Evolysse ® Is the Only Injectable Hyaluronic Acid Collection That Recognizes Weight Loss as a Contributing Factor to Facial Changes, Reflecting the Evolving Needs of Today’s Aesthetic Patients U.S. Commercial Launch Planned for Early 2027 NEWPORT BEACH, Calif., December 29, 2026 – Evolus, Inc. (NASDAQ: EOLS), a global performance beauty company building an aesthetic portfolio of consumer brands, today announced that the U.S. Food and Drug Administration (FDA) ",
+      "filing_updated": "2026-12-31T17:00:23-05:00"
+    },
+    {
+      "ticker": "EOLS",
+      "company": "Evolus, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1570562/000157056226000089/a8k1226ex991.htm",
+      "evidence": "EX-99.1 2 a8k1226ex991.htm EX-99.1 Document Evolus Announces FDA Approval of Evolysse ® Sculpt Injectable Hyaluronic Acid Gel Product Evolysse ® Sculpt Receives FDA Approval for Cheek Augmentation, Backed by a 24-Month Comparative U.S. Pivotal Clinical Study Evolysse ® Is the Only Injectable Hyaluronic Acid Collection That Recognizes Weight Loss as a Contributing Factor to Facial Changes, Reflecting the Evolving Needs of Today’s Aesthetic Patients U.S. Commercial Launch Planned for Early 2027 NEWPORT BEACH, Calif., December 29, 2026 – Evolus, Inc. (NASDAQ: EOLS), a global performance beauty company building an aesthetic portfolio of consumer brands, today announced that the U.S. Food and Drug Administration (FDA) has approved Evolysse ® Sculpt injectable hyaluronic acid (HA) gel product for cheek augmentation to",
+      "filing_updated": "2026-12-31T17:00:23-05:00"
+    },
+    {
+      "ticker": "EOLS",
+      "company": "Evolus, Inc. - Common Stock",
+      "exchange": "NASDAQ",
+      "classification": "MANUAL_REVIEW",
+      "verified": false,
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1570562/000157056226000089/a8k1226ex991.htm",
+      "evidence": "portfolio across injectable treatment categories, and drive sustainable long-term growth.” The safety and effectiveness of Evolysse ® Sculpt were established in a rigorous, 24-month U.S. pivotal clinical study comparing Evolysse ® Sculpt to Restylane ® Lyft. The study met its primary effectiveness endpoint of non-inferiority at six months, with patients followed for up to 24 months after initial treatment. “Evolysse ® Sculpt represents our third FDA approval within the Evolysse ® collection and the product we have been most excited to bring to the U.S. market,” said Dr. Rui Avelar, Chief Medical Officer and Head of R&D of Evolus. “From a product perspective, Evolysse ® Sculpt is a technically distinctive HA gel in the collection, requiring a formulation capable of providing substantial structural support for volume restoration and facial contouring while maintaining a natural-looking appearance. The results of this pivotal study, together with those from our Evolysse ® Form and Evolysse ® Smooth clinical studies, further reinforce our confidence in Cold-X ® technology and its versatility as the ",
+      "filing_updated": "2026-12-31T17:00:23-05:00"
+    }
+  ]
 }
